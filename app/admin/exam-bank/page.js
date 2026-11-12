@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Plus, Trash2, Edit, BookOpen, HelpCircle, CheckCircle2,
   XCircle, ChevronDown, ChevronUp, Image as LucideImage,
