@@ -18,12 +18,19 @@ export default function TeacherQuizzesPage() {
     addExamQuestion, updateExamQuestion, deleteExamQuestion,
     addExamChoice, updateExamChoice, deleteExamChoice,
     addLessonQuiz, updateLessonQuiz, deleteLessonQuiz,
+    loadExamBankImages,
   } = useGlobalStore();
 
   const [search, setSearch] = useState("");
   const [expandedBank, setExpandedBank] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
+
+  useEffect(() => {
+    if (expandedBank && typeof loadExamBankImages === "function") {
+      loadExamBankImages(expandedBank);
+    }
+  }, [expandedBank]);
 
   // Modals
   const [bankModal, setBankModal] = useState(false);

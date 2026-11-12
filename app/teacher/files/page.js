@@ -28,6 +28,7 @@ export default function TeacherFilesPage() {
     addTeacherFile,
     deleteTeacherFile,
     updateLesson,
+    getTeacherFileUrl,
   } = useGlobalStore();
 
   const [showModal, setShowModal] = useState(false);
@@ -37,6 +38,31 @@ export default function TeacherFilesPage() {
   const [selectedLessonId, setSelectedLessonId] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [lessonFilter, setLessonFilter] = useState("all");
+  const [openingFileId, setOpeningFileId] = useState(null);
+
+  const handleOpenFile = async (file) => {
+    setOpeningFileId(file.id);
+    try {
+      let url = file.fileUrl;
+      if (!url && typeof getTeacherFileUrl === "function") {
+        url = await getTeacherFileUrl(file.id);
+      }
+      if (!url) {
+        alert("تعذر فتح الملف، يرجى المحاولة مرة أخرى.");
+        return;
+      }
+      if (url.startsWith("data:")) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${file.title || "مذكرة"}.pdf`;
+        a.click();
+      } else {
+        window.open(url, "_blank");
+      }
+    } finally {
+      setOpeningFileId(null);
+    }
+  };
 
   const showToast = (msg) => {
     setToastMsg(msg);
@@ -298,26 +324,29 @@ export default function TeacherFilesPage() {
                 </div>
 
                 <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                  {isBase64 ? (
-                    <a
-                      href={file.fileUrl}
-                      download={`${file.title || "مذكرة"}.pdf`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors shadow-xs"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>تحميل المذكرة</span>
-                    </a>
-                  ) : (
-                    <a
-                      href={file.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1B3668] hover:bg-[#24427D] text-white rounded-lg text-xs font-bold transition-colors shadow-xs"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{isDrive ? "فتح في Drive" : "فتح الرابط"}</span>
-                    </a>
-                  )}
+                  <button
+                    onClick={() => handleOpenFile(file)}
+                    disabled={openingFileId === file.id}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
+                      file.fileType === "drive" || isDrive
+                        ? "bg-[#1B3668] hover:bg-[#24427D] text-white"
+                        : "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    } ${openingFileId === file.id ? "opacity-60 cursor-not-allowed" : "hover:scale-[1.02] active:scale-[0.98]"}`}
+                  >
+                    {openingFileId === file.id ? (
+                      <span>جاري التحميل...</span>
+                    ) : file.fileType === "drive" || isDrive ? (
+                      <>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>فتح في Drive</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5" />
+                        <span>تحميل المذكرة</span>
+                      </>
+                    )}
+                  </button>
 
                   <button
                     onClick={() => {

@@ -15,11 +15,18 @@ export default function ExamBankPage() {
     addExamBank, updateExamBank, deleteExamBank,
     addExamQuestion, updateExamQuestion, deleteExamQuestion,
     addExamChoice, updateExamChoice, deleteExamChoice,
+    loadExamBankImages,
   } = useGlobalStore();
 
   const [search, setSearch] = useState("");
   const [expandedBank, setExpandedBank] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
+
+  useEffect(() => {
+    if (expandedBank && typeof loadExamBankImages === "function") {
+      loadExamBankImages(expandedBank);
+    }
+  }, [expandedBank]);
 
   // ── حالة مودال بنك الامتحان ──
   const [bankModal, setBankModal] = useState(false);

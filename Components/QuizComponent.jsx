@@ -96,7 +96,7 @@ function ChoiceCard({ label, text, isSelected, onClick }) {
 export default function QuizComponent({ lessonQuizId, lessonId, onPassed, onClose }) {
   const {
     lessonQuizzes, examBanks, examQuestions, examChoices,
-    currentUser, quizAttempts, submitQuizAttempt,
+    currentUser, quizAttempts, submitQuizAttempt, loadExamBankImages,
   } = useGlobalStore();
 
   const quiz      = (lessonQuizzes || []).find(q => q.id === lessonQuizId || q.lessonId === lessonId);
@@ -104,6 +104,13 @@ export default function QuizComponent({ lessonQuizId, lessonId, onPassed, onClos
   const questions = bank
     ? (examQuestions || []).filter(q => q.examBankId === bank.id).sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
     : [];
+
+  // On-demand load question images for this specific exam bank
+  useEffect(() => {
+    if (bank?.id && typeof loadExamBankImages === "function") {
+      loadExamBankImages(bank.id);
+    }
+  }, [bank?.id]);
 
   const durationMinutes = Number(quiz?.durationMinutes ?? quiz?.duration_minutes ?? 0);
 
