@@ -405,16 +405,16 @@ function LessonDetailContent({ params }) {
           <div className="absolute bottom-[-15%] left-[-10%] w-[40%] h-[40%] bg-red-900/10 blur-[100px] rounded-full" />
         </div>
         <div className="w-full max-w-md text-center">
-          <div className="w-24 h-24 bg-[#C4963A]/10 border border-[#C4963A]/20 rounded-3xl flex items-center justify-center mx-auto mb-8">
-            <ShieldCheck className="w-12 h-12 text-[#C4963A]" />
+          <div className="w-24 h-24 bg-red-600/15 border border-red-500/30 rounded-3xl flex items-center justify-center mx-auto mb-8">
+            <ShieldCheck className="w-12 h-12 text-red-500" />
           </div>
           <h1 className="text-3xl font-black text-white mb-3">محتوى حصري</h1>
-          <p className="text-slate-400 font-bold mb-2">هذا الدرس متاح لطلاب Bridge Academy فقط</p>
+          <p className="text-slate-400 font-bold mb-2">هذا الدرس متاح لطلاب منصة فاهم فقط</p>
           <p className="text-slate-500 text-sm mb-10">يجب تسجيل الدخول أو إنشاء حساب للتمكن من مشاهدة المحاضرات</p>
           <div className="space-y-4">
             <Link
               href="/login"
-              className="flex items-center justify-center gap-3 w-full py-4 bg-[#C4963A] hover:bg-[#A87C24] text-white font-black text-lg rounded-2xl shadow-xl shadow-[#C4963A]/20 transition-all"
+              className="flex items-center justify-center gap-3 w-full py-4 bg-red-600 hover:bg-red-700 text-white font-black text-lg rounded-2xl transition-colors"
             >
               <Play className="w-5 h-5 fill-current" />
               سجل دخولك وابدأ التعلم
@@ -480,7 +480,7 @@ function LessonDetailContent({ params }) {
                 <button
                   type="submit"
                   disabled={isRedeeming}
-                  className="w-full py-4 bg-gradient-to-r from-[#C4963A] to-[#D4A84A] hover:from-[#A87C24] hover:to-[#C4963A] text-white font-black rounded-2xl shadow-lg shadow-[#C4963A]/20 transition-all disabled:opacity-50 text-lg"
+                  className="w-full py-4 bg-red-600 hover:bg-red-700 text-white font-black rounded-2xl transition-colors disabled:opacity-50 text-lg"
                 >
                   {isRedeeming ? "جاري التحقق..." : "فتح الباب وابدأ التعلم ←"}
                 </button>
@@ -488,7 +488,7 @@ function LessonDetailContent({ params }) {
 
               <div className="mt-6 pt-6 border-t border-white/5 text-center space-y-3">
                 <a
-                  href={`https://wa.me/201022714993?text=${encodeURIComponent(`مرحباً Bridge Academy 🎓، أريد الاشتراك وتفعيل كود لمتابعة الدروس.`)}`}
+                  href={`https://wa.me/201034654360?text=${encodeURIComponent(`مرحباً منصة فاهم، أريد الاشتراك وتفعيل كود لمتابعة الدروس.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-[#25D366] font-black text-sm transition-all flex items-center justify-center gap-2 border border-[#25D366]/30"
@@ -662,7 +662,7 @@ function LessonDetailContent({ params }) {
                 }}
               >
                 <span className="font-bold text-[7px] md:text-[10px] text-white/10">
-                  Bridge Academy • {currentUser?.phone}
+                  منصة فاهم • {currentUser?.phone}
                 </span>
               </div>
 
@@ -670,7 +670,7 @@ function LessonDetailContent({ params }) {
               {tabHidden && (
                 <div className="absolute inset-0 bg-black z-[110] flex items-center justify-center">
                   <div className="text-center">
-                    <ShieldCheck className="w-12 h-12 text-[#C4963A] mx-auto mb-3 animate-pulse" />
+                    <ShieldCheck className="w-12 h-12 text-red-500 mx-auto mb-3" />
                     <p className="text-white font-black text-lg">الفيديو متوقف مؤقتاً</p>
                     <p className="text-slate-400 text-sm mt-1">عد للصفحة لمتابعة المشاهدة</p>
                   </div>
@@ -725,14 +725,14 @@ function LessonDetailContent({ params }) {
                             max="100" 
                             value={progress}
                             onChange={handleSeek}
-                            className="w-full h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer accent-[#C4963A] transition-all group-hover/progress:h-2"
+                            className="w-full h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer accent-red-600 transition-all group-hover/progress:h-2"
                         />
-                        <div className="absolute top-1/2 left-0 h-1.5 bg-[#C4963A] rounded-full pointer-events-none group-hover/progress:h-2 -translate-y-1/2" style={{ width: `${progress}%` }}></div>
+                        <div className="absolute top-1/2 left-0 h-1.5 bg-red-600 rounded-full pointer-events-none group-hover/progress:h-2 -translate-y-1/2" style={{ width: `${progress}%` }}></div>
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-3 md:gap-6">
-                            <button onClick={togglePlay} className="text-white hover:text-[#C4963A] transition-colors transform active:scale-90">
+                            <button onClick={togglePlay} className="text-white hover:text-red-500 transition-colors transform active:scale-90">
                                 {isPlaying ? <Pause className="w-6 h-6 md:w-8 md:h-8 fill-current" /> : <Play className="w-6 h-6 md:w-8 md:h-8 fill-current" />}
                             </button>
                             
@@ -767,7 +767,7 @@ function LessonDetailContent({ params }) {
                                         <button 
                                             key={q}
                                             onClick={(e) => handleQualityChange(e, q)}
-                                            className={`px-1.5 h-6 rounded-lg text-[8px] md:text-[10px] font-black transition-all flex-shrink-0 ${currentQuality === q ? "bg-[#C4963A] text-white shadow-lg" : "text-white/50 hover:text-white"}`}
+                                            className={`px-1.5 h-6 rounded-lg text-[8px] md:text-[10px] font-black transition-all flex-shrink-0 ${currentQuality === q ? "bg-red-600 text-white shadow-lg" : "text-white/50 hover:text-white"}`}
                                         >
                                             {q.replace('hd', '').replace('small', '240p').replace('medium', '360p').replace('large', '480p')}
                                         </button>
@@ -782,7 +782,7 @@ function LessonDetailContent({ params }) {
                                     <button 
                                         key={s}
                                         onClick={(e) => { e.stopPropagation(); setPlaybackSpeed(s); }}
-                                        className={`w-7 h-6 rounded-lg text-[8px] md:text-[10px] font-black transition-all ${playbackSpeed === s ? "bg-[#C4963A] text-white shadow-lg" : "text-white/50 hover:text-white"}`}
+                                        className={`w-7 h-6 rounded-lg text-[8px] md:text-[10px] font-black transition-all ${playbackSpeed === s ? "bg-red-600 text-white shadow-lg" : "text-white/50 hover:text-white"}`}
                                     >
                                         {s}x
                                     </button>
@@ -802,7 +802,7 @@ function LessonDetailContent({ params }) {
            <div className="bg-slate-900/50 border border-white/5 p-6 md:p-8 rounded-[40px] space-y-5">
               <div className="flex items-center justify-between">
                  <h3 className="text-xl font-black flex items-center gap-2 text-white">
-                    <FileText className="w-6 h-6 text-[#C4963A]" />
+                    <FileText className="w-6 h-6 text-red-500" />
                     المصادر والروابط الملحقة بالدرس
                  </h3>
                  {lesson.pdfFile && (
@@ -831,9 +831,9 @@ function LessonDetailContent({ params }) {
 
               {/* External Link (واجب / امتحان / ملف درايف) */}
               {(lesson.attachmentLink || lesson.attachment_link) && (
-                <div className="bg-gradient-to-l from-[#1B3668]/80 via-[#142038] to-[#0E1726] border-2 border-[#C4963A]/40 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl hover:border-[#C4963A] transition-all">
+                <div className="bg-gray-900 border-2 border-red-600/40 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-red-500 transition-colors">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#C4963A]/20 border border-[#C4963A]/40 flex items-center justify-center text-[#C4963A] flex-shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 flex-shrink-0">
                       <ExternalLink className="w-6 h-6" />
                     </div>
                     <div>
@@ -849,7 +849,7 @@ function LessonDetailContent({ params }) {
                     href={lesson.attachmentLink || lesson.attachment_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#C4963A] to-[#d4a84a] hover:from-[#b8872e] hover:to-[#c4963a] text-white font-black text-sm shadow-lg shadow-[#C4963A]/25 hover:scale-[1.03] active:scale-[0.98] transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm transition-colors"
                   >
                     <span>فتح الرابط الآن</span>
                     <ExternalLink className="w-4 h-4" />
@@ -861,7 +861,7 @@ function LessonDetailContent({ params }) {
               {lesson.pdfFile && (
                 <div className="bg-slate-800/50 border border-white/5 rounded-2xl p-4 flex items-center justify-between gap-4">
                    <div className="flex items-center gap-3">
-                     <div className="w-12 h-12 bg-[#C4963A]/20 rounded-xl flex items-center justify-center text-[#C4963A] flex-shrink-0">
+                     <div className="w-12 h-12 bg-red-600/20 rounded-xl flex items-center justify-center text-red-400 flex-shrink-0">
                         <FileText className="w-6 h-6" />
                      </div>
                      <div>
@@ -950,20 +950,20 @@ function LessonDetailContent({ params }) {
 
         {/* Right: Sidebar Info */}
         <div className="mt-8 lg:mt-0 space-y-6">
-           <div className="bg-gradient-to-br from-[#1B3668] to-[#122040] border border-[#C4963A]/30 p-8 rounded-[40px] shadow-xl shadow-black/40 relative overflow-hidden">
+           <div className="bg-gray-900 border border-red-600/30 p-8 rounded-3xl shadow-xl relative overflow-hidden">
               <div className="relative z-10">
                  <h2 className="text-2xl font-black mb-2 text-white">معلومات المشاهدة</h2>
-                 <p className="text-[#C4963A] text-sm mb-6 font-bold">احرص على التركيز أثناء الشرح</p>
+                 <p className="text-red-400 text-sm mb-6 font-bold">احرص على التركيز أثناء الشرح</p>
                  
                  <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 bg-white/10 rounded-2xl backdrop-blur-md">
+                    <div className="flex items-center justify-between p-4 bg-white/10 rounded-2xl">
                        <span className="text-sm font-bold opacity-70">سرعة التشغيل</span>
                        <div className="flex gap-2">
                           {[1, 1.25, 1.5, 2].map(s => (
                              <button 
                                 key={s}
                                 onClick={() => setPlaybackSpeed(s)}
-                                className={`w-8 h-8 rounded-lg text-[10px] font-black transition-all ${playbackSpeed === s ? "bg-[#C4963A] text-white shadow-lg" : "bg-black/20 hover:bg-black/30"}`}
+                                className={`w-8 h-8 rounded-lg text-[10px] font-black transition-all ${playbackSpeed === s ? "bg-red-600 text-white" : "bg-black/20 hover:bg-black/30"}`}
                              >
                                 {s}x
                              </button>
@@ -972,7 +972,6 @@ function LessonDetailContent({ params }) {
                     </div>
                  </div>
               </div>
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
            </div>
 
            <div className="bg-slate-900/50 border border-white/5 p-8 rounded-[40px] space-y-6">

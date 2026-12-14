@@ -107,7 +107,7 @@ export default function ImageUpload({
               onClick={() => fileInputRef.current?.click()}
               className="bg-white text-slate-800 px-3 py-2 rounded-xl shadow-md hover:bg-slate-100 transition-all font-bold text-xs flex items-center gap-1.5"
             >
-              <RefreshCw className="w-4 h-4 text-[#C4963A]" />
+              <RefreshCw className="w-4 h-4 text-[#DC2626]" />
               تغيير الصورة
             </button>
             <button
@@ -135,16 +135,16 @@ export default function ImageUpload({
           onPaste={handlePaste}
           tabIndex={0}
           onClick={() => fileInputRef.current?.click()}
-          className={`w-full min-h-[150px] border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-6 cursor-pointer transition-all outline-none focus:ring-2 focus:ring-[#C4963A]/40 ${
+          className={`w-full min-h-[150px] border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-6 cursor-pointer transition-all outline-none focus:ring-2 focus:ring-[#DC2626]/40 ${
             isDragging
-              ? "border-[#C4963A] bg-[#C4963A]/10 scale-[1.01]"
+              ? "border-[#DC2626] bg-[#DC2626]/10 scale-[1.01]"
               : "border-slate-300 bg-slate-50 hover:bg-slate-100"
           }`}
         >
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-2.5 transition-colors ${
               isDragging
-                ? "bg-[#C4963A] text-white"
+                ? "bg-[#DC2626] text-white"
                 : "bg-white text-slate-400 border border-slate-200"
             }`}
           >

@@ -37,30 +37,30 @@ export default function TeacherLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1726] flex items-center justify-center p-4 relative overflow-hidden" dir="rtl">
+    <div className="min-h-screen bg-[#111827] flex items-center justify-center p-4 relative overflow-hidden" dir="rtl">
       {/* Background Glow */}
-      <div className="absolute top-1/4 -right-24 w-96 h-96 bg-[#C4963A]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -left-24 w-96 h-96 bg-[#1B3668]/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -right-24 w-96 h-96 bg-[#DC2626]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-24 w-96 h-96 bg-[#111827]/30 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md bg-[#131F37] border border-white/10 rounded-[32px] p-8 sm:p-10 shadow-2xl relative z-10">
         {/* Logo & Header */}
         <div className="text-center mb-8">
-          <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-white p-1 border-2 border-[#C4963A] shadow-lg shadow-black/40">
+          <div className="w-28 h-16 mx-auto mb-4 rounded-xl bg-white p-1 border border-gray-200">
             <Image
-              src="/logo2.jpeg"
-              alt="Bridge Academy"
-              width={80}
-              height={80}
+              src="/fahem-logo.png"
+              alt="منصة فاهم"
+              width={112}
+              height={64}
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C4963A]/15 border border-[#C4963A]/30 text-[#C4963A] text-xs font-black mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-black mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
-            بوابة المعلمين
+            بوابة المعلمين — منصة فاهم
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white">تسجيل دخول المدرس</h1>
           <p className="text-slate-400 text-xs sm:text-sm mt-1">
-            أهلاً بك في لوحة تحكم المعلم الخاصة بـ Bridge Academy
+            أهلاً بك في لوحة تحكم المعلم الخاصة بمنصة فاهم التعليمية
           </p>
         </div>
 
@@ -87,7 +87,7 @@ export default function TeacherLoginPage() {
                 required
                 placeholder="010XXXXXXXX"
                 dir="ltr"
-                className="w-full bg-[#0E1726] border border-white/10 rounded-xl py-3.5 pr-12 pl-4 text-white text-sm focus:outline-none focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] transition-all font-mono"
+                className="w-full bg-[#111827] border border-white/10 rounded-xl py-3.5 pr-12 pl-4 text-white text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-all font-mono"
               />
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function TeacherLoginPage() {
                 required
                 placeholder="••••••••"
                 dir="ltr"
-                className="w-full bg-[#0E1726] border border-white/10 rounded-xl py-3.5 pr-12 pl-12 text-white text-sm focus:outline-none focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] transition-all font-mono"
+                className="w-full bg-[#111827] border border-white/10 rounded-xl py-3.5 pr-12 pl-12 text-white text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-all font-mono"
               />
               <button
                 type="button"
@@ -120,7 +120,7 @@ export default function TeacherLoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#C4963A] to-[#D4A84A] text-slate-900 font-black text-sm shadow-lg shadow-[#C4963A]/20 hover:brightness-110 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isLoading ? (
               <div className="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin" />

@@ -141,19 +141,19 @@ export default function TeacherProfile({ params }) {
               </div>
 
               {/* Contact Sidebar */}
-              <div className="bg-[#C4963A]/10 rounded-3xl p-6 border border-[#C4963A]/20">
-                <h3 className="text-lg font-black text-slate-800 mb-4">
+              <div className="bg-red-50 rounded-2xl p-6 border border-red-200">
+                <h3 className="text-lg font-black text-gray-900 mb-4">
                   التواصل والدعم
                 </h3>
                 <ul className="space-y-4">
-                  <li className="flex items-center gap-3 text-slate-600 font-bold">
-                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#C4963A] shadow-sm border border-[#C4963A]/20">
+                  <li className="flex items-center gap-3 text-gray-700 font-bold">
+                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-red-600 shadow-sm border border-red-200">
                       <Phone className="w-5 h-5" />
                     </div>
                     <span dir="ltr">{teacher.phone}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-slate-600 font-bold">
-                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#C4963A] shadow-sm border border-[#C4963A]/20">
+                  <li className="flex items-center gap-3 text-gray-700 font-bold">
+                    <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-red-600 shadow-sm border border-red-200">
                       <Mail className="w-5 h-5" />
                     </div>
                     <span className="truncate">{teacher.email}</span>
@@ -166,7 +166,7 @@ export default function TeacherProfile({ params }) {
 
         {/* Courses Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-black text-slate-900 mb-8 border-r-4 border-[#C4963A] pr-4">
+          <h2 className="text-2xl font-black text-gray-900 mb-8 border-r-4 border-red-600 pr-4">
             الكورسات المتاحة مع المدرس
           </h2>
 
@@ -174,17 +174,17 @@ export default function TeacherProfile({ params }) {
             {teacherCourses.map((course) => (
               <div
                 key={course.id}
-                className="bg-white rounded-[24px] p-6 border border-slate-100 shadow-sm hover:translate-y-[-4px] transition-all flex flex-col items-center justify-center text-center group"
+                className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:-translate-y-1 transition-all flex flex-col items-center justify-center text-center group"
               >
-                <div className="w-16 h-16 bg-slate-50 text-slate-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-[#C4963A]/10 group-hover:text-[#C4963A] transition-colors">
+                <div className="w-16 h-16 bg-gray-50 text-gray-600 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-600 transition-colors">
                   <BookOpen className="w-8 h-8" />
                 </div>
-                <h4 className="text-xl font-black text-slate-800 mb-4 group-hover:text-[#C4963A] transition-colors">
+                <h4 className="text-xl font-black text-gray-900 mb-4 group-hover:text-red-600 transition-colors">
                   {course.name}
                 </h4>
                 <Link 
                   href={`/course/${course.id}`}
-                  className="w-full py-2.5 rounded-xl bg-slate-50 text-slate-600 font-bold group-hover:bg-[#C4963A] group-hover:text-white transition-all text-sm flex items-center justify-center"
+                  className="w-full py-2.5 rounded-xl bg-gray-100 text-gray-800 font-bold group-hover:bg-red-600 group-hover:text-white transition-all text-sm flex items-center justify-center"
                 >
                   تفاصيل الكورس
                 </Link>

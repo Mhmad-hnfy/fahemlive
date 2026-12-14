@@ -115,8 +115,8 @@ function ChapterLessonsContent({ params }) {
     return (
       <div className="min-h-screen flex items-center justify-center p-8 text-center" dir="rtl">
         <div>
-          <h1 className="text-3xl font-black text-slate-800 mb-4">الباب غير موجود</h1>
-          <Link href="/" className="text-[#C4963A] font-bold hover:underline">العودة للرئيسية</Link>
+          <h1 className="text-3xl font-black text-gray-900 mb-4">الباب غير موجود</h1>
+          <Link href="/" className="text-red-600 font-bold hover:underline">العودة للرئيسية</Link>
         </div>
       </div>
     );
@@ -124,14 +124,14 @@ function ChapterLessonsContent({ params }) {
 
   if (!isUnlocked) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-8 text-center" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center p-8 text-center bg-gray-50" dir="rtl">
         <div>
-          <div className="w-16 h-16 bg-[#C4963A]/10 border border-[#C4963A]/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Shield className="w-8 h-8 text-[#C4963A]" />
+          <div className="w-16 h-16 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-8 h-8 text-red-600" />
           </div>
-          <h1 className="text-3xl font-black text-slate-800 mb-4">هذا الباب مغلق</h1>
-          <p className="text-slate-500 mb-6">يجب تفعيل الكود للوصول لهذه الدروس</p>
-          <button onClick={() => router.back()} className="text-[#C4963A] font-bold hover:underline">
+          <h1 className="text-3xl font-black text-gray-900 mb-4">هذا الباب مغلق</h1>
+          <p className="text-gray-500 mb-6">يجب تفعيل الكود للوصول لهذه الدروس</p>
+          <button onClick={() => router.back()} className="text-red-600 font-bold hover:underline">
             العودة للخلف
           </button>
         </div>
@@ -142,14 +142,14 @@ function ChapterLessonsContent({ params }) {
   // ── شاشة شهادة الإتمام ──
   if (showCertificate) {
     return (
-      <main className="min-h-screen bg-slate-50 pt-24 lg:pt-32 pb-20" dir="rtl">
+      <main className="min-h-screen bg-gray-50 pt-10 pb-20" dir="rtl">
         <div className="max-w-2xl mx-auto px-4">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-green-500/30">
-              <Trophy className="w-8 h-8 text-green-500" />
+            <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-emerald-200">
+              <Trophy className="w-8 h-8 text-emerald-600" />
             </div>
-            <h1 className="text-3xl font-black text-slate-900 mb-2">🎉 مبروك! أتممت الفصل</h1>
-            <p className="text-slate-500 font-bold">لقد اجتزت جميع دروس هذا الفصل بنجاح</p>
+            <h1 className="text-3xl font-black text-gray-900 mb-2">مبروك! أتممت الفصل</h1>
+            <p className="text-gray-500 font-bold">لقد اجتزت جميع دروس هذا الفصل بنجاح</p>
           </div>
           <Certificate
             studentName={currentUser?.name || "الطالب"}
@@ -160,7 +160,7 @@ function ChapterLessonsContent({ params }) {
           />
           <button
             onClick={() => setShowCertificate(false)}
-            className="w-full mt-4 py-3 text-slate-500 hover:text-slate-800 font-bold text-sm transition-colors"
+            className="w-full mt-4 py-3 text-gray-600 hover:text-gray-900 font-bold text-sm transition-colors"
           >
             ← العودة لقائمة الدروس
           </button>
@@ -170,20 +170,20 @@ function ChapterLessonsContent({ params }) {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 pt-24 lg:pt-32 pb-20" dir="rtl">
+    <main className="min-h-screen bg-gray-50 pt-10 pb-20" dir="rtl">
       <div className="max-w-5xl mx-auto px-4">
 
         {/* Header */}
         <div className="flex items-center gap-4 mb-10">
           <button
             onClick={() => router.back()}
-            className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-slate-400 hover:text-[#C4963A] shadow-sm border border-slate-100 transition-all"
+            className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-gray-500 hover:text-red-600 shadow-sm border border-gray-200 transition-colors"
           >
             <ArrowRight className="w-6 h-6 rotate-180" />
           </button>
           <div className="flex-1">
-            <h1 className="text-3xl font-black text-slate-900">{chapter.name}</h1>
-            <p className="text-slate-500 font-bold text-sm mt-0.5">
+            <h1 className="text-3xl font-black text-gray-900">{chapter.name}</h1>
+            <p className="text-gray-500 font-bold text-sm mt-0.5">
               {lessons.length} درس · {(quizAttempts || []).filter(a => a.userId === currentUser?.id && a.passed).length > 0 ? "جاري التقدم" : "لم تبدأ بعد"}
             </p>
           </div>
@@ -191,7 +191,7 @@ function ChapterLessonsContent({ params }) {
           {certForChapter && (
             <button
               onClick={() => setShowCertificate(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-[#C4963A]/10 text-[#C4963A] border border-[#C4963A]/30 rounded-xl font-black text-sm hover:bg-[#C4963A]/20 transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700 border border-red-200 rounded-xl font-bold text-sm hover:bg-red-100 transition-colors"
             >
               <Trophy className="w-4 h-4" />
               شهادتي
@@ -211,17 +211,17 @@ function ChapterLessonsContent({ params }) {
             return (
               <div key={lesson.id} className="space-y-0">
                 {/* Lesson Card */}
-                <div className={`group bg-white p-6 rounded-[32px] border shadow-sm transition-all duration-500 flex flex-col md:flex-row items-center gap-6 ${
+                <div className={`group bg-white p-6 rounded-3xl border shadow-sm transition-all flex flex-col md:flex-row items-center gap-6 ${
                   isLockedByQuiz
-                    ? "border-slate-200 opacity-70"
-                    : "border-slate-100 hover:shadow-xl hover:border-[#C4963A]/20"
+                    ? "border-gray-200 opacity-70"
+                    : "border-gray-200 hover:shadow-md hover:border-red-300"
                 }`}>
                   {/* Thumbnail */}
-                  <div className="relative w-full md:w-60 h-36 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0">
+                  <div className="relative w-full md:w-60 h-36 rounded-2xl overflow-hidden bg-gray-100 flex-shrink-0">
                     {lesson.banner ? (
-                      <img src={lesson.banner} alt={lesson.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                      <img src={lesson.banner} alt={lesson.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-300 bg-slate-50">
+                      <div className="w-full h-full flex items-center justify-center text-gray-300 bg-gray-50">
                         <Youtube className="w-12 h-12" />
                       </div>
                     )}
@@ -229,7 +229,7 @@ function ChapterLessonsContent({ params }) {
                       {isLockedByQuiz ? (
                         <Lock className="w-8 h-8 text-white" />
                       ) : (
-                        <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30 text-white group-hover:scale-110 transition-transform">
+                        <div className="w-12 h-12 bg-white/25 rounded-full flex items-center justify-center border border-white/40 text-white group-hover:scale-110 transition-transform">
                           <Play className="w-6 h-6 fill-current" />
                         </div>
                       )}
@@ -239,11 +239,11 @@ function ChapterLessonsContent({ params }) {
                   {/* Info */}
                   <div className="flex-1 text-right w-full">
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <span className="px-3 py-1 bg-[#C4963A]/10 text-[#C4963A] rounded-full text-[10px] font-black">
+                      <span className="px-3 py-1 bg-red-50 text-red-700 rounded-full text-[11px] font-bold">
                         الدرس {index + 1}
                       </span>
                       {lesson.pdfFile && (
-                        <span className="flex items-center gap-1 text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded-full">
+                        <span className="flex items-center gap-1 text-[10px] font-bold text-gray-700 bg-gray-100 px-2.5 py-1 rounded-full">
                           <FileText className="w-3 h-3" />
                           ملف ملخص
                         </span>
@@ -251,19 +251,19 @@ function ChapterLessonsContent({ params }) {
                       {quiz && (
                         <span className={`flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full ${
                           quizPassed
-                            ? "bg-green-50 text-green-600"
-                            : "bg-orange-50 text-orange-600"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-amber-50 text-amber-700"
                         }`}>
                           {quizPassed ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
                           {quizPassed ? "اجتزت الكويز" : "يوجد كويز"}
                         </span>
                       )}
                     </div>
-                    <h3 className={`text-xl font-black mb-2 transition-colors ${isLockedByQuiz ? "text-slate-400" : "text-slate-800 group-hover:text-[#C4963A]"}`}>
+                    <h3 className={`text-xl font-black mb-2 transition-colors ${isLockedByQuiz ? "text-gray-400" : "text-gray-900 group-hover:text-red-600"}`}>
                       {lesson.name}
                     </h3>
                     {isLockedByQuiz && (
-                      <p className="text-xs text-slate-500 font-bold flex items-center gap-1">
+                      <p className="text-xs text-gray-500 font-bold flex items-center gap-1">
                         <Lock className="w-3 h-3" />
                         يجب اجتياز الكويز السابق لفتح هذا الدرس
                       </p>
@@ -272,25 +272,25 @@ function ChapterLessonsContent({ params }) {
 
                   {/* Action Button */}
                   {isLockedByQuiz ? (
-                    <div className="w-full md:w-auto px-8 py-4 bg-slate-100 text-slate-400 font-black rounded-2xl text-center cursor-not-allowed">
+                    <div className="w-full md:w-auto px-8 py-4 bg-gray-100 text-gray-400 font-bold rounded-2xl text-center cursor-not-allowed">
                       <Lock className="w-5 h-5 mx-auto" />
                     </div>
                   ) : (
                     <Link
                       href={catIdParam ? `/lesson/${lesson.id}?catId=${catIdParam}` : `/lesson/${lesson.id}`}
-                      className="w-full md:w-auto px-8 py-4 bg-slate-900 text-white font-black rounded-2xl hover:bg-[#1B3668] shadow-lg transition-all text-center"
+                      className="w-full md:w-auto px-8 py-3.5 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-colors text-center"
                     >
                       شاهد الآن
                     </Link>
                   )}
                 </div>
 
-                {/* Quiz Block (يظهر تحت الدرس لو فيه كويز أو الطالب فاتح مراجعته) */}
+                {/* Quiz Block */}
                 {quiz && (!quizPassed || isShowingQuiz) && !isLockedByQuiz && (
                   <div className="mx-4">
-                    <div className="bg-gradient-to-r from-[#1B3668] to-[#24427D] rounded-b-[24px] p-5 border border-t-0 border-[#1B3668]/20">
+                    <div className="bg-gray-900 rounded-b-2xl p-5 border border-t-0 border-gray-800">
                       {isShowingQuiz ? (
-                        <div className="bg-slate-900/50 rounded-2xl p-6">
+                        <div className="bg-gray-950 rounded-2xl p-6">
                           <QuizComponent
                             lessonId={lesson.id}
                             lessonQuizId={quiz.id}
@@ -305,18 +305,18 @@ function ChapterLessonsContent({ params }) {
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
-                              <Shield className="w-5 h-5 text-[#C4963A]" />
+                              <Shield className="w-5 h-5 text-red-400" />
                             </div>
                             <div>
                               <p className="text-white font-black text-sm">
                                 كويز إجباري قبل الدرس التالي
                               </p>
-                              <p className="text-slate-300 text-xs font-bold flex items-center gap-2 flex-wrap">
+                              <p className="text-gray-300 text-xs font-bold flex items-center gap-2 flex-wrap">
                                 <span>يجب الحصول على {quiz.passPercentage || 50}% للمتابعة</span>
                                 {(Number(quiz.durationMinutes || quiz.duration_minutes) > 0) && (
                                   <>
                                     <span className="text-white/40">•</span>
-                                    <span className="text-amber-400 font-black">⏱️ المدة: {quiz.durationMinutes || quiz.duration_minutes} دقيقة</span>
+                                    <span className="text-red-300 font-black">المدة: {quiz.durationMinutes || quiz.duration_minutes} دقيقة</span>
                                   </>
                                 )}
                               </p>
@@ -324,7 +324,7 @@ function ChapterLessonsContent({ params }) {
                           </div>
                           <button
                             onClick={() => setActiveQuizLessonId(lesson.id)}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-[#C4963A] hover:bg-[#b8872e] text-white font-black rounded-xl transition-all text-sm shrink-0 cursor-pointer"
+                            className="flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-colors text-sm shrink-0 cursor-pointer"
                           >
                             <Play className="w-4 h-4 fill-current" />
                             ابدأ الكويز

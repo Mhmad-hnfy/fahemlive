@@ -172,10 +172,10 @@ export default function ExamBankPage() {
     <div className="space-y-8" dir="rtl">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-l from-slate-900 via-slate-850 to-slate-950 p-8 rounded-[36px] text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-[#C4963A]/10 rounded-full blur-[80px]" />
+        <div className="absolute top-0 left-0 w-64 h-64 bg-[#DC2626]/10 rounded-full blur-[80px]" />
         <div>
           <div className="flex items-center gap-3 mb-2">
-            <span className="px-3 py-1 bg-[#C4963A]/20 text-[#E8C87A] border border-[#C4963A]/30 text-xs font-black rounded-full flex items-center gap-1.5">
+            <span className="px-3 py-1 bg-[#DC2626]/20 text-[#FCA5A5] border border-[#DC2626]/30 text-xs font-black rounded-full flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               بنك الامتحانات
             </span>
@@ -187,7 +187,7 @@ export default function ExamBankPage() {
         </div>
         <button
           onClick={openNewBank}
-          className="flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#C4963A] to-[#d4a84a] text-white rounded-2xl font-black hover:from-[#b8872e] transition-all shadow-lg shrink-0"
+          className="flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white rounded-2xl font-black hover:from-[#B91C1C] transition-all shadow-lg shrink-0"
         >
           <Plus className="w-5 h-5" />
           امتحان جديد
@@ -203,7 +203,7 @@ export default function ExamBankPage() {
             placeholder="ابحث عن امتحان أو مادة..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pr-12 pl-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#C4963A] focus:outline-none font-bold text-sm text-slate-700"
+            className="w-full pr-12 pl-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#DC2626] focus:outline-none font-bold text-sm text-slate-700"
           />
         </div>
       </div>
@@ -215,7 +215,7 @@ export default function ExamBankPage() {
             <BookOpen className="w-16 h-16 text-slate-200 mx-auto mb-4" />
             <h3 className="text-xl font-black text-slate-800 mb-2">لا توجد امتحانات بعد</h3>
             <p className="text-slate-400 text-sm mb-6">اضغط على زر "امتحان جديد" لإنشاء أول امتحان في البنك</p>
-            <button onClick={openNewBank} className="px-6 py-3 bg-[#C4963A] text-white font-black rounded-xl hover:bg-[#b8872e] transition-all">
+            <button onClick={openNewBank} className="px-6 py-3 bg-[#DC2626] text-white font-black rounded-xl hover:bg-[#B91C1C] transition-all">
               إنشاء امتحان الآن
             </button>
           </div>
@@ -230,7 +230,7 @@ export default function ExamBankPage() {
                 onClick={() => setExpandedBank(isExpanded ? null : bank.id)}
               >
                 <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-lg shadow-sm border transition-colors ${isExpanded ? "bg-[#C4963A] text-white border-[#C4963A]" : "bg-[#FDF8F0] text-[#C4963A] border-[#F0DDB8]"}`}>
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-lg shadow-sm border transition-colors ${isExpanded ? "bg-[#DC2626] text-white border-[#DC2626]" : "bg-[#FEF2F2] text-[#DC2626] border-[#F0DDB8]"}`}>
                     {bank.subjectName?.charAt(0) || "؟"}
                   </div>
                   <div>
@@ -264,7 +264,7 @@ export default function ExamBankPage() {
                     <span className="text-sm font-black text-slate-600">{questions.length} سؤال</span>
                     <button
                       onClick={() => openNewQuestion(bank.id)}
-                      className="flex items-center gap-1.5 px-4 py-2 bg-[#1B3668] text-white font-black rounded-xl hover:bg-[#24427D] text-xs transition-all shadow-sm"
+                      className="flex items-center gap-1.5 px-4 py-2 bg-[#111827] text-white font-black rounded-xl hover:bg-[#1F2937] text-xs transition-all shadow-sm"
                     >
                       <Plus className="w-3.5 h-3.5" /> إضافة سؤال
                     </button>
@@ -280,7 +280,7 @@ export default function ExamBankPage() {
                           className={`flex items-start gap-3 p-4 cursor-pointer transition-colors ${isQExpanded ? "bg-slate-50 border-b border-slate-100" : "hover:bg-slate-50/50"}`}
                           onClick={() => setExpandedQuestion(isQExpanded ? null : q.id)}
                         >
-                          <span className="w-7 h-7 rounded-xl bg-[#1B3668]/10 text-[#1B3668] flex items-center justify-center font-black text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-xl bg-[#111827]/10 text-[#111827] flex items-center justify-center font-black text-xs shrink-0">
                             {qi + 1}
                           </span>
                           <div className="flex-1">
@@ -323,7 +323,7 @@ export default function ExamBankPage() {
                             ))}
                             <button
                               onClick={() => openNewChoice(q.id)}
-                              className="w-full flex items-center justify-center gap-1.5 py-2.5 border border-dashed border-[#C4963A]/50 text-[#C4963A] font-black rounded-xl hover:bg-[#FDF8F0] text-xs transition-all"
+                              className="w-full flex items-center justify-center gap-1.5 py-2.5 border border-dashed border-[#DC2626]/50 text-[#DC2626] font-black rounded-xl hover:bg-[#FEF2F2] text-xs transition-all"
                             >
                               <Plus className="w-3.5 h-3.5" /> إضافة خيار
                             </button>
@@ -365,7 +365,7 @@ export default function ExamBankPage() {
                   value={bankForm.name}
                   onChange={e => setBankForm({ ...bankForm, name: e.target.value })}
                   placeholder="مثال: اختبار الوحدة الأولى"
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold text-sm"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold text-sm"
                 />
               </div>
               <div>
@@ -375,7 +375,7 @@ export default function ExamBankPage() {
                   value={bankForm.subjectName}
                   onChange={e => setBankForm({ ...bankForm, subjectName: e.target.value })}
                   placeholder="مثال: كيمياء، فيزياء، رياضيات..."
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold text-sm"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold text-sm"
                 />
               </div>
               <div>
@@ -391,14 +391,14 @@ export default function ExamBankPage() {
                       subjectName: prev.subjectName || cObj?.name || ""
                     }));
                   }}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] outline-none font-bold text-sm bg-white"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] outline-none font-bold text-sm bg-white"
                 >
                   <option value="">بدون ربط بكورس</option>
                   {(courses || []).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSaveBank} className="flex-1 py-3 font-black text-white bg-[#C4963A] hover:bg-[#b8872e] rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                <button onClick={handleSaveBank} className="flex-1 py-3 font-black text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
                   <Save className="w-4 h-4" />
                   {editingBank ? "حفظ التعديلات" : "إنشاء الامتحان"}
                 </button>
@@ -431,7 +431,7 @@ export default function ExamBankPage() {
                   onChange={e => setQuestionForm({ ...questionForm, questionText: e.target.value })}
                   placeholder="اكتب نص السؤال هنا..."
                   rows={3}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold text-sm resize-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold text-sm resize-none"
                 />
               </div>
               <div>
@@ -450,11 +450,11 @@ export default function ExamBankPage() {
                   type="number"
                   value={questionForm.sortOrder}
                   onChange={e => setQuestionForm({ ...questionForm, sortOrder: parseInt(e.target.value) || 0 })}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] outline-none font-bold text-sm"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] outline-none font-bold text-sm"
                 />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSaveQuestion} className="flex-1 py-3 font-black text-white bg-[#1B3668] hover:bg-[#24427D] rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                <button onClick={handleSaveQuestion} className="flex-1 py-3 font-black text-white bg-[#111827] hover:bg-[#1F2937] rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
                   <Save className="w-4 h-4" />
                   {editingQuestion ? "حفظ التعديلات" : "إضافة السؤال"}
                 </button>
@@ -487,7 +487,7 @@ export default function ExamBankPage() {
                   value={choiceForm.choiceText}
                   onChange={e => setChoiceForm({ ...choiceForm, choiceText: e.target.value })}
                   placeholder="اكتب الخيار هنا..."
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] outline-none font-bold text-sm"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] outline-none font-bold text-sm"
                   autoFocus
                 />
               </div>
@@ -505,7 +505,7 @@ export default function ExamBankPage() {
                 </label>
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSaveChoice} className="flex-1 py-3 font-black text-white bg-[#C4963A] hover:bg-[#b8872e] rounded-xl shadow-lg transition-all">
+                <button onClick={handleSaveChoice} className="flex-1 py-3 font-black text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-xl shadow-lg transition-all">
                   {editingChoice ? "حفظ التعديلات" : "إضافة الخيار"}
                 </button>
                 <button onClick={() => { setChoiceModal(false); setEditingChoice(null); }} className="px-6 py-3 font-black text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all">

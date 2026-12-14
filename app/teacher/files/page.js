@@ -190,7 +190,7 @@ export default function TeacherFilesPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-            <FileText className="w-8 h-8 text-[#C4963A]" />
+            <FileText className="w-8 h-8 text-[#DC2626]" />
             المذكرات وملفات PDF لمادتي
           </h1>
           <p className="text-slate-500 mt-2 font-medium">
@@ -204,9 +204,9 @@ export default function TeacherFilesPage() {
             setFileMeta({ fileName: "", fileSize: "", isDrive: false });
             setShowModal(true);
           }}
-          className="px-6 py-2.5 bg-[#1B3668] hover:bg-[#24427D] text-white font-bold rounded-xl shadow-md shadow-[#1B3668]/20 transition-all flex items-center gap-2"
+          className="px-6 py-2.5 bg-[#111827] hover:bg-[#1F2937] text-white font-bold rounded-xl shadow-md shadow-[#111827]/20 transition-all flex items-center gap-2"
         >
-          <Plus className="w-5 h-5 text-[#C4963A]" />
+          <Plus className="w-5 h-5 text-[#DC2626]" />
           إضافة مذكرة جديدة
         </button>
       </div>
@@ -220,7 +220,7 @@ export default function TeacherFilesPage() {
             placeholder="ابحث عن مذكرة باسمها..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:border-[#C4963A]"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:border-[#DC2626]"
           />
         </div>
 
@@ -229,7 +229,7 @@ export default function TeacherFilesPage() {
           <select
             value={lessonFilter}
             onChange={(e) => setLessonFilter(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 outline-none focus:border-[#C4963A]"
+            className="bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 outline-none focus:border-[#DC2626]"
           >
             <option value="all">كل المذكرات ({myFiles.length})</option>
             <option value="general">مذكرات عامة للمادة</option>
@@ -257,7 +257,7 @@ export default function TeacherFilesPage() {
               setFileMeta({ fileName: "", fileSize: "", isDrive: false });
               setShowModal(true);
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs"
+            className="px-5 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs"
           >
             إضافة مذكرة الآن
           </button>
@@ -329,7 +329,7 @@ export default function TeacherFilesPage() {
                     disabled={openingFileId === file.id}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
                       file.fileType === "drive" || isDrive
-                        ? "bg-[#1B3668] hover:bg-[#24427D] text-white"
+                        ? "bg-[#111827] hover:bg-[#1F2937] text-white"
                         : "bg-emerald-600 hover:bg-emerald-700 text-white"
                     } ${openingFileId === file.id ? "opacity-60 cursor-not-allowed" : "hover:scale-[1.02] active:scale-[0.98]"}`}
                   >
@@ -372,7 +372,7 @@ export default function TeacherFilesPage() {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-[32px] w-full max-w-lg shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in duration-200">
             <h2 className="text-xl font-black text-slate-800 mb-2 flex items-center gap-2">
-              <FileText className="w-6 h-6 text-[#C4963A]" />
+              <FileText className="w-6 h-6 text-[#DC2626]" />
               <span>إضافة مذكرة واختيار الفيديو التابع لها</span>
             </h2>
             <p className="text-xs text-slate-400 font-bold mb-6">
@@ -389,7 +389,7 @@ export default function TeacherFilesPage() {
                   name="title"
                   required
                   placeholder="مثال: مذكرة شرح ومسائل المحاضرة الأولى"
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] outline-none font-bold"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] outline-none font-bold"
                 />
               </div>
 
@@ -403,7 +403,7 @@ export default function TeacherFilesPage() {
                 <select
                   value={selectedLessonId}
                   onChange={(e) => setSelectedLessonId(e.target.value)}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold bg-white focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold bg-white focus:border-[#DC2626] outline-none"
                 >
                   <option value="">-- مذكرة عامة للمادة (لا تتبع فيديو محدد) --</option>
                   {availableChapters.map((chapter) => {
@@ -455,7 +455,7 @@ export default function TeacherFilesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs hover:bg-[#24427D] shadow-md transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs hover:bg-[#1F2937] shadow-md transition-all"
                 >
                   حفظ المذكرة
                 </button>

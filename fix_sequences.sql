@@ -1,7 +1,3 @@
--- ==============================================================================
--- 🚀 تحديث عدادات الترقيم التلقائي (Sequences) لجميع الجداول
--- افتح هذا الملف في: Supabase -> SQL Editor -> الصق واضغط Run
--- ==============================================================================
 
 SELECT setval(pg_get_serial_sequence('public.categories', 'id'), COALESCE(max(id), 1)) FROM public.categories;
 SELECT setval(pg_get_serial_sequence('public.classes', 'id'), COALESCE(max(id), 1)) FROM public.classes;

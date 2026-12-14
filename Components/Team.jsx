@@ -1,75 +1,155 @@
 "use client";
-import React from "react";
+import React, { useMemo } from "react";
 import { useGlobalStore } from "@/lib/store";
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
+import {
+  STUDENT_CURRICULA,
+  getCurriculumLabel,
+  parseCurricula,
+  tutorMatchesCurriculum,
+} from "@/lib/privateSessionsHelper";
 
 export default function Team() {
-  const { teachers } = useGlobalStore();
+  const { teachers, selectedCurriculum, setSelectedCurriculum } =
+    useGlobalStore();
   const activeTeachers = teachers.filter((t) => t.status === "نشط");
 
+  const filteredTeachers = useMemo(() => {
+    if (!selectedCurriculum || selectedCurriculum === "all")
+      return activeTeachers;
+    return activeTeachers.filter((t) =>
+      tutorMatchesCurriculum(t, selectedCurriculum),
+    );
+  }, [activeTeachers, selectedCurriculum]);
+
+  if (activeTeachers.length === 0) return null;
+
   return (
-    <section className="py-20 bg-slate-50" dir="rtl">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-4">
-           تعرف على فريق Bridge Academy 
+    <section className="py-16 bg-gray-50 border-t border-gray-200" dir="rtl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
+            فريق المعلمين في منصة فاهم
           </h2>
-          <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-            نخبة من الخبراء والمعلمين يسعون لتقديم أفضل تجربة تعليمية لمساعدتك
-            على التفوق والنجاح.
+          <p className="text-gray-600 text-base max-w-2xl mx-auto font-medium">
+            اختر مسارك الدراسي ليظهر لك المعلمون المتخصصون في منهجك.
           </p>
-          <div className="w-24 h-1.5 bg-[#C4963A] mx-auto mt-6 rounded-full" />
+          <div className="w-16 h-1 bg-red-600 mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-8 max-w-6xl mx-auto">
-          {activeTeachers.map((member, index) => (
-            <div
-              key={member.id || index}
-              className="w-full sm:w-[520px] group bg-white text-slate-800 rounded-2xl sm:rounded-[24px] flex flex-col overflow-hidden shadow-xl border border-[#C4963A]/20 hover:shadow-[#C4963A]/20 hover:-translate-y-2 transition-all duration-500"
+        {/* Curriculum Filter Pills */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <button
+            type="button"
+            onClick={() => setSelectedCurriculum("all")}
+            className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+              !selectedCurriculum || selectedCurriculum === "all"
+                ? "bg-red-600 border-red-600 text-white"
+                : "bg-white border-gray-200 text-gray-700 hover:border-red-300"
+            }`}
+          >
+            جميع المدرسين ({activeTeachers.length})
+          </button>
+          {STUDENT_CURRICULA.map((c) => {
+            const active = selectedCurriculum === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setSelectedCurriculum(c.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                  active
+                    ? "bg-red-600 border-red-600 text-white"
+                    : "bg-white border-gray-200 text-gray-700 hover:border-red-300"
+                }`}
+              >
+                {c.shortLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {filteredTeachers.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center max-w-xl mx-auto">
+            <p className="text-gray-700 font-bold text-sm mb-3">
+              لا يوجد مدرسو كورسات مسجلة مصنفون حالياً لمسار{" "}
+              <span className="text-red-600">
+                {getCurriculumLabel(selectedCurriculum, true)}
+              </span>
+              .
+            </p>
+            <Link
+              href={`/private-lessons?curriculum=${encodeURIComponent(selectedCurriculum)}`}
+              className="inline-block px-5 py-2.5 bg-red-600 text-white text-xs font-bold rounded-xl hover:bg-red-700 transition-colors"
             >
-              {/* Image */}
-              <div className="relative h-[220px] sm:h-[300px] overflow-hidden bg-[#C4963A]/10">
-                {member.image ? (
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                  />
-                ) : (
-                  <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-[#C4963A]/10 to-[#C4963A]/20">
-                    <GraduationCap className="w-16 h-16 text-[#C4963A]/50" />
+              تصفح مدرسي الحصص البرايفت لهذا المسار
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredTeachers.map((member, index) => {
+              const memberCurricula = parseCurricula(member.curricula);
+              return (
+                <div
+                  key={member.id || index}
+                  className="group bg-white text-gray-800 rounded-2xl flex flex-col overflow-hidden shadow-sm border border-gray-200 hover:border-red-300 hover:shadow-md transition-all"
+                >
+                  <div className="relative h-56 overflow-hidden bg-red-50">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="h-full w-full flex items-center justify-center bg-red-50">
+                        <GraduationCap className="w-14 h-14 text-red-300" />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              {/* Info */}
-              <div className="px-5 py-4 sm:px-6 sm:py-5 flex flex-col gap-2 bg-white relative">
-                {/* Gold accent line */}
-                <div className="absolute top-0 right-0 left-0 h-[3px] bg-gradient-to-r from-[#C4963A] to-[#D4A84A] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="p-5 flex flex-col gap-2 bg-white flex-1 justify-between border-t border-gray-100">
+                    <div>
+                      <h3 className="text-lg font-black text-gray-900 group-hover:text-red-600 transition-colors line-clamp-1">
+                        {member.name}
+                      </h3>
+                      {member.subject && (
+                        <p className="text-xs font-bold text-red-600 mt-0.5">
+                          {member.subject}
+                        </p>
+                      )}
+                      {memberCurricula.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          {memberCurricula.map((cid) => (
+                            <span
+                              key={cid}
+                              className="px-2 py-0.5 rounded-md bg-gray-100 text-gray-700 text-[10px] font-bold"
+                            >
+                              {getCurriculumLabel(cid, true)}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <p className="text-xs sm:text-sm text-gray-500 font-medium mt-2 line-clamp-2">
+                        {member.bio || "مدرس متميز في منصة فاهم التعليمية"}
+                      </p>
+                    </div>
 
-                <h3 className="text-base sm:text-xl font-black tracking-tight text-slate-900 group-hover:text-[#C4963A] transition-colors text-right line-clamp-1">
-                  {member.name}
-                </h3>
-
-                <div className="w-full h-px bg-[#C4963A]/15 my-1" />
-
-                <p className="text-xs sm:text-sm text-slate-500 font-medium text-right line-clamp-2 min-h-[2.5rem]">
-                  {member.bio || "مدرس متميز في Bridge Academy"}
-                </p>
-
-                <div className="pt-2 border-t border-slate-50">
-                  <Link
-                    href={`/teachers/${member.id}`}
-                    className="text-xs sm:text-sm font-bold text-[#C4963A] hover:text-[#A87C24] transition-colors"
-                  >
-                    عرض الملف الشخصي &larr;
-                  </Link>
+                    <div className="pt-3 mt-2 border-t border-gray-100">
+                      <Link
+                        href={`/teachers/${member.id}`}
+                        className="text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 transition-colors"
+                      >
+                        عرض الملف الشخصي والكورسات &larr;
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

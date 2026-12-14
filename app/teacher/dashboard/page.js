@@ -104,11 +104,11 @@ export default function TeacherDashboardPage() {
   return (
     <div className="space-y-8" dir="rtl">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#1B3668] to-[#24427D] rounded-[32px] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-[#1B3668]/20">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#C4963A]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-[#111827] to-[#1F2937] rounded-[32px] p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-[#111827]/20">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#DC2626]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#C4963A] text-xs font-black mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#DC2626] text-xs font-black mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               مرحباً بك في لوحة المعلم
             </div>
@@ -116,7 +116,7 @@ export default function TeacherDashboardPage() {
               أهلاً، أستاذ {teacher?.name} 🌟
             </h1>
             <p className="text-white/80 text-sm max-w-xl">
-              مادتك الدراسية: <span className="font-bold text-[#C4963A]">{teacher?.subject}</span>
+              مادتك الدراسية: <span className="font-bold text-[#DC2626]">{teacher?.subject}</span>
               {linkedCourse && <span> — مرتبطة بكورس: {linkedCourse.name}</span>}
               . يمكنك متابعة طلابك، إضافة الدروس، ووضع الامتحانات بكل سهولة.
             </p>
@@ -126,7 +126,7 @@ export default function TeacherDashboardPage() {
             {teacher?.canAddVideos !== false && (
               <Link
                 href="/teacher/videos"
-                className="px-5 py-2.5 rounded-xl bg-[#C4963A] hover:bg-[#D4A84A] text-slate-900 font-black text-xs shadow-md transition-all flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#EF4444] text-slate-900 font-black text-xs shadow-md transition-all flex items-center gap-2"
               >
                 <Video className="w-4 h-4" />
                 إضافة فيديو
@@ -148,7 +148,7 @@ export default function TeacherDashboardPage() {
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1B3668] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#111827] flex items-center justify-center shrink-0">
             <Video className="w-6 h-6" />
           </div>
           <div>
@@ -178,12 +178,12 @@ export default function TeacherDashboardPage() {
         </div>
 
         <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#C4963A]/10 text-[#C4963A] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#DC2626]/10 text-[#DC2626] flex items-center justify-center shrink-0">
             <TrendingUp className="w-6 h-6" />
           </div>
           <div>
             <span className="text-xs font-bold text-slate-400 block mb-1">نسبة نجاح الطلاب</span>
-            <span className="text-2xl font-black text-[#C4963A]">{stats.passRate}%</span>
+            <span className="text-2xl font-black text-[#DC2626]">{stats.passRate}%</span>
           </div>
         </div>
       </div>
@@ -193,7 +193,7 @@ export default function TeacherDashboardPage() {
         {/* Quick Actions based on permissions */}
         <div className="bg-white p-6 rounded-[28px] border border-slate-100 shadow-sm">
           <h3 className="text-lg font-black text-slate-900 mb-4 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#C4963A]" />
+            <BookOpen className="w-5 h-5 text-[#DC2626]" />
             الأقسام المتاحة لك
           </h3>
           <div className="space-y-3">
@@ -203,7 +203,7 @@ export default function TeacherDashboardPage() {
                 className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 transition-colors group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-blue-100 text-[#1B3668] flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-blue-100 text-[#111827] flex items-center justify-center">
                     <Video className="w-4 h-4" />
                   </div>
                   <div>
@@ -276,13 +276,13 @@ export default function TeacherDashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-[#C4963A]" />
+                <Trophy className="w-5 h-5 text-[#DC2626]" />
                 آخر نتائج كويزات مادتك
               </h3>
               {teacher?.canViewStudents !== false && (
                 <Link
                   href="/teacher/students"
-                  className="text-xs text-[#1B3668] font-bold hover:underline"
+                  className="text-xs text-[#111827] font-bold hover:underline"
                 >
                   عرض الكل
                 </Link>

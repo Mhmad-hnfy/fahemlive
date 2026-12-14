@@ -63,9 +63,9 @@ export default function ClassesManagement() {
             setShowAddClassModal(true);
             setUploadedImage("");
           }}
-          className="px-6 py-2.5 bg-[#1B3668] hover:bg-[#24427D] text-white font-bold rounded-xl shadow-md shadow-[#1B3668]/20 transition-all flex items-center gap-2"
+          className="px-6 py-2.5 bg-[#111827] hover:bg-[#1F2937] text-white font-bold rounded-xl shadow-md shadow-[#111827]/20 transition-all flex items-center gap-2"
         >
-          <Plus className="w-5 h-5 text-[#C4963A]" />
+          <Plus className="w-5 h-5 text-[#DC2626]" />
           إضافة صف جديد
         </button>
       </div>
@@ -141,7 +141,7 @@ export default function ClassesManagement() {
                 </button>
                 <button
                   onClick={() => deleteClass(cls.id)}
-                  className="flex items-center gap-1 text-sm font-bold text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] px-3 py-2 rounded-lg transition-colors"
+                  className="flex items-center gap-1 text-sm font-bold text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] px-3 py-2 rounded-lg transition-colors"
                 >
                   <Trash className="w-4 h-4" /> حذف
                 </button>
@@ -172,7 +172,7 @@ export default function ClassesManagement() {
                   name="name"
                   defaultValue={editingClass ? editingClass.name : ""}
                   placeholder="مثال: الصف الأول الإعدادي"
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] transition-all outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-all outline-none"
                   required
                 />
               </div>
@@ -184,7 +184,7 @@ export default function ClassesManagement() {
                 <select
                   name="categoryId"
                   defaultValue={editingClass ? editingClass.categoryId : ""}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] transition-all outline-none bg-white"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-all outline-none bg-white"
                   required
                 >
                   <option value="">اختر الفئة الدراسية...</option>
@@ -209,7 +209,7 @@ export default function ClassesManagement() {
                   name="isActive"
                   id="isActive"
                   defaultChecked={editingClass ? editingClass.active : true}
-                  className="w-5 h-5 accent-[#1B3668] border-slate-300 rounded"
+                  className="w-5 h-5 accent-[#111827] border-slate-300 rounded"
                 />
                 <label
                   htmlFor="isActive"
@@ -222,7 +222,7 @@ export default function ClassesManagement() {
               <div className="flex gap-3 pt-6">
                 <button
                   type="submit"
-                  className="flex-1 py-3 font-bold text-white bg-[#1B3668] hover:bg-[#24427D] rounded-xl shadow-md transition-all shadow-[#1B3668]/20"
+                  className="flex-1 py-3 font-bold text-white bg-[#111827] hover:bg-[#1F2937] rounded-xl shadow-md transition-all shadow-[#111827]/20"
                 >
                   {editingClass ? "حفظ التعديلات" : "إضافة الصف"}
                 </button>

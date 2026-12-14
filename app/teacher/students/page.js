@@ -166,7 +166,7 @@ export default function TeacherStudentsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-            <Users className="w-8 h-8 text-[#C4963A]" />
+            <Users className="w-8 h-8 text-[#DC2626]" />
             متابعة نتائج الطلاب في مادتي
           </h1>
           <p className="text-slate-500 mt-2 font-medium">
@@ -184,7 +184,7 @@ export default function TeacherStudentsPage() {
             placeholder="ابحث باسم الطالب، الهاتف، أو الدرس..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A]"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626]/50 focus:border-[#DC2626]"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function TeacherStudentsPage() {
           <select
             value={filterResult}
             onChange={(e) => setFilterResult(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/50"
           >
             <option value="all">جميع الحالات ({enrichedAttempts.length})</option>
             <option value="passed">الناجحون فقط</option>
@@ -235,7 +235,7 @@ export default function TeacherStudentsPage() {
 
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-800">{attempt.lessonName}</div>
-                      <div className="text-xs text-[#C4963A] font-semibold">{attempt.bankName}</div>
+                      <div className="text-xs text-[#DC2626] font-semibold">{attempt.bankName}</div>
                     </td>
 
                     <td className="py-3.5 px-4 text-center">
@@ -292,7 +292,7 @@ export default function TeacherStudentsPage() {
                         onClick={() => handleReset(attempt.id, attempt.studentName)}
                         disabled={resettingId === attempt.id}
                         title="إعادة فتح المحاولة فوراً للطالب"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#1B3668] hover:text-white text-slate-700 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#111827] hover:text-white text-slate-700 transition-colors disabled:opacity-50"
                       >
                         <RotateCcw
                           className={`w-3.5 h-3.5 ${

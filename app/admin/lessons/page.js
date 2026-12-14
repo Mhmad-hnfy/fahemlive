@@ -387,11 +387,11 @@ export default function LessonsManagement() {
     <div className="space-y-8" dir="rtl">
       {/* Title Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-l from-slate-900 via-slate-850 to-slate-950 p-8 rounded-[36px] text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-64 h-64 bg-[#C4963A]/10 rounded-full blur-[80px] -z-10"></div>
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#C4963A]/5 rounded-full blur-[100px] -z-10"></div>
+        <div className="absolute top-0 left-0 w-64 h-64 bg-[#DC2626]/10 rounded-full blur-[80px] -z-10"></div>
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#DC2626]/5 rounded-full blur-[100px] -z-10"></div>
         <div>
           <div className="flex items-center gap-3 mb-2">
-            <span className="px-3 py-1 bg-[#C4963A]/20 text-[#E8C87A] border border-[#C4963A]/30 text-xs font-black rounded-full flex items-center gap-1.5">
+            <span className="px-3 py-1 bg-[#DC2626]/20 text-[#FCA5A5] border border-[#DC2626]/30 text-xs font-black rounded-full flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               منظم بالكامل
             </span>
@@ -401,7 +401,7 @@ export default function LessonsManagement() {
         </div>
         <button
           onClick={() => { resetForm(); setIsModalOpen(true); }}
-          className="flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#C4963A] to-[#d4a84a] text-white rounded-2xl font-black hover:from-[#b8872e] hover:to-[#c4963a] transition-all shadow-lg shadow-[#C4963A]/20 border border-[#C4963A]/20 active:scale-95 shrink-0"
+          className="flex items-center justify-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white rounded-2xl font-black hover:from-[#B91C1C] hover:to-[#DC2626] transition-all shadow-lg shadow-[#DC2626]/20 border border-[#DC2626]/20 active:scale-95 shrink-0"
         >
           <Plus className="w-5.5 h-5.5 stroke-[3px]" />
           إضافة درس جديد
@@ -417,7 +417,7 @@ export default function LessonsManagement() {
             <input
               type="text"
               placeholder="البحث عن درس بالاسم..."
-              className="w-full pr-12 pl-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-[#C4963A] focus:bg-white focus:outline-none font-bold transition-all text-slate-700 placeholder-slate-400"
+              className="w-full pr-12 pl-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-[#DC2626] focus:bg-white focus:outline-none font-bold transition-all text-slate-700 placeholder-slate-400"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -445,14 +445,14 @@ export default function LessonsManagement() {
             <div className="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1">
               <button
                 onClick={() => setViewMode("grouped")}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-sm transition-all ${viewMode === "grouped" ? "bg-white text-[#C4963A] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-sm transition-all ${viewMode === "grouped" ? "bg-white text-[#DC2626] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
               >
                 <FolderTree className="w-4 h-4" />
                 شجرة التصنيفات
               </button>
               <button
                 onClick={() => setViewMode("grid")}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-sm transition-all ${viewMode === "grid" ? "bg-white text-[#C4963A] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-sm transition-all ${viewMode === "grid" ? "bg-white text-[#DC2626] shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
               >
                 <Grid className="w-4 h-4" />
                 شبكة الدروس
@@ -464,12 +464,12 @@ export default function LessonsManagement() {
         {/* Filter Dropdowns Grid */}
         <div className="bg-slate-50/50 p-5 rounded-2xl border border-slate-100">
           <div className="flex items-center gap-2 text-slate-700 font-black text-sm mb-4">
-            <SlidersHorizontal className="w-4.5 h-4.5 text-[#C4963A]" />
+            <SlidersHorizontal className="w-4.5 h-4.5 text-[#DC2626]" />
             <span>فلاتر تصفية ذكية</span>
             {(filterCategory || filterCourse || filterChapter || filterStatus || searchQuery) && (
               <button
                 onClick={clearAllFilters}
-                className="mr-auto text-xs text-[#C4963A] hover:text-[#b8872e] font-black flex items-center gap-1 bg-[#FDF8F0] hover:bg-[#FBF0DC] px-3 py-1.5 rounded-lg transition-all"
+                className="mr-auto text-xs text-[#DC2626] hover:text-[#B91C1C] font-black flex items-center gap-1 bg-[#FEF2F2] hover:bg-[#FBF0DC] px-3 py-1.5 rounded-lg transition-all"
               >
                 <RotateCcw className="w-3 h-3" />
                 إعادة ضبط
@@ -482,7 +482,7 @@ export default function LessonsManagement() {
             <div className="space-y-1.5">
               <label className="text-xs font-black text-slate-500 pr-1">المرحلة الدراسية</label>
               <select
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#C4963A] focus:outline-none transition-all cursor-pointer text-slate-700"
+                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#DC2626] focus:outline-none transition-all cursor-pointer text-slate-700"
                 value={filterCategory}
                 onChange={(e) => {
                   setFilterCategory(e.target.value);
@@ -499,7 +499,7 @@ export default function LessonsManagement() {
             <div className="space-y-1.5">
               <label className="text-xs font-black text-slate-500 pr-1">المادة الدراسية</label>
               <select
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#C4963A] focus:outline-none transition-all cursor-pointer text-slate-700"
+                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#DC2626] focus:outline-none transition-all cursor-pointer text-slate-700"
                 value={filterCourse}
                 onChange={(e) => {
                   setFilterCourse(e.target.value);
@@ -515,7 +515,7 @@ export default function LessonsManagement() {
             <div className="space-y-1.5">
               <label className="text-xs font-black text-slate-500 pr-1">الباب / الفصل</label>
               <select
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#C4963A] focus:outline-none transition-all cursor-pointer text-slate-700"
+                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#DC2626] focus:outline-none transition-all cursor-pointer text-slate-700"
                 value={filterChapter}
                 onChange={(e) => setFilterChapter(e.target.value)}
               >
@@ -528,7 +528,7 @@ export default function LessonsManagement() {
             <div className="space-y-1.5">
               <label className="text-xs font-black text-slate-500 pr-1">حالة الدرس</label>
               <select
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#C4963A] focus:outline-none transition-all cursor-pointer text-slate-700"
+                className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white font-bold text-sm focus:border-[#DC2626] focus:outline-none transition-all cursor-pointer text-slate-700"
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
               >
@@ -556,7 +556,7 @@ export default function LessonsManagement() {
               </p>
               <button
                 onClick={clearAllFilters}
-                className="px-6 py-3 bg-[#C4963A] text-white font-black rounded-xl hover:bg-[#b8872e] transition-all text-sm shadow-md"
+                className="px-6 py-3 bg-[#DC2626] text-white font-black rounded-xl hover:bg-[#B91C1C] transition-all text-sm shadow-md"
               >
                 إعادة ضبط كل فلاتر التصفية
               </button>
@@ -567,7 +567,7 @@ export default function LessonsManagement() {
                 <div key={category.id} className="bg-white rounded-[32px] border border-slate-150 shadow-sm overflow-hidden p-6 lg:p-8 space-y-6">
                   {/* Category Level */}
                   <div className="border-b border-slate-100 pb-4 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#FDF8F0] text-[#C4963A] rounded-xl flex items-center justify-center font-black text-lg shadow-sm border border-[#F0DDB8]">
+                    <div className="w-10 h-10 bg-[#FEF2F2] text-[#DC2626] rounded-xl flex items-center justify-center font-black text-lg shadow-sm border border-[#F0DDB8]">
                       {category.name.charAt(0)}
                     </div>
                     <div>
@@ -582,10 +582,10 @@ export default function LessonsManagement() {
                       <div key={course.id} className="bg-slate-50/40 rounded-3xl p-5 border border-slate-100 space-y-4 shadow-xs">
                         <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
                           <h4 className="text-lg font-black text-slate-800 flex items-center gap-2">
-                            <BookOpen className="w-5 h-5 text-[#C4963A]" />
+                            <BookOpen className="w-5 h-5 text-[#DC2626]" />
                             <span>{course.name}</span>
                           </h4>
-                          <span className="text-[11px] font-black bg-[#FDF8F0] text-[#C4963A] px-3 py-1 rounded-full border border-[#F0DDB8]">
+                          <span className="text-[11px] font-black bg-[#FEF2F2] text-[#DC2626] px-3 py-1 rounded-full border border-[#F0DDB8]">
                             {category.name}
                           </span>
                         </div>
@@ -602,7 +602,7 @@ export default function LessonsManagement() {
                                         className={`flex items-center justify-between p-4 cursor-pointer select-none transition-colors ${isExpanded ? "bg-slate-50/80 border-b border-slate-100" : "bg-white hover:bg-slate-50/50"}`}
                                       >
                                         <div className="flex items-center gap-3">
-                                          <div className={`p-2 rounded-xl transition-colors ${isExpanded ? "bg-[#C4963A] text-white" : "bg-slate-100 text-slate-500"}`}>
+                                          <div className={`p-2 rounded-xl transition-colors ${isExpanded ? "bg-[#DC2626] text-white" : "bg-slate-100 text-slate-500"}`}>
                                             <Layers className="w-4 h-4" />
                                           </div>
                                           <div>
@@ -647,7 +647,7 @@ export default function LessonsManagement() {
                                                   onDragOver={(e) => e.preventDefault()}
                                                   className={`transition-colors group ${
                                                     draggingChapterId === ch.id && dragLessonId.current === lesson.id
-                                                      ? "opacity-40 bg-[#FDF8F0]"
+                                                      ? "opacity-40 bg-[#FEF2F2]"
                                                       : "hover:bg-slate-50/50"
                                                   }`}
                                                 >
@@ -666,7 +666,7 @@ export default function LessonsManagement() {
                                                           <LucideImage className="w-4 h-4" />
                                                         </div>
                                                       )}
-                                                      <span className="font-bold text-sm text-slate-800 group-hover:text-[#C4963A] transition-colors">{lesson.name}</span>
+                                                      <span className="font-bold text-sm text-slate-800 group-hover:text-[#DC2626] transition-colors">{lesson.name}</span>
                                                     </div>
                                                   </td>
                                                   
@@ -677,7 +677,7 @@ export default function LessonsManagement() {
                                                         href={lesson.youtubeLink || lesson.videoUrl}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-1.5 text-[#C4963A] hover:text-[#b8872e] bg-[#FDF8F0] hover:bg-[#FBF0DC] px-3 py-1.5 rounded-lg text-xs transition-colors"
+                                                        className="inline-flex items-center gap-1.5 text-[#DC2626] hover:text-[#B91C1C] bg-[#FEF2F2] hover:bg-[#FBF0DC] px-3 py-1.5 rounded-lg text-xs transition-colors"
                                                       >
                                                         {(lesson.youtubeLink || lesson.videoUrl).includes('mediadelivery.net') || (lesson.youtubeLink || lesson.videoUrl).includes('bunny') ? (
                                                           <Video className="w-4 h-4 text-emerald-600" />
@@ -765,8 +765,8 @@ export default function LessonsManagement() {
                                                         }}
                                                         className={`p-2 rounded-xl transition-all border ${ 
                                                           (lessonQuizzes || []).find(q => q.lessonId === lesson.id)
-                                                            ? "text-[#C4963A] bg-[#FDF8F0] border-[#F0DDB8]"
-                                                            : "bg-slate-50 text-slate-600 border-slate-100 hover:text-[#C4963A] hover:bg-[#FDF8F0]"
+                                                            ? "text-[#DC2626] bg-[#FEF2F2] border-[#F0DDB8]"
+                                                            : "bg-slate-50 text-slate-600 border-slate-100 hover:text-[#DC2626] hover:bg-[#FEF2F2]"
                                                         }`}
                                                         title="ربط كويز بهذا الدرس"
                                                       >
@@ -856,7 +856,7 @@ export default function LessonsManagement() {
                                   href={lesson.youtubeLink || lesson.videoUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs text-[#C4963A] font-bold hover:underline"
+                                  className="inline-flex items-center gap-1 text-xs text-[#DC2626] font-bold hover:underline"
                                 >
                                   {(lesson.youtubeLink || lesson.videoUrl).includes('mediadelivery.net') || (lesson.youtubeLink || lesson.videoUrl).includes('bunny') ? (
                                     <>
@@ -896,7 +896,7 @@ export default function LessonsManagement() {
                                 </button>
                                 <button
                                   onClick={() => deleteLesson(lesson.id)}
-                                  className="p-2 bg-slate-50 text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-xl border border-slate-100 transition-all"
+                                  className="p-2 bg-slate-50 text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-xl border border-slate-100 transition-all"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -948,7 +948,7 @@ export default function LessonsManagement() {
                             <LucideImage className="w-12 h-12 stroke-[1.5]" />
                           </div>
                         )}
-                        <div className="absolute top-4 right-4 bg-[#C4963A] text-white p-2.5 rounded-xl shadow-lg border border-[#C4963A]/20">
+                        <div className="absolute top-4 right-4 bg-[#DC2626] text-white p-2.5 rounded-xl shadow-lg border border-[#DC2626]/20">
                           <Youtube className="w-5 h-5" />
                         </div>
                         {/* Upper Badges */}
@@ -956,7 +956,7 @@ export default function LessonsManagement() {
                           <span className="text-[10px] font-black bg-slate-900/80 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">
                             {categoryName}
                           </span>
-                          <span className="text-[10px] font-black bg-[#C4963A]/90 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">
+                          <span className="text-[10px] font-black bg-[#DC2626]/90 backdrop-blur-md text-white px-2.5 py-1 rounded-lg">
                             {className}
                           </span>
                         </div>
@@ -965,10 +965,10 @@ export default function LessonsManagement() {
                       {/* Content */}
                       <div className="p-6 space-y-4">
                         <div>
-                          <span className="text-[10px] font-black text-[#C4963A] bg-[#FDF8F0] px-2.5 py-1 rounded-md border border-[#F0DDB8] inline-block mb-2">
+                          <span className="text-[10px] font-black text-[#DC2626] bg-[#FEF2F2] px-2.5 py-1 rounded-md border border-[#F0DDB8] inline-block mb-2">
                             {courseName}
                           </span>
-                          <h3 className="text-xl font-black text-slate-800 line-clamp-2 leading-snug group-hover:text-[#C4963A] transition-colors">{lesson.name}</h3>
+                          <h3 className="text-xl font-black text-slate-800 line-clamp-2 leading-snug group-hover:text-[#DC2626] transition-colors">{lesson.name}</h3>
                         </div>
 
                         {/* Hierarchical badge */}
@@ -998,7 +998,7 @@ export default function LessonsManagement() {
                         </button>
                         <button 
                           onClick={() => deleteLesson(lesson.id)}
-                          className="p-2.5 bg-white text-slate-600 rounded-xl hover:text-[#C4963A] hover:bg-[#FDF8F0] hover:shadow-md transition-all border border-slate-100"
+                          className="p-2.5 bg-white text-slate-600 rounded-xl hover:text-[#DC2626] hover:bg-[#FEF2F2] hover:shadow-md transition-all border border-slate-100"
                         >
                           <Trash2 className="w-5 h-5" />
                         </button>
@@ -1031,7 +1031,7 @@ export default function LessonsManagement() {
           <div className="relative bg-white rounded-[40px] shadow-2xl w-full max-w-2xl overflow-y-auto max-h-[90vh] border border-white/20 animate-in fade-in zoom-in-95 duration-350 flex flex-col">
              {/* Header */}
              <div className="bg-slate-950 p-8 text-white flex items-center justify-between shrink-0 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-48 h-48 bg-[#C4963A]/10 rounded-full blur-3xl"></div>
+                <div className="absolute top-0 left-0 w-48 h-48 bg-[#DC2626]/10 rounded-full blur-3xl"></div>
                 <div className="z-10">
                    <h3 className="text-2xl font-black">{editingLesson ? "تعديل بيانات الدرس" : "إضافة درس جديد لطلابك"}</h3>
                    <p className="text-slate-400 text-sm mt-1.5 font-medium">املأ الخيارات خطوة بخطوة لربط الدرس بالباب والمادة المناسبة.</p>
@@ -1049,7 +1049,7 @@ export default function LessonsManagement() {
                     <input
                         type="text"
                         placeholder="مثال: الدرس الأول - التيار الكهربي وقانون أوم"
-                        className="w-full px-4 py-4 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-slate-700"
+                        className="w-full px-4 py-4 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-slate-700"
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                         required
@@ -1065,7 +1065,7 @@ export default function LessonsManagement() {
                       <div className="space-y-2">
                           <label className="text-xs font-black text-slate-600 block pr-1">المرحلة الدراسية / الكورس</label>
                           <select
-                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#C4963A] focus:outline-none font-black text-sm bg-white cursor-pointer text-slate-700"
+                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#DC2626] focus:outline-none font-black text-sm bg-white cursor-pointer text-slate-700"
                               value={formData.categoryId}
                               onChange={handleModalCategoryChange}
                               required
@@ -1079,7 +1079,7 @@ export default function LessonsManagement() {
                       <div className="space-y-2">
                           <label className="text-xs font-black text-slate-600 block pr-1">المادة الدراسية</label>
                           <select
-                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#C4963A] focus:outline-none font-black text-sm bg-white disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-slate-700"
+                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#DC2626] focus:outline-none font-black text-sm bg-white disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-slate-700"
                               value={formData.courseId}
                               onChange={handleModalCourseChange}
                               disabled={!formData.categoryId}
@@ -1094,7 +1094,7 @@ export default function LessonsManagement() {
                       <div className="space-y-2">
                           <label className="text-xs font-black text-slate-600 block pr-1">الباب / الفصل الدراسي</label>
                           <select
-                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#C4963A] focus:outline-none font-black text-sm bg-white disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-slate-700"
+                              className="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-[#DC2626] focus:outline-none font-black text-sm bg-white disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer text-slate-700"
                               value={formData.chapterId}
                               onChange={(e) => setFormData({...formData, chapterId: e.target.value})}
                               disabled={!formData.courseId}
@@ -1118,7 +1118,7 @@ export default function LessonsManagement() {
                       <input
                           type="text"
                           placeholder="رابط YouTube أو رابط/كود Bunny (مثال: https://iframe.mediadelivery.net/embed/...)"
-                          className="w-full px-4 py-4 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-slate-700 text-left dir-ltr"
+                          className="w-full px-4 py-4 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-slate-700 text-left dir-ltr"
                           value={formData.youtubeLink}
                           onChange={(e) => setFormData({...formData, youtubeLink: e.target.value})}
                           required
@@ -1150,9 +1150,9 @@ export default function LessonsManagement() {
                 </div>
 
                 {/* External Link Section (رابط يظهر تحت الفيديو للطالب) */}
-                <div className="bg-[#FDF8F0]/70 border-2 border-[#C4963A]/25 p-6 rounded-[32px] space-y-4">
-                  <div className="flex items-center gap-2 text-[#C4963A] font-black text-base">
-                    <ExternalLink className="w-5 h-5 text-[#C4963A]" />
+                <div className="bg-[#FEF2F2]/70 border-2 border-[#DC2626]/25 p-6 rounded-[32px] space-y-4">
+                  <div className="flex items-center gap-2 text-[#DC2626] font-black text-base">
+                    <ExternalLink className="w-5 h-5 text-[#DC2626]" />
                     <span>رابط ملحق بالدرس يظهر تحت الفيديو للطالب (اختياري)</span>
                   </div>
                   <p className="text-xs text-slate-500 font-bold -mt-2 leading-relaxed">
@@ -1164,7 +1164,7 @@ export default function LessonsManagement() {
                       <input
                         type="url"
                         placeholder="https://forms.gle/... أو https://drive.google.com/..."
-                        className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#C4963A] focus:outline-none font-bold text-sm text-slate-700 bg-white"
+                        className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#DC2626] focus:outline-none font-bold text-sm text-slate-700 bg-white"
                         value={formData.attachmentLink}
                         onChange={(e) => setFormData({ ...formData, attachmentLink: e.target.value })}
                       />
@@ -1174,7 +1174,7 @@ export default function LessonsManagement() {
                       <input
                         type="text"
                         placeholder="مثال: رابط الامتحان الإلكتروني أو رابط الواجب"
-                        className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#C4963A] focus:outline-none font-bold text-sm text-slate-700 bg-white"
+                        className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#DC2626] focus:outline-none font-bold text-sm text-slate-700 bg-white"
                         value={formData.attachmentTitle}
                         onChange={(e) => setFormData({ ...formData, attachmentTitle: e.target.value })}
                       />
@@ -1187,7 +1187,7 @@ export default function LessonsManagement() {
                   <input
                     type="checkbox"
                     id="modalStatus"
-                    className="w-5.5 h-5.5 accent-[#C4963A] rounded cursor-pointer"
+                    className="w-5.5 h-5.5 accent-[#DC2626] rounded cursor-pointer"
                     checked={formData.status === "نشط"}
                     onChange={(e) => setFormData({ ...formData, status: e.target.checked ? "نشط" : "غير نشط" })}
                   />
@@ -1198,7 +1198,7 @@ export default function LessonsManagement() {
 
                 {/* Footer Buttons */}
                 <div className="flex gap-4 pt-4 border-t border-slate-100">
-                    <button type="submit" className="flex-1 py-4 bg-gradient-to-r from-[#C4963A] to-[#d4a84a] text-white font-black rounded-2xl shadow-xl shadow-[#E8C87A] hover:from-[#b8872e] hover:to-[#c4963a] transition-all">
+                    <button type="submit" className="flex-1 py-4 bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white font-black rounded-2xl shadow-xl shadow-[#FCA5A5] hover:from-[#B91C1C] hover:to-[#DC2626] transition-all">
                         {editingLesson ? "حفظ وتعديل الدرس" : "إضافة الدرس الآن"}
                     </button>
                     <button type="button" onClick={() => setIsModalOpen(false)} className="px-8 py-4 bg-slate-100 text-slate-600 font-black rounded-2xl hover:bg-slate-200 transition-all">
@@ -1227,13 +1227,13 @@ export default function LessonsManagement() {
               {/* اختيار الامتحان */}
               <div>
                 <label className="block text-sm font-black text-slate-700 mb-2">
-                  <Shield className="w-4 h-4 inline ml-1 text-[#C4963A]" />
+                  <Shield className="w-4 h-4 inline ml-1 text-[#DC2626]" />
                   اختر الامتحان من البنك
                 </label>
                 <select
                   value={quizForm.examBankId}
                   onChange={e => setQuizForm({ ...quizForm, examBankId: e.target.value })}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] outline-none font-bold text-sm bg-white"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] outline-none font-bold text-sm bg-white"
                 >
                   <option value="">-- اختر امتحاناً --</option>
                   {(examBanks || []).map(b => (
@@ -1250,14 +1250,14 @@ export default function LessonsManagement() {
               {/* نسبة النجاح */}
               <div>
                 <label className="block text-sm font-black text-slate-700 mb-2">
-                  نسبة النجاح المطلوبة: <span className="text-[#C4963A]">{quizForm.passPercentage}%</span>
+                  نسبة النجاح المطلوبة: <span className="text-[#DC2626]">{quizForm.passPercentage}%</span>
                 </label>
                 <input
                   type="range"
                   min={30} max={100} step={5}
                   value={quizForm.passPercentage}
                   onChange={e => setQuizForm({ ...quizForm, passPercentage: parseInt(e.target.value) })}
-                  className="w-full accent-[#C4963A]"
+                  className="w-full accent-[#DC2626]"
                 />
                 <div className="flex justify-between text-xs text-slate-400 font-bold mt-1">
                   <span>30%</span><span>100%</span>
@@ -1272,7 +1272,7 @@ export default function LessonsManagement() {
                 <select
                   value={quizForm.retryHours}
                   onChange={e => setQuizForm({ ...quizForm, retryHours: parseInt(e.target.value) })}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] outline-none font-bold text-sm bg-white"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] outline-none font-bold text-sm bg-white"
                 >
                   {[1, 2, 4, 6, 12, 24, 48].map(h => (
                     <option key={h} value={h}>{h} ساعة{h === 1 ? "" : "ات"}</option>
@@ -1284,7 +1284,7 @@ export default function LessonsManagement() {
               <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-sm font-black text-slate-800 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#C4963A]" />
+                    <Clock className="w-4 h-4 text-[#DC2626]" />
                     مدة الامتحان (إجبار الطالب على توقيت محدد):
                   </label>
                   <span className={`text-xs font-black px-2.5 py-1 rounded-full ${
@@ -1305,7 +1305,7 @@ export default function LessonsManagement() {
                     value={quizForm.durationMinutes}
                     onChange={e => setQuizForm({ ...quizForm, durationMinutes: Math.max(0, parseInt(e.target.value) || 0) })}
                     placeholder="0 = بدون وقت محدد"
-                    className="w-32 border border-slate-300 rounded-xl p-2.5 focus:border-[#C4963A] outline-none font-black text-base bg-white text-center"
+                    className="w-32 border border-slate-300 rounded-xl p-2.5 focus:border-[#DC2626] outline-none font-black text-base bg-white text-center"
                   />
                   <span className="text-xs font-bold text-slate-500">دقائق</span>
                 </div>
@@ -1327,7 +1327,7 @@ export default function LessonsManagement() {
                       onClick={() => setQuizForm({ ...quizForm, durationMinutes: preset.val })}
                       className={`text-xs font-black px-2.5 py-1 rounded-lg transition-all ${
                         Number(quizForm.durationMinutes) === preset.val
-                          ? "bg-[#C4963A] text-white shadow"
+                          ? "bg-[#DC2626] text-white shadow"
                           : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -1347,7 +1347,7 @@ export default function LessonsManagement() {
                   id="locksNext"
                   checked={quizForm.locksNextLessons}
                   onChange={e => setQuizForm({ ...quizForm, locksNextLessons: e.target.checked })}
-                  className="w-5 h-5 accent-[#C4963A] rounded"
+                  className="w-5 h-5 accent-[#DC2626] rounded"
                 />
                 <label htmlFor="locksNext" className="text-sm font-black text-slate-700 cursor-pointer">
                   يقفل الدروس التالية حتى اجتيازه
@@ -1371,7 +1371,7 @@ export default function LessonsManagement() {
                     else await addLessonQuiz(payload);
                     setQuizModal(null);
                   }}
-                  className="flex-1 py-3 font-black text-white bg-[#C4963A] hover:bg-[#b8872e] rounded-xl shadow-lg transition-all"
+                  className="flex-1 py-3 font-black text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-xl shadow-lg transition-all"
                 >
                   حفظ إعدادات الكويز
                 </button>

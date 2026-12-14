@@ -125,7 +125,7 @@ export default function PdfOrDriveUpload({
       {/* Tabs Header */}
       <div className="flex items-center justify-between">
         <label className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-          <FileText className="w-4 h-4 text-[#C4963A]" />
+          <FileText className="w-4 h-4 text-[#DC2626]" />
           <span>{label}</span>
         </label>
 
@@ -136,7 +136,7 @@ export default function PdfOrDriveUpload({
             onClick={() => setActiveTab("file")}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
               activeTab === "file"
-                ? "bg-white text-[#1B3668] shadow-xs font-black"
+                ? "bg-white text-[#111827] shadow-xs font-black"
                 : "text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -149,7 +149,7 @@ export default function PdfOrDriveUpload({
             onClick={() => setActiveTab("drive")}
             className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
               activeTab === "drive"
-                ? "bg-white text-[#1B3668] shadow-xs font-black"
+                ? "bg-white text-[#111827] shadow-xs font-black"
                 : "text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -216,14 +216,14 @@ export default function PdfOrDriveUpload({
               onClick={() => fileInputRef.current?.click()}
               className={`w-full min-h-[140px] border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-6 cursor-pointer transition-all outline-none ${
                 isDragging
-                  ? "border-[#C4963A] bg-[#C4963A]/10 scale-[1.01]"
+                  ? "border-[#DC2626] bg-[#DC2626]/10 scale-[1.01]"
                   : "border-slate-300 bg-slate-50 hover:bg-slate-100/80 hover:border-slate-400"
               }`}
             >
               <div
                 className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-2.5 transition-colors ${
                   isDragging
-                    ? "bg-[#C4963A] text-white"
+                    ? "bg-[#DC2626] text-white"
                     : "bg-white text-slate-400 border border-slate-200"
                 }`}
               >
@@ -267,7 +267,7 @@ export default function PdfOrDriveUpload({
               onChange={(e) => handleDriveUrlChange(e.target.value)}
               placeholder={placeholder}
               dir="ltr"
-              className="w-full border border-slate-200 rounded-xl p-3 pl-20 text-sm font-mono focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+              className="w-full border border-slate-200 rounded-xl p-3 pl-20 text-sm font-mono focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
             />
             {driveUrl && (
               <div className="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -302,7 +302,7 @@ export default function PdfOrDriveUpload({
                 </>
               ) : (
                 <>
-                  <FolderOpen className="w-3.5 h-3.5 text-[#C4963A]" />
+                  <FolderOpen className="w-3.5 h-3.5 text-[#DC2626]" />
                   <span>يدعم روابط Google Drive، OneDrive، Dropbox والروابط المباشرة</span>
                 </>
               )}

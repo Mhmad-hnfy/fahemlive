@@ -212,7 +212,7 @@ export default function WhatsAppPage() {
                 <p className="text-xs font-bold text-slate-500 mt-1">عندهم رقم</p>
               </div>
               <div>
-                <p className="text-2xl font-black text-[#C4963A]">{studentsWithoutPhone.length}</p>
+                <p className="text-2xl font-black text-[#DC2626]">{studentsWithoutPhone.length}</p>
                 <p className="text-xs font-bold text-slate-500 mt-1">بدون رقم</p>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function WhatsAppPage() {
                         <p className="text-xs text-slate-400 font-medium flex items-center gap-1">
                           <Phone className="w-3 h-3" />
                           {phone || (
-                            <span className="text-[#C4963A]">لا يوجد رقم</span>
+                            <span className="text-[#DC2626]">لا يوجد رقم</span>
                           )}
                         </p>
                       </div>
@@ -321,7 +321,7 @@ export default function WhatsAppPage() {
                           )}
                         </button>
                       ) : (
-                        <span className="text-[10px] text-[#C4963A] font-bold shrink-0">
+                        <span className="text-[10px] text-[#DC2626] font-bold shrink-0">
                           بدون رقم
                         </span>
                       )}

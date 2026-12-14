@@ -81,42 +81,40 @@ export default function ClassPage({ params }) {
             return (
               <div
                 key={course.id}
-                className="w-full sm:w-[380px] group bg-white text-slate-800 rounded-2xl sm:rounded-[24px] flex flex-col overflow-hidden shadow-xl border border-[#C4963A]/20 hover:shadow-[#C4963A]/20 hover:-translate-y-2 transition-all duration-500"
+                className="w-full sm:w-[380px] group bg-white text-gray-800 rounded-2xl flex flex-col overflow-hidden shadow-sm border border-gray-200 hover:border-red-300 hover:shadow-md transition-all"
               >
                 {/* Image */}
-                <div className="relative h-[190px] sm:h-[240px] overflow-hidden bg-[#C4963A]/10">
+                <div className="relative h-[190px] sm:h-[220px] overflow-hidden bg-red-50">
                   {course.image ? (
                     <img
                       src={course.image}
                       alt={course.name}
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-[#C4963A]/10 to-[#C4963A]/20">
-                      <BookOpen className="w-16 h-16 text-[#C4963A]/50" />
+                    <div className="h-full w-full flex items-center justify-center bg-red-50">
+                      <BookOpen className="w-16 h-16 text-red-300" />
                     </div>
                   )}
                 </div>
 
                 {/* Info */}
-                <div className="px-5 py-4 sm:px-7 sm:py-5 flex flex-col gap-2 bg-white relative">
-                  <div className="absolute top-0 right-0 left-0 h-[3px] bg-gradient-to-r from-[#C4963A] to-[#D4A84A] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  <h3 className="text-base sm:text-xl font-black tracking-tight text-slate-900 group-hover:text-[#C4963A] transition-colors text-right line-clamp-1">
+                <div className="px-5 py-4 sm:px-7 sm:py-5 flex flex-col gap-2 bg-white border-t border-gray-100">
+                  <h3 className="text-base sm:text-xl font-black text-gray-900 group-hover:text-red-600 transition-colors text-right line-clamp-1">
                     {course.name}
                   </h3>
 
-                  <div className="w-full h-px bg-[#C4963A]/15 my-1" />
+                  <div className="w-full h-px bg-gray-100 my-1" />
 
                   {teacher && (
                     <Link
                       href={`/teachers/${teacher.id}`}
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#C4963A] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-600 hover:text-red-600 transition-colors"
                     >
                       <img
                         src={teacher.image}
                         alt={teacher.name}
-                        className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-slate-200"
+                        className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-gray-200"
                       />
                       <span className="line-clamp-1">{teacher.name}</span>
                     </Link>
@@ -124,7 +122,7 @@ export default function ClassPage({ params }) {
 
                   <Link
                     href={`/course/${course.id}`}
-                    className="mt-2 px-4 py-2.5 w-full rounded-xl bg-[#C4963A] text-white font-bold shadow-md hover:bg-[#A87C24] shadow-[#C4963A]/20 transition-all duration-300 text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                    className="mt-2 px-4 py-2.5 w-full rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-colors text-xs sm:text-sm flex items-center justify-center gap-1.5"
                   >
                     <Video className="w-3.5 h-3.5" />
                     تفاصيل الكورس

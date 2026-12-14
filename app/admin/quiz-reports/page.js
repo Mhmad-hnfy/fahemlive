@@ -157,7 +157,7 @@ export default function QuizReportsPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-            <BarChart3 className="w-8 h-8 text-[#C4963A]" />
+            <BarChart3 className="w-8 h-8 text-[#DC2626]" />
             تقارير الكويزات والامتحانات
           </h1>
           <p className="text-slate-500 mt-2 font-medium">
@@ -170,7 +170,7 @@ export default function QuizReportsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1B3668] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#111827] flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-slate-500">إجمالي المحاولات</span>
@@ -210,12 +210,12 @@ export default function QuizReportsPage() {
 
         <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-[#C4963A]/10 text-[#C4963A] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#DC2626]/10 text-[#DC2626] flex items-center justify-center">
               <TrendingUp className="w-5 h-5" />
             </div>
             <span className="text-xs font-bold text-slate-500">نسبة النجاح العامة</span>
           </div>
-          <div className="text-2xl font-black text-[#C4963A]">{stats.passRate}%</div>
+          <div className="text-2xl font-black text-[#DC2626]">{stats.passRate}%</div>
         </div>
       </div>
 
@@ -230,7 +230,7 @@ export default function QuizReportsPage() {
               placeholder="ابحث باسم الطالب، الهاتف، الدرس، أو الكويز..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#C4963A]/40 focus:border-[#C4963A]"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626]/40 focus:border-[#DC2626]"
             />
           </div>
 
@@ -239,7 +239,7 @@ export default function QuizReportsPage() {
             <select
               value={filterResult}
               onChange={(e) => setFilterResult(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C4963A]/40"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/40"
             >
               <option value="all">جميع الحالات</option>
               <option value="passed">الناجحون فقط (اجتازوا)</option>
@@ -253,7 +253,7 @@ export default function QuizReportsPage() {
             <select
               value={selectedCourseId}
               onChange={(e) => setSelectedCourseId(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C4963A]/40"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/40"
             >
               <option value="all">جميع المواد والكورسات</option>
               {courses.map((c) => (
@@ -270,7 +270,7 @@ export default function QuizReportsPage() {
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <FileQuestion className="w-5 h-5 text-[#C4963A]" />
+            <FileQuestion className="w-5 h-5 text-[#DC2626]" />
             سجل محاولات الطلاب ({filteredAttempts.length})
           </h2>
         </div>
@@ -308,7 +308,7 @@ export default function QuizReportsPage() {
                     {/* Lesson & Subject */}
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-slate-800">{attempt.lessonName}</div>
-                      <div className="text-xs text-[#C4963A] font-semibold">{attempt.bankName}</div>
+                      <div className="text-xs text-[#DC2626] font-semibold">{attempt.bankName}</div>
                     </td>
 
                     {/* Score */}
@@ -382,7 +382,7 @@ export default function QuizReportsPage() {
                         onClick={() => handleReset(attempt.id, attempt.userName)}
                         disabled={resettingId === attempt.id}
                         title="إعادة تعيين المحاولة والسماح للطالب بالدخول مجدداً فوراً"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#1B3668] hover:text-white text-slate-700 transition-colors disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#111827] hover:text-white text-slate-700 transition-colors disabled:opacity-50"
                       >
                         <RotateCcw
                           className={`w-3.5 h-3.5 ${

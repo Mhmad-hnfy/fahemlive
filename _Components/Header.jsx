@@ -4,44 +4,40 @@ import React, { useState, useEffect } from "react";
 import { X, Menu, User, LogOut, LayoutDashboard, Bell, Clock, Trash2, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { useGlobalStore } from "@/lib/store";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
-
-// Brand colors — exact match to Bridge Academy logo
-const C = {
-  navy:     "#1B3668",
-  navyDark: "#122040",
-  navyMid:  "#2D559E",
-  gold:     "#C4963A",
-  goldLight:"#D4A84A",
-  offWhite: "#F8F5F0",
-  offWhite2:"#F0EBE3",
-  border:   "#E5DDD2",
-  muted:    "#6B7A95",
-};
 
 function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { currentUser, currentTeacher, logoutUser, logoutTeacher, notifications, dismissedNotifications, dismissNotification } = useGlobalStore();
+  const {
+    currentUser,
+    currentTeacher,
+    currentPrivateTutor,
+    logoutUser,
+    notifications,
+    dismissedNotifications,
+    dismissNotification,
+  } = useGlobalStore();
   const router = useRouter();
+  const pathname = usePathname();
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 20);
+    const fn = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const studentNotifications = notifications.filter(notif => {
+  const studentNotifications = notifications.filter((notif) => {
     if (!currentUser || currentUser.role === "admin") return false;
     const isDismissed = dismissedNotifications.some(
-      d => d.notificationId === notif.id && d.userId === currentUser.id
+      (d) => d.notificationId === notif.id && d.userId === currentUser.id
     );
     if (isDismissed) return false;
     if (notif.targetType === "all") return true;
     if (notif.targetType === "category" && notif.categoryId === currentUser.categoryId) return true;
-    if (notif.targetType === "class"    && notif.classId    === currentUser.classId)    return true;
+    if (notif.targetType === "class" && notif.classId === currentUser.classId) return true;
     return false;
   });
 
@@ -52,101 +48,75 @@ function Header() {
   };
 
   const navLinks = [
-    { name: "الرئيسية",           href: "/" },
+    { name: "الرئيسية", href: "/" },
     { name: "المسارات التعليمية", href: "/courses" },
-    { name: "المدرسين",           href: "/Team" },
-    { name: "من نحن",             href: "#about" },
-    { name: "تواصل معنا",         href: "#contact" },
+    { name: "حصص برايفت", href: "/private-lessons" },
+    { name: "المدرسون", href: "/Team" },
+    { name: "تواصل معنا", href: "#contact" },
   ];
+
+  const isLinkActive = (href) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("#")) return false;
+    return pathname?.startsWith(href);
+  };
 
   return (
     <header
-      className="sticky top-0 z-[1000] w-full font-bold transition-all duration-500"
-      style={{
-        background: scrolled ? "rgba(248,245,240,0.96)" : C.offWhite,
-        backdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: `1px solid ${C.border}`,
-        boxShadow: scrolled ? "0 2px 20px rgba(27,54,104,0.10)" : "none",
-      }}
+      className={`sticky top-0 z-[1000] w-full bg-white border-b border-gray-200 transition-shadow duration-200 ${
+        scrolled ? "shadow-md" : ""
+      }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-
-        {/* ── Logo ── */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div
-            className="relative w-14 h-14 overflow-hidden rounded-xl transition-all duration-300"
-            style={{
-              border: `2px solid ${C.border}`,
-              boxShadow: "0 2px 8px rgba(27,54,104,0.08)",
-            }}
-          >
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-3 shrink-0">
+          <div className="relative w-24 h-14 overflow-hidden">
             <Image
-              src="/logo2.jpeg"
-              alt="Bridge Academy Logo"
+              src="/fahem-logo.png"
+              alt="منصة فاهم"
               fill
-              className="object-contain p-0.5 group-hover:scale-105 transition-transform duration-500"
-              style={{ background: C.offWhite2 }}
+              className="object-contain"
               priority
             />
           </div>
-          <div className="flex flex-col leading-tight">
-            <span
-              className="text-xl font-black tracking-tight"
-              style={{
-                background: `linear-gradient(135deg, ${C.navy}, ${C.navyMid})`,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Bridge Academy
-            </span>
-            <span className="text-[10px] font-semibold tracking-wider uppercase" style={{ color: C.gold }}>
-              معادلة كلية الهندسة
-            </span>
+          <div className="hidden sm:flex flex-col leading-tight border-r border-gray-200 pr-3">
+            <span className="text-lg font-black text-gray-900">منصة فاهم</span>
+            <span className="text-[11px] font-bold text-red-600">طريقك للتفوق والنجاح</span>
           </div>
         </Link>
 
-        {/* ── Desktop Nav ── */}
-        <div className="hidden lg:flex items-center gap-6">
-          {navLinks.map(link => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-base font-semibold relative group py-1 transition-colors duration-300"
-              style={{ color: link.href === "/" ? C.navy : C.muted }}
-            >
-              {link.name}
-              <span
-                className="absolute -bottom-0.5 right-0 h-0.5 rounded-full transition-all duration-300"
-                style={{
-                  background: `linear-gradient(90deg, ${C.gold}, ${C.goldLight})`,
-                  width: link.href === "/" ? "100%" : "0",
-                }}
-                /* hover handled by group — inline style can't do group-hover, use onMouse */
-              />
-            </Link>
-          ))}
+        {/* Desktop Nav */}
+        <div className="hidden lg:flex items-center gap-7">
+          {navLinks.map((link) => {
+            const active = isLinkActive(link.href);
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-bold py-2 border-b-2 transition-colors ${
+                  active
+                    ? "text-red-600 border-red-600"
+                    : "text-gray-600 border-transparent hover:text-red-600"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* ── Actions ── */}
-        <div className="flex items-center gap-3">
-
-          {/* Bell */}
+        {/* Actions */}
+        <div className="flex items-center gap-2.5">
           {currentUser && currentUser.role !== "admin" && (
             <div className="relative">
               <button
                 onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
-                className="p-2.5 rounded-xl transition-all border border-transparent hover:border-[#E5DDD2]"
-                style={{ color: C.navy, background: "transparent" }}
+                className="p-2.5 rounded-xl text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors relative"
                 title="الإشعارات"
               >
-                <Bell size={22} />
+                <Bell size={21} />
                 {studentNotifications.length > 0 && (
-                  <span
-                    className="absolute top-1.5 right-1.5 w-5 h-5 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white"
-                    style={{ background: C.gold }}
-                  >
+                  <span className="absolute top-1 right-1 w-4 h-4 bg-red-600 text-white text-[10px] font-black rounded-full flex items-center justify-center">
                     {studentNotifications.length}
                   </span>
                 )}
@@ -154,50 +124,57 @@ function Header() {
 
               {isNotificationsOpen && (
                 <div
-                  className="absolute left-0 mt-3 w-80 rounded-3xl z-[1100] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200"
+                  className="absolute left-0 mt-3 w-80 bg-white rounded-2xl border border-gray-200 shadow-xl z-[1100] overflow-hidden"
                   dir="rtl"
-                  style={{
-                    background: "#fff",
-                    border: `1px solid ${C.border}`,
-                    boxShadow: "0 20px 60px rgba(27,54,104,0.15)",
-                  }}
                 >
-                  <div className="p-4 border-b flex justify-between items-center" style={{ borderColor: C.border, background: C.offWhite }}>
-                    <h3 className="font-black flex items-center gap-2" style={{ color: C.navy }}>
-                      <Bell size={17} style={{ color: C.gold }} />
+                  <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                    <h3 className="font-black text-sm text-gray-900 flex items-center gap-2">
+                      <Bell size={16} className="text-red-600" />
                       التنبيهات الجديدة
                     </h3>
-                    <button onClick={() => setIsNotificationsOpen(false)} style={{ color: C.muted }}>
+                    <button
+                      onClick={() => setIsNotificationsOpen(false)}
+                      className="text-gray-400 hover:text-gray-700"
+                    >
                       <X size={18} />
                     </button>
                   </div>
                   <div className="max-h-96 overflow-y-auto">
                     {studentNotifications.length === 0 ? (
-                      <div className="p-10 text-center">
-                        <Bell size={40} className="mx-auto mb-3 opacity-20" style={{ color: C.navy }} />
-                        <p className="text-sm font-bold" style={{ color: C.muted }}>لا توجد تنبيهات حالياً</p>
+                      <div className="p-8 text-center">
+                        <Bell size={34} className="mx-auto mb-2 text-gray-300" />
+                        <p className="text-sm font-bold text-gray-500">لا توجد تنبيهات حالياً</p>
                       </div>
                     ) : (
-                      studentNotifications.map(notif => (
+                      studentNotifications.map((notif) => (
                         <div
                           key={notif.id}
-                          className="p-4 border-b group transition-colors"
-                          style={{ borderColor: C.border }}
+                          className="p-4 border-b border-gray-100 group hover:bg-gray-50 transition-colors"
                         >
                           <div className="flex justify-between items-start gap-3">
                             <div className="flex-1">
-                              <h4 className="font-black text-sm mb-1" style={{ color: C.navy }}>{notif.title}</h4>
-                              <p className="text-xs leading-relaxed mb-2 line-clamp-2" style={{ color: C.muted }}>{notif.message}</p>
-                              <span className="text-[10px] font-medium flex items-center gap-1" style={{ color: C.gold }}>
+                              <h4 className="font-black text-sm text-gray-900 mb-1">
+                                {notif.title}
+                              </h4>
+                              <p className="text-xs text-gray-600 leading-relaxed mb-2 line-clamp-2">
+                                {notif.message}
+                              </p>
+                              <span className="text-[10px] font-bold text-red-600 flex items-center gap-1">
                                 <Clock size={10} />
-                                {new Date(notif.createdAt).toLocaleDateString("ar-EG", { day: "numeric", month: "short" })}
+                                {new Date(notif.createdAt).toLocaleDateString("ar-EG", {
+                                  day: "numeric",
+                                  month: "short",
+                                })}
                               </span>
                             </div>
                             <button
-                              onClick={e => { e.stopPropagation(); dismissNotification(currentUser.id, notif.id); }}
-                              className="p-1.5 rounded-lg transition-colors opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-600"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                dismissNotification(currentUser.id, notif.id);
+                              }}
+                              className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-600"
                             >
-                              <Trash2 size={16} />
+                              <Trash2 size={15} />
                             </button>
                           </div>
                         </div>
@@ -208,8 +185,7 @@ function Header() {
                     <Link
                       href="/profile"
                       onClick={() => setIsNotificationsOpen(false)}
-                      className="block w-full py-3 text-center text-xs font-bold transition-colors"
-                      style={{ color: C.gold, background: C.offWhite }}
+                      className="block w-full py-3 text-center text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
                     >
                       عرض كل الإشعارات في حسابي
                     </Link>
@@ -219,62 +195,67 @@ function Header() {
             </div>
           )}
 
-          {/* Auth */}
+          {currentPrivateTutor && (
+            <div className="hidden sm:flex items-center">
+              <Link
+                href="/private-teacher/dashboard"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-xs font-bold transition-colors"
+              >
+                <GraduationCap size={15} className="text-red-400" />
+                بوابة البرايفت
+              </Link>
+            </div>
+          )}
+
           {currentTeacher && (
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hidden sm:flex items-center">
               <Link
                 href="/teacher/dashboard"
-                className="flex items-center gap-2 px-4 py-2 text-white rounded-xl text-xs font-black shadow-md hover:opacity-90 transition-all"
-                style={{ background: `linear-gradient(135deg, ${C.navy}, ${C.navyMid})` }}
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-xs font-bold transition-colors"
               >
-                <GraduationCap size={16} className="text-[#C4963A]" />
+                <GraduationCap size={15} className="text-red-400" />
                 لوحة المعلم
               </Link>
             </div>
           )}
 
           {currentUser ? (
-            <div className="hidden sm:flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2.5">
               {currentUser.role === "admin" && (
                 <Link
                   href="/admin"
-                  className="flex items-center gap-2 px-5 py-2.5 text-white rounded-xl text-sm font-bold shadow-md hover:opacity-90 transition-all"
-                  style={{ background: `linear-gradient(135deg, ${C.navyDark}, ${C.navy})` }}
+                  className="flex items-center gap-2 px-4 py-2.5 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-sm font-bold transition-colors"
                 >
-                  <LayoutDashboard size={17} />
-                  لوحة التحكّم
+                  <LayoutDashboard size={16} />
+                  لوحة التحكم
                 </Link>
               )}
               <Link
                 href="/profile"
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold border hover:opacity-90 transition-all"
-                style={{ background: C.offWhite2, color: C.navy, borderColor: C.border }}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors"
               >
-                <User size={17} />
+                <User size={16} />
                 حسابي
               </Link>
               <button
                 onClick={handleLogout}
-                className="p-2.5 rounded-xl transition-all hover:bg-red-50"
-                style={{ color: C.muted }}
+                className="p-2.5 rounded-xl text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors"
                 title="تسجيل الخروج"
               >
-                <LogOut size={21} />
+                <LogOut size={19} />
               </button>
             </div>
           ) : (
             <>
               <Link
                 href="/login"
-                className="hidden sm:inline-block px-5 py-2.5 rounded-xl text-sm font-bold border transition-all hover:opacity-80"
-                style={{ color: C.navy, borderColor: C.border, background: "transparent" }}
+                className="hidden sm:inline-block px-4 py-2.5 rounded-xl text-sm font-bold text-gray-800 border border-gray-200 hover:border-red-300 hover:text-red-600 transition-colors"
               >
                 تسجيل الدخول
               </Link>
               <Link
                 href="/register"
-                className="px-6 py-2.5 text-white rounded-xl text-sm font-bold shadow-md hover:-translate-y-0.5 hover:shadow-lg transition-all"
-                style={{ background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})` }}
+                className="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold shadow-sm transition-colors"
               >
                 حساب جديد
               </Link>
@@ -284,107 +265,114 @@ function Header() {
           {/* Mobile toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-lg lg:hidden transition-colors"
-            style={{ color: C.navy }}
+            className="p-2 rounded-lg lg:hidden text-gray-800 hover:bg-gray-100"
           >
-            {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </nav>
 
-      {/* ── Mobile Drawer ── */}
+      {/* Mobile Drawer */}
       <div
         className={`lg:hidden fixed inset-0 z-[1100] transition-all duration-300 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
         <div
-          className="absolute inset-0 backdrop-blur-sm"
-          style={{ background: "rgba(10,22,40,0.78)" }}
+          className="absolute inset-0 bg-black/50"
           onClick={() => setIsMobileMenuOpen(false)}
         />
         <div
-          className={`absolute right-0 top-0 bottom-0 w-[85%] max-w-[320px] shadow-2xl transition-transform duration-300 transform border-l ${
+          className={`absolute right-0 top-0 bottom-0 w-[85%] max-w-[320px] bg-white shadow-2xl transition-transform duration-300 border-l border-gray-200 ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
-          style={{ background: C.offWhite, borderColor: C.border }}
         >
           <div className="p-6 h-full flex flex-col">
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between mb-8">
-              <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-xl overflow-hidden" style={{ border: `1px solid ${C.border}` }}>
-                  <Image src="/logo2.jpeg" alt="Bridge Academy" fill className="object-contain p-0.5" style={{ background: C.offWhite2 }} />
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
+              <Link
+                href="/"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-2.5"
+              >
+                <div className="relative w-16 h-10">
+                  <Image src="/fahem-logo.png" alt="منصة فاهم" fill className="object-contain" />
                 </div>
-                <div className="flex flex-col leading-tight">
-                  <span className="text-base font-black" style={{ color: C.navy }}>Bridge Academy</span>
-                  <span className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: C.gold }}>Faculty of Engineering</span>
-                </div>
+                <span className="text-base font-black text-gray-900">منصة فاهم</span>
               </Link>
-              <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 rounded-lg" style={{ color: C.muted }}>
-                <X className="w-6 h-6" />
+              <button
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="p-2 rounded-lg text-gray-500 hover:bg-gray-100"
+              >
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Nav Links */}
             <nav className="flex flex-col gap-1.5 flex-1">
-              {navLinks.map(link => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-3.5 rounded-xl text-base font-semibold transition-all"
-                  style={{
-                    background: link.href === "/" ? `${C.navy}15` : "transparent",
-                    color: link.href === "/" ? C.navy : C.muted,
-                  }}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const active = isLinkActive(link.href);
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`px-4 py-3 rounded-xl text-sm font-bold transition-colors ${
+                      active
+                        ? "bg-red-50 text-red-600"
+                        : "text-gray-700 hover:bg-gray-50 hover:text-red-600"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
               {currentUser?.role === "admin" && (
                 <Link
                   href="/admin"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-3.5 rounded-xl text-base font-semibold flex items-center gap-2"
-                  style={{ color: C.navy }}
+                  className="px-4 py-3 rounded-xl text-sm font-bold text-gray-900 hover:bg-gray-50 flex items-center gap-2"
                 >
-                  <LayoutDashboard size={19} style={{ color: C.gold }} />
-                  لوحة التحكّم
+                  <LayoutDashboard size={17} className="text-red-600" />
+                  لوحة التحكم
+                </Link>
+              )}
+              {currentPrivateTutor && (
+                <Link
+                  href="/private-teacher/dashboard"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-4 py-3 rounded-xl text-sm font-bold text-gray-900 hover:bg-gray-50 flex items-center gap-2"
+                >
+                  <GraduationCap size={17} className="text-red-600" />
+                  بوابة مدرس البرايفت
                 </Link>
               )}
               {currentTeacher && (
                 <Link
                   href="/teacher/dashboard"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-3.5 rounded-xl text-base font-semibold flex items-center gap-2"
-                  style={{ color: C.navy }}
+                  className="px-4 py-3 rounded-xl text-sm font-bold text-gray-900 hover:bg-gray-50 flex items-center gap-2"
                 >
-                  <GraduationCap size={19} style={{ color: C.gold }} />
+                  <GraduationCap size={17} className="text-red-600" />
                   لوحة المعلم
                 </Link>
               )}
             </nav>
 
-            {/* Auth Footer */}
-            <div className="pt-5 border-t flex flex-col gap-3" style={{ borderColor: C.border }}>
+            <div className="pt-5 border-t border-gray-100 flex flex-col gap-2.5">
               {currentUser ? (
                 <>
                   <Link
                     href="/profile"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full py-3.5 flex items-center justify-center gap-2 rounded-2xl font-black text-white"
-                    style={{ background: `linear-gradient(135deg, ${C.navyDark}, ${C.navy})` }}
+                    className="w-full py-3 flex items-center justify-center gap-2 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700"
                   >
-                    <User size={19} />
+                    <User size={18} />
                     حسابي الشخصي
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="w-full py-3.5 flex items-center justify-center gap-2 rounded-2xl font-semibold"
-                    style={{ background: C.offWhite2, color: C.muted }}
+                    className="w-full py-3 flex items-center justify-center gap-2 rounded-xl font-bold bg-gray-100 text-gray-700"
                   >
-                    <LogOut size={19} />
+                    <LogOut size={18} />
                     تسجيل الخروج
                   </button>
                 </>
@@ -393,16 +381,14 @@ function Header() {
                   <Link
                     href="/login"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full py-3.5 text-center rounded-xl border font-bold"
-                    style={{ color: C.navy, borderColor: C.border }}
+                    className="w-full py-3 text-center rounded-xl border border-gray-200 font-bold text-gray-800"
                   >
                     تسجيل الدخول
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full py-3.5 text-center text-white rounded-xl font-bold shadow-lg"
-                    style={{ background: `linear-gradient(135deg, ${C.gold}, ${C.goldLight})` }}
+                    className="w-full py-3 text-center text-white rounded-xl font-bold bg-red-600 hover:bg-red-700"
                   >
                     إنشاء حساب جديد
                   </Link>

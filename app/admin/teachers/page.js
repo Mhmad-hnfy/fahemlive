@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { useGlobalStore } from "@/lib/store";
 import ImageUpload from "@/Components/ImageUpload";
+import CurriculaSelector from "@/Components/CurriculaSelector";
+import { getCurriculumLabel, parseCurricula } from "@/lib/privateSessionsHelper";
 
 export default function TeachersManagement() {
   const [showAddModal, setShowAddModal] = useState(false);
@@ -36,6 +38,7 @@ export default function TeachersManagement() {
   const [canCreateQuizzes, setCanCreateQuizzes] = useState(true);
   const [canViewStudents, setCanViewStudents] = useState(true);
   const [selectedCourseId, setSelectedCourseId] = useState("");
+  const [selectedCurricula, setSelectedCurricula] = useState(["egypt_thanawya"]);
 
   const { teachers = [], courses = [], addTeacher, updateTeacher, deleteTeacher } =
     useGlobalStore();
@@ -53,6 +56,7 @@ export default function TeachersManagement() {
     setCanCreateQuizzes(true);
     setCanViewStudents(true);
     setSelectedCourseId("");
+    setSelectedCurricula(["egypt_thanawya"]);
     setShowAddModal(true);
   };
 
@@ -64,6 +68,8 @@ export default function TeachersManagement() {
     setCanCreateQuizzes(teacher.canCreateQuizzes !== false);
     setCanViewStudents(teacher.canViewStudents !== false);
     setSelectedCourseId(teacher.courseId ? String(teacher.courseId) : "");
+    const parsed = parseCurricula(teacher.curricula);
+    setSelectedCurricula(parsed.length > 0 ? parsed : ["egypt_thanawya"]);
     setShowAddModal(true);
   };
 
@@ -92,6 +98,7 @@ export default function TeachersManagement() {
       password: password || (editingTeacher?.password || "123456"),
       bio,
       status,
+      curricula: selectedCurricula,
       courseId: selectedCourseId ? parseInt(selectedCourseId, 10) : null,
       canAddVideos,
       canAddFiles,
@@ -150,7 +157,7 @@ export default function TeachersManagement() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-            <ShieldCheck className="w-8 h-8 text-[#C4963A]" />
+            <ShieldCheck className="w-8 h-8 text-[#DC2626]" />
             إدارة المدرسين وحساباتهم
           </h1>
           <p className="text-slate-500 mt-2 font-medium">
@@ -168,9 +175,9 @@ export default function TeachersManagement() {
           </a>
           <button
             onClick={openAddModal}
-            className="px-6 py-2.5 bg-[#1B3668] hover:bg-[#24427D] text-white font-bold rounded-xl shadow-md shadow-[#1B3668]/20 transition-all flex items-center gap-2"
+            className="px-6 py-2.5 bg-[#111827] hover:bg-[#1F2937] text-white font-bold rounded-xl shadow-md shadow-[#111827]/20 transition-all flex items-center gap-2"
           >
-            <Plus className="w-5 h-5 text-[#C4963A]" />
+            <Plus className="w-5 h-5 text-[#DC2626]" />
             إضافة مدرس جديد
           </button>
         </div>
@@ -185,7 +192,7 @@ export default function TeachersManagement() {
             placeholder="ابحث بالاسم، المادة، أو رقم الهاتف..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A] transition-all"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626]/50 focus:border-[#DC2626] transition-all"
           />
         </div>
       </div>
@@ -198,11 +205,11 @@ export default function TeachersManagement() {
           return (
             <div
               key={teacher.id}
-              className="bg-white rounded-[24px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-md hover:border-[#C4963A]/20 transition-all group flex flex-col justify-between"
+              className="bg-white rounded-[24px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-md hover:border-[#DC2626]/20 transition-all group flex flex-col justify-between"
             >
               <div>
                 {/* Header Gradient */}
-                <div className="h-24 bg-gradient-to-r from-[#1B3668] to-[#24427D] relative">
+                <div className="h-24 bg-gradient-to-r from-[#111827] to-[#1F2937] relative">
                   <div className="absolute top-3 left-3 flex gap-2">
                     <button
                       onClick={() => openEditModal(teacher)}
@@ -245,15 +252,15 @@ export default function TeachersManagement() {
 
                 {/* Info */}
                 <div className="p-6 pt-3">
-                  <h3 className="text-lg font-black text-slate-900 group-hover:text-[#C4963A] transition-colors">
+                  <h3 className="text-lg font-black text-slate-900 group-hover:text-[#DC2626] transition-colors">
                     {teacher.name}
                   </h3>
-                  <p className="text-sm font-bold text-[#C4963A] mb-1">
+                  <p className="text-sm font-bold text-[#DC2626] mb-1">
                     {teacher.subject}
                   </p>
                   {linkedCourse && (
                     <div className="text-xs text-slate-500 font-semibold mb-3 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1 rounded-lg w-fit">
-                      <BookOpen className="w-3.5 h-3.5 text-[#1B3668]" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#111827]" />
                       <span>مرتبط بـ: {linkedCourse.name}</span>
                     </div>
                   )}
@@ -331,7 +338,7 @@ export default function TeachersManagement() {
               <div className="p-4 pt-0">
                 <button
                   onClick={() => copyLoginInfo(teacher)}
-                  className="w-full py-2 bg-slate-50 hover:bg-[#1B3668] hover:text-white text-slate-700 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 border border-slate-200"
+                  className="w-full py-2 bg-slate-50 hover:bg-[#111827] hover:text-white text-slate-700 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 border border-slate-200"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   نسخ بيانات الدخول للمدرس
@@ -347,7 +354,7 @@ export default function TeachersManagement() {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-[32px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in duration-200">
             <h2 className="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
-              <ShieldCheck className="w-7 h-7 text-[#C4963A]" />
+              <ShieldCheck className="w-7 h-7 text-[#DC2626]" />
               {editingTeacher ? "تعديل بيانات وحساب المدرس" : "إضافة مدرس وحساب جديد"}
             </h2>
 
@@ -370,7 +377,7 @@ export default function TeachersManagement() {
                     type="text"
                     name="name"
                     defaultValue={editingTeacher ? editingTeacher.name : ""}
-                    className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+                    className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
                     placeholder="مثال: أ. أحمد مصطفى"
                     required
                   />
@@ -384,7 +391,7 @@ export default function TeachersManagement() {
                     type="text"
                     name="subject"
                     defaultValue={editingTeacher ? editingTeacher.subject : ""}
-                    className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+                    className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
                     placeholder="مثال: كيمياء، رياضيات..."
                     required
                   />
@@ -397,7 +404,7 @@ export default function TeachersManagement() {
                   <select
                     value={selectedCourseId}
                     onChange={(e) => setSelectedCourseId(e.target.value)}
-                    className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#C4963A] outline-none"
+                    className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#DC2626] outline-none"
                   >
                     <option value="">— غير مرتبط بمادة معينة —</option>
                     {courses.map((c) => (
@@ -415,7 +422,7 @@ export default function TeachersManagement() {
                   <select
                     name="status"
                     defaultValue={editingTeacher?.status || "نشط"}
-                    className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#C4963A] outline-none"
+                    className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#DC2626] outline-none"
                   >
                     <option value="نشط">نشط</option>
                     <option value="معلق">معلق</option>
@@ -426,7 +433,7 @@ export default function TeachersManagement() {
               {/* Login Credentials */}
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
                 <div className="flex items-center gap-2 text-slate-800 font-black text-sm">
-                  <Key className="w-4 h-4 text-[#C4963A]" />
+                  <Key className="w-4 h-4 text-[#DC2626]" />
                   بيانات تسجيل دخول المدرس (لوحة التحكم)
                 </div>
 
@@ -439,7 +446,7 @@ export default function TeachersManagement() {
                       type="tel"
                       name="phone"
                       defaultValue={editingTeacher ? editingTeacher.phone : ""}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm font-mono focus:border-[#C4963A] outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm font-mono focus:border-[#DC2626] outline-none"
                       placeholder="010XXXXXXXX"
                       required
                     />
@@ -453,7 +460,7 @@ export default function TeachersManagement() {
                       type="text"
                       name="password"
                       defaultValue={editingTeacher?.password || "123456"}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm font-mono focus:border-[#C4963A] outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm font-mono focus:border-[#DC2626] outline-none"
                       placeholder="كلمة مرور الدخول"
                       required
                     />
@@ -467,8 +474,8 @@ export default function TeachersManagement() {
                       type="email"
                       name="email"
                       defaultValue={editingTeacher ? editingTeacher.email : ""}
-                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm focus:border-[#C4963A] outline-none"
-                      placeholder="teacher@bridge.com"
+                      className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-sm focus:border-[#DC2626] outline-none"
+                      placeholder="teacher@fahem.edu"
                     />
                   </div>
                 </div>
@@ -477,7 +484,7 @@ export default function TeachersManagement() {
               {/* Permissions Checkboxes */}
               <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/60 space-y-3">
                 <div className="flex items-center gap-2 text-slate-900 font-black text-sm">
-                  <ShieldCheck className="w-4 h-4 text-[#C4963A]" />
+                  <ShieldCheck className="w-4 h-4 text-[#DC2626]" />
                   صلاحيات لوحة تحكم المدرس
                 </div>
                 <p className="text-xs text-slate-500">
@@ -485,12 +492,12 @@ export default function TeachersManagement() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#C4963A] transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#DC2626] transition-colors">
                     <input
                       type="checkbox"
                       checked={canAddVideos}
                       onChange={(e) => setCanAddVideos(e.target.checked)}
-                      className="w-4 h-4 text-[#1B3668] rounded border-slate-300 focus:ring-[#C4963A]"
+                      className="w-4 h-4 text-[#111827] rounded border-slate-300 focus:ring-[#DC2626]"
                     />
                     <div>
                       <span className="block text-xs font-bold text-slate-800">
@@ -502,12 +509,12 @@ export default function TeachersManagement() {
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#C4963A] transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#DC2626] transition-colors">
                     <input
                       type="checkbox"
                       checked={canAddFiles}
                       onChange={(e) => setCanAddFiles(e.target.checked)}
-                      className="w-4 h-4 text-[#1B3668] rounded border-slate-300 focus:ring-[#C4963A]"
+                      className="w-4 h-4 text-[#111827] rounded border-slate-300 focus:ring-[#DC2626]"
                     />
                     <div>
                       <span className="block text-xs font-bold text-slate-800">
@@ -519,12 +526,12 @@ export default function TeachersManagement() {
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#C4963A] transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#DC2626] transition-colors">
                     <input
                       type="checkbox"
                       checked={canCreateQuizzes}
                       onChange={(e) => setCanCreateQuizzes(e.target.checked)}
-                      className="w-4 h-4 text-[#1B3668] rounded border-slate-300 focus:ring-[#C4963A]"
+                      className="w-4 h-4 text-[#111827] rounded border-slate-300 focus:ring-[#DC2626]"
                     />
                     <div>
                       <span className="block text-xs font-bold text-slate-800">
@@ -536,12 +543,12 @@ export default function TeachersManagement() {
                     </div>
                   </label>
 
-                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#C4963A] transition-colors">
+                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 cursor-pointer hover:border-[#DC2626] transition-colors">
                     <input
                       type="checkbox"
                       checked={canViewStudents}
                       onChange={(e) => setCanViewStudents(e.target.checked)}
-                      className="w-4 h-4 text-[#1B3668] rounded border-slate-300 focus:ring-[#C4963A]"
+                      className="w-4 h-4 text-[#111827] rounded border-slate-300 focus:ring-[#DC2626]"
                     />
                     <div>
                       <span className="block text-xs font-bold text-slate-800">
@@ -555,6 +562,12 @@ export default function TeachersManagement() {
                 </div>
               </div>
 
+              {/* Curricula Selection */}
+              <CurriculaSelector
+                selected={selectedCurricula}
+                onChange={setSelectedCurricula}
+              />
+
               {/* Bio */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -564,7 +577,7 @@ export default function TeachersManagement() {
                   rows="3"
                   name="bio"
                   defaultValue={editingTeacher ? editingTeacher.bio : ""}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] outline-none resize-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] outline-none resize-none"
                   placeholder="نبذة مختصرة عن خبرة المدرس..."
                 ></textarea>
               </div>
@@ -580,7 +593,7 @@ export default function TeachersManagement() {
                 </button>
                 <button
                   type="submit"
-                  className="px-8 py-2.5 font-bold text-white bg-[#1B3668] hover:bg-[#24427D] rounded-xl shadow-lg shadow-[#1B3668]/20 transition-all text-sm"
+                  className="px-8 py-2.5 font-bold text-white bg-[#111827] hover:bg-[#1F2937] rounded-xl shadow-lg shadow-[#111827]/20 transition-all text-sm"
                 >
                   {editingTeacher ? "حفظ التعديلات" : "إنشاء حساب المدرس"}
                 </button>

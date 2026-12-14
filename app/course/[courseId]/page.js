@@ -10,14 +10,19 @@ import {
   Key,
   CheckCircle,
   CheckCircle2,
-  Sparkles,
   MessageCircle,
 } from "lucide-react";
 import { useGlobalStore } from "@/lib/store";
 
 export default function CoursePage({ params }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center font-bold text-slate-500">جاري التحميل...</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center font-bold text-slate-500">
+          جاري التحميل...
+        </div>
+      }
+    >
       <CoursePageContent params={params} />
     </Suspense>
   );
@@ -28,7 +33,9 @@ function CoursePageContent({ params }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const courseId = parseInt(unwrappedParams.courseId, 10);
-  const catIdParam = searchParams.get("catId") ? parseInt(searchParams.get("catId")) : null;
+  const catIdParam = searchParams.get("catId")
+    ? parseInt(searchParams.get("catId"))
+    : null;
 
   const {
     courses,
@@ -100,11 +107,12 @@ function CoursePageContent({ params }) {
           (u) =>
             (u.userId === currentUser.id || u.user_id === currentUser.id) &&
             parseInt(u.courseId || u.course_id) === courseId &&
-            (!u.categoryId && !u.category_id),
+            !u.categoryId &&
+            !u.category_id,
         ) ||
-      (Number(course.price || 0) === 0 &&
-        chapters.length > 0 &&
-        chapters.every((ch) => Number(ch.price || 0) === 0)));
+        (Number(course.price || 0) === 0 &&
+          chapters.length > 0 &&
+          chapters.every((ch) => Number(ch.price || 0) === 0)));
 
   // WhatsApp subscribe url with pre-filled message
   const studentName = currentUser?.name || "طالب جديد";
@@ -112,11 +120,9 @@ function CoursePageContent({ params }) {
   const isWithinCourse = !!catIdParam && !!category;
 
   const waMessage = [
-    `مرحباً Bridge Academy 🎓،`,
+    `مرحباً منصة فاهم التعليمية،`,
     `أريد الاشتراك في مادة: *${course.name}*`,
-    isWithinCourse
-      ? `ضمن كورس: *${category.name}*`
-      : `(مادة منفصلة / مستقلة)`,
+    isWithinCourse ? `ضمن كورس: *${category.name}*` : `(مادة منفصلة / مستقلة)`,
     `اسم الطالب: *${studentName}*`,
     studentPhone ? `رقم الهاتف: *${studentPhone}*` : null,
     `أرجو إرسال تفاصيل الدفع وتفعيل كود المادة.`,
@@ -124,7 +130,7 @@ function CoursePageContent({ params }) {
     .filter(Boolean)
     .join("\n");
 
-  const waUrl = `https://wa.me/201022714993?text=${encodeURIComponent(waMessage)}`;
+  const waUrl = `https://wa.me/201034654360?text=${encodeURIComponent(waMessage)}`;
 
   const handleOpenModal = () => {
     if (!currentUser) {
@@ -144,7 +150,7 @@ function CoursePageContent({ params }) {
       codeValue,
       currentUser.id,
       catIdParam ? parseInt(catIdParam) : null,
-      courseId
+      courseId,
     );
     if (result.success) {
       setSuccess(true);
@@ -157,69 +163,65 @@ function CoursePageContent({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 pt-24 lg:pt-32 pb-20" dir="rtl">
+    <main className="min-h-screen bg-gray-50 pt-10 pb-20" dir="rtl">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header Breadcrumbs */}
         <div className="flex flex-wrap items-center gap-3 mb-8 text-sm md:text-base">
           <Link
             href="/"
-            className="text-slate-500 hover:text-[#C4963A] font-bold transition-colors"
+            className="text-gray-500 hover:text-red-600 font-bold transition-colors"
           >
             الرئيسية
           </Link>
-          <ArrowRight className="w-4 h-4 text-slate-400 rotate-180" />
+          <ArrowRight className="w-4 h-4 text-gray-400 rotate-180" />
           {category && (
             <>
               <Link
                 href={`/category/${category.id}`}
-                className="text-slate-500 hover:text-[#C4963A] font-bold transition-colors"
+                className="text-gray-500 hover:text-red-600 font-bold transition-colors"
               >
                 {category.name}
               </Link>
-              <ArrowRight className="w-4 h-4 text-slate-400 rotate-180" />
+              <ArrowRight className="w-4 h-4 text-gray-400 rotate-180" />
             </>
           )}
-          <span className="text-slate-900 font-black truncate max-w-[200px] sm:max-w-none">
+          <span className="text-gray-900 font-black truncate max-w-[200px] sm:max-w-none">
             {course.name}
           </span>
         </div>
 
         {/* Subscription & Course Activation Hero Banner */}
         {isCourseUnlocked ? (
-          <div className="mb-12 max-w-5xl mx-auto bg-gradient-to-r from-emerald-500/10 via-green-500/10 to-teal-500/10 border-2 border-emerald-500/30 rounded-[32px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="mb-12 max-w-5xl mx-auto bg-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-right">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/30">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 text-emerald-800 rounded-full text-xs font-black mb-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-100 text-emerald-800 rounded-lg text-xs font-bold mb-1">
                   اشتراك نشط ومفعل
                 </div>
-                <h3 className="text-xl font-black text-slate-900">
+                <h3 className="text-xl font-black text-gray-900">
                   أنت مشترك بالفعل في مادة {course.name}
                 </h3>
-                <p className="text-sm font-medium text-slate-600">
+                <p className="text-sm font-medium text-gray-600">
                   جميع فصول ودروس وكويزات المادة مفتوحة ومتاحة لك بالكامل.
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          <div className="mb-12 max-w-5xl mx-auto bg-white border border-slate-100 rounded-[36px] p-6 sm:p-8 shadow-xl shadow-slate-200/50 relative overflow-hidden">
-            {/* Background ambient accents */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#C4963A]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
-
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mb-12 max-w-5xl mx-auto bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="text-right space-y-2">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-amber-50 text-[#C4963A] border border-[#C4963A]/20 rounded-full text-xs font-black">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs font-bold">
+                  <Key className="w-3.5 h-3.5" />
                   اشتراك المادة الدراسية
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black text-slate-900">
+                <h3 className="text-2xl md:text-3xl font-black text-gray-900">
                   اشترك الآن في مادة {course.name}
                 </h3>
-                <p className="text-sm font-medium text-slate-500 max-w-xl">
+                <p className="text-sm font-medium text-gray-500 max-w-xl">
                   تفعيل كود المادة يمنحك وصولاً شاملاً لجميع فصول المادة، الدروس
                   المسجلة، بنك الأسئلة، الكويزات، والمذكرات طوال فترة دراستك.
                 </p>
@@ -231,7 +233,7 @@ function CoursePageContent({ params }) {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebd5b] text-white font-black text-sm shadow-lg shadow-[#25D366]/25 hover:shadow-xl hover:shadow-[#25D366]/35 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2.5"
+                  className="px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5b] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2"
                 >
                   <svg
                     viewBox="0 0 32 32"
@@ -246,7 +248,7 @@ function CoursePageContent({ params }) {
                 {/* Enter Course Code Button */}
                 <button
                   onClick={handleOpenModal}
-                  className="px-6 py-4 rounded-2xl bg-gradient-to-r from-[#C4963A] to-[#D4A84A] hover:from-[#b8872e] hover:to-[#c4963a] text-white font-black text-sm shadow-lg shadow-[#E8C87A] hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2"
                 >
                   <Key className="w-4 h-4" />
                   <span>تفعيل كود المادة</span>
@@ -258,18 +260,17 @@ function CoursePageContent({ params }) {
 
         {/* Section Title */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">
+          <h2 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
             فصول مادة {course.name}
           </h2>
-          <p className="text-slate-500 font-medium max-w-2xl mx-auto mb-6">
-            تصفح فصول المادة لمتابعة شروحات الدروس، تحميل المذكرات، وحل
-            الكويزات
+          <p className="text-gray-500 font-medium max-w-2xl mx-auto mb-5">
+            تصفح فصول المادة لمتابعة شروحات الدروس، تحميل المذكرات، وحل الكويزات
           </p>
-          <div className="w-16 h-1 bg-[#C4963A] mx-auto rounded-full" />
+          <div className="w-16 h-1 bg-red-600 mx-auto rounded-full" />
         </div>
 
         {/* Chapters Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {chapters.map((chapter) => {
             const isChapterUnlocked =
               isCourseUnlocked ||
@@ -289,11 +290,9 @@ function CoursePageContent({ params }) {
             return (
               <div
                 key={chapter.id}
-                className="group bg-white rounded-[32px] p-8 flex flex-col items-center justify-center text-center shadow-lg border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-500 relative overflow-hidden"
+                className="group bg-white rounded-2xl p-7 flex flex-col items-center justify-center text-center shadow-sm border border-gray-200 hover:border-red-300 hover:shadow-md transition-all"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#C4963A]/10 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-110 duration-500"></div>
-
-                <div className="w-24 h-24 mb-6 rounded-2xl overflow-hidden shadow-sm border-2 border-slate-100 z-10 relative">
+                <div className="w-24 h-24 mb-5 rounded-2xl overflow-hidden border border-gray-200">
                   <img
                     src={chapter.image}
                     alt={chapter.name}
@@ -301,16 +300,16 @@ function CoursePageContent({ params }) {
                   />
                 </div>
 
-                <h3 className="text-2xl font-black text-slate-900 mb-2 z-10 relative">
+                <h3 className="text-xl font-black text-gray-900 mb-2">
                   {chapter.name}
                 </h3>
 
-                <div className="mt-2 flex flex-wrap items-center justify-center gap-2 z-10 relative">
-                  <div className="text-sm font-bold text-slate-500 flex items-center gap-2 bg-slate-50 px-4 py-1.5 rounded-full">
-                    <BookOpen className="w-4 h-4 text-slate-400" />
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                  <div className="text-xs font-bold text-gray-600 flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-full">
+                    <BookOpen className="w-3.5 h-3.5 text-gray-500" />
                     <span>{chapterLessonsCount} دروس</span>
                   </div>
-                  <div className="text-sm font-black text-[#C4963A] bg-[#C4963A]/10 px-4 py-1.5 rounded-full">
+                  <div className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-3 py-1.5 rounded-full">
                     <span>
                       {isChapterUnlocked
                         ? "مفتوح للطالب"
@@ -323,8 +322,12 @@ function CoursePageContent({ params }) {
 
                 {isChapterUnlocked ? (
                   <Link
-                    href={catIdParam ? `/chapter/${chapter.id}?catId=${catIdParam}` : `/chapter/${chapter.id}`}
-                    className="mt-6 px-8 py-3.5 w-full rounded-2xl bg-green-600 text-white font-bold shadow-md hover:bg-green-700 shadow-green-200 transition-all duration-300 text-sm flex items-center justify-center gap-2 z-10"
+                    href={
+                      catIdParam
+                        ? `/chapter/${chapter.id}?catId=${catIdParam}`
+                        : `/chapter/${chapter.id}`
+                    }
+                    className="mt-6 px-6 py-3 w-full rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors text-sm flex items-center justify-center gap-2"
                   >
                     تصفح الدروس والكويزات
                     <ArrowRight className="w-4 h-4 rotate-180" />
@@ -332,7 +335,7 @@ function CoursePageContent({ params }) {
                 ) : (
                   <button
                     onClick={handleOpenModal}
-                    className="mt-6 px-8 py-3.5 w-full rounded-2xl bg-[#C4963A] text-white font-bold shadow-md hover:bg-[#A87C24] shadow-[#C4963A]/20 transition-all duration-300 text-sm flex items-center justify-center gap-2 z-10"
+                    className="mt-6 px-6 py-3 w-full rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-colors text-sm flex items-center justify-center gap-2"
                   >
                     <Lock className="w-4 h-4" />
                     تفعيل كود المادة
@@ -365,46 +368,46 @@ function CoursePageContent({ params }) {
             className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
             onClick={() => setIsModalOpen(false)}
           ></div>
-          <div className="relative bg-white rounded-[40px] shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-300">
-            <div className="bg-gradient-to-r from-[#C4963A] to-[#D4A84A] p-8 text-center text-white relative">
+          <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div className="bg-gray-900 border-b-4 border-red-600 p-7 text-center text-white relative">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center font-bold text-lg transition-colors"
+                className="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold text-lg transition-colors"
                 aria-label="إغلاق"
               >
                 ✕
               </button>
-              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/30">
-                <Key className="w-8 h-8" />
+              <div className="w-14 h-14 bg-red-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <Key className="w-7 h-7" />
               </div>
-              <h3 className="text-2xl font-black">
+              <h3 className="text-xl font-black">
                 تفعيل كود مادة {course.name}
               </h3>
-              <p className="text-white/90 text-sm mt-1">
+              <p className="text-gray-300 text-xs mt-1">
                 أدخل كود تفعيل المادة لفتح جميع فصولها ودروسها فوراً
               </p>
             </div>
 
-            <form onSubmit={handleUnlock} className="p-8 space-y-6">
+            <form onSubmit={handleUnlock} className="p-7 space-y-5">
               {success ? (
-                <div className="flex flex-col items-center justify-center py-6 text-green-600 space-y-3">
+                <div className="flex flex-col items-center justify-center py-6 text-emerald-600 space-y-3">
                   <CheckCircle className="w-14 h-14" />
                   <p className="font-black text-xl">تم تفعيل المادة بنجاح!</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-gray-500">
                     أصبحت جميع فصول ودروس المادة متاحة لك الآن.
                   </p>
                 </div>
               ) : (
                 <>
                   <div className="space-y-2">
-                    <label className="text-sm font-black text-slate-700 block text-right pr-2">
+                    <label className="text-sm font-black text-gray-700 block text-right pr-2">
                       كود تفعيل المادة (8 أرقام أو حروف)
                     </label>
                     <input
                       type="text"
                       placeholder="مثال: A1B2C3D4"
-                      className="w-full px-6 py-4 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-black text-center text-xl tracking-widest uppercase transition-all"
+                      className="w-full px-6 py-4 rounded-2xl border-2 border-gray-200 focus:border-red-600 focus:outline-none font-black text-center text-xl tracking-widest uppercase transition-all"
                       value={codeValue}
                       onChange={(e) => setCodeValue(e.target.value)}
                       required

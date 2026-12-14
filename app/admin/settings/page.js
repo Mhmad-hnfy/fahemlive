@@ -10,11 +10,11 @@ export default function AdminSettings() {
   const avatarInputRef = useRef(null);
   
   const [settings, setSettings] = useState({
-    siteName: "Bridge Academy",
-    // siteDescription: "منصة فاهم التعليمية للمرحلة الثانوية والإعدادية",
+    siteName: "منصة فاهم التعليمية",
+    // siteDescription: "منصة فاهم لطلاب الثانوية العامة والبكالوريا ودول الخليج والجامعات",
     contactEmail: "",
     contactPhone: "",
-    address: " مصر",
+    address: "مصر",
   });
 
   const [logo, setLogo] = useState(null);
@@ -47,7 +47,7 @@ export default function AdminSettings() {
         </div>
         <button 
           onClick={handleSave}
-          className="px-8 py-4 bg-[#C4963A] text-white rounded-2xl font-black shadow-lg shadow-[#E8C87A] hover:bg-[#b8872e] transition-all flex items-center gap-2"
+          className="px-8 py-4 bg-[#DC2626] text-white rounded-2xl font-black shadow-lg shadow-[#FCA5A5] hover:bg-[#B91C1C] transition-all flex items-center gap-2"
         >
           <Save className="w-5 h-5" />
           حفظ الكل
@@ -59,7 +59,7 @@ export default function AdminSettings() {
           {/* Admin Profile Section */}
           <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-6">
             <h3 className="text-lg font-black text-slate-800 flex items-center gap-2">
-              <User className="w-5 h-5 text-[#C4963A]" />
+              <User className="w-5 h-5 text-[#DC2626]" />
               بروفيل المدير
             </h3>
             
@@ -89,7 +89,7 @@ export default function AdminSettings() {
                     <p className="text-slate-500 font-bold">{currentUser?.email}</p>
                     <button 
                         onClick={() => avatarInputRef.current.click()}
-                        className="mt-2 text-sm font-black text-[#C4963A] hover:text-[#b8872e]"
+                        className="mt-2 text-sm font-black text-[#DC2626] hover:text-[#B91C1C]"
                     >
                         تغيير الصورة الشخصية
                     </button>
@@ -99,7 +99,7 @@ export default function AdminSettings() {
 
           <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-6">
             <h3 className="text-lg font-black text-slate-800 flex items-center gap-2">
-              <Globe className="w-5 h-5 text-[#C4963A]" />
+              <Globe className="w-5 h-5 text-[#DC2626]" />
               هوية الموقع
             </h3>
             
@@ -110,7 +110,7 @@ export default function AdminSettings() {
                   type="text" 
                   value={settings.siteName}
                   onChange={(e) => setSettings({...settings, siteName: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 font-bold focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 font-bold focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all"
                 />
               </div>
               <div>
@@ -119,7 +119,7 @@ export default function AdminSettings() {
                   rows="3"
                   value={settings.siteDescription}
                   onChange={(e) => setSettings({...settings, siteDescription: e.target.value})}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 font-bold focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 px-4 font-bold focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all"
                 ></textarea>
               </div>
             </div>
@@ -131,13 +131,13 @@ export default function AdminSettings() {
              <h3 className="text-lg font-black text-slate-800 mb-6">Logo المنصة</h3>
              <div 
                 onClick={() => fileInputRef.current.click()}
-                className="w-32 h-32 bg-slate-50 rounded-[32px] border-2 border-dashed border-slate-200 mx-auto flex flex-col items-center justify-center gap-2 text-slate-400 group hover:border-[#C4963A] cursor-pointer transition-all overflow-hidden"
+                className="w-32 h-32 bg-slate-50 rounded-[32px] border-2 border-dashed border-slate-200 mx-auto flex flex-col items-center justify-center gap-2 text-slate-400 group hover:border-[#DC2626] cursor-pointer transition-all overflow-hidden"
              >
                 {logo ? (
                     <img src={logo} alt="Logo Preview" className="w-full h-full object-contain p-2" />
                 ) : (
                     <>
-                        <Camera className="w-8 h-8 group-hover:text-[#C4963A]" />
+                        <Camera className="w-8 h-8 group-hover:text-[#DC2626]" />
                         <span className="text-[10px] font-bold">تغيير الشعار</span>
                     </>
                 )}
@@ -154,7 +154,7 @@ export default function AdminSettings() {
 
           <div className="bg-white p-8 rounded-[32px] border border-slate-100 shadow-sm space-y-6">
             <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#C4963A]" />
+              <Mail className="w-4 h-4 text-[#DC2626]" />
               بيانات التواصل
             </h3>
             

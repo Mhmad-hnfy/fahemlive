@@ -6,8 +6,8 @@ import Header from "./Header";
 export default function HeaderWrapper() {
   const pathname = usePathname();
 
-  // Do not render the main website Header on any admin routes
-  if (pathname?.startsWith("/admin")) {
+  // Do not render the main website Header on admin or private-teacher portal routes
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/private-teacher")) {
     return null;
   }
 

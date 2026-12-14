@@ -52,8 +52,8 @@ export default function TeacherLayout({ children }) {
 
   if (!isLoaded || !isAuthorized) {
     return (
-      <div className="min-h-screen bg-[#0E1726] flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-[#C4963A] border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-[#111827] flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-[#DC2626] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -101,37 +101,37 @@ export default function TeacherLayout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F5F0] flex" dir="rtl">
+    <div className="min-h-screen bg-[#F9FAFB] flex" dir="rtl">
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-[#0E1726]/70 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-[#111827]/70 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`w-64 bg-[#0F1A30] text-white h-screen fixed right-0 top-0 border-l border-white/10 z-50 flex flex-col transition-transform duration-300 lg:translate-x-0 ${
+        className={`w-64 bg-[#111827] text-white h-screen fixed right-0 top-0 border-l border-white/10 z-50 flex flex-col transition-transform duration-300 lg:translate-x-0 ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Brand */}
-        <div className="h-20 flex items-center gap-3 px-5 border-b border-white/10 bg-[#0B1324] shrink-0">
-          <div className="w-11 h-11 rounded-xl overflow-hidden bg-white p-0.5 border border-[#C4963A]/40 shadow-md shadow-black/40 shrink-0">
+        <div className="h-20 flex items-center gap-3 px-5 border-b border-white/10 bg-[#030712] shrink-0">
+          <div className="w-14 h-10 rounded-lg overflow-hidden bg-white p-0.5 shrink-0">
             <Image
-              src="/logo2.jpeg"
-              alt="Bridge Academy"
-              width={44}
-              height={44}
+              src="/fahem-logo.png"
+              alt="منصة فاهم"
+              width={56}
+              height={40}
               className="w-full h-full object-contain"
             />
           </div>
           <div className="flex flex-col">
             <span className="text-base font-black text-white leading-tight">
-              Bridge Academy
+              منصة فاهم
             </span>
-            <span className="text-[11px] font-bold text-[#C4963A]">
+            <span className="text-[11px] font-bold text-red-400">
               لوحة تحكم المعلم
             </span>
           </div>
@@ -149,11 +149,11 @@ export default function TeacherLayout({ children }) {
             <img
               src={teacher?.image || "https://i.pravatar.cc/100"}
               alt={teacher?.name}
-              className="w-12 h-12 rounded-xl object-cover border border-[#C4963A]/40"
+              className="w-12 h-12 rounded-xl object-cover border border-[#DC2626]/40"
             />
             <div className="overflow-hidden">
               <h4 className="text-sm font-black text-white truncate">{teacher?.name}</h4>
-              <p className="text-xs font-bold text-[#C4963A] truncate">{teacher?.subject}</p>
+              <p className="text-xs font-bold text-[#DC2626] truncate">{teacher?.subject}</p>
               {linkedCourse && (
                 <span className="text-[10px] text-slate-400 truncate block">
                   {linkedCourse.name}
@@ -177,13 +177,13 @@ export default function TeacherLayout({ children }) {
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl font-bold text-sm transition-all group ${
                   active
-                    ? "bg-gradient-to-r from-[#1B3668] to-[#24427D] text-white shadow-md shadow-[#1B3668]/40 border-r-2 border-[#C4963A]"
+                    ? "bg-gradient-to-r from-[#111827] to-[#1F2937] text-white shadow-md shadow-[#111827]/40 border-r-2 border-[#DC2626]"
                     : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
                 <Icon
                   className={`w-5 h-5 shrink-0 transition-colors ${
-                    active ? "text-[#C4963A]" : "text-slate-400 group-hover:text-[#C4963A]"
+                    active ? "text-[#DC2626]" : "text-slate-400 group-hover:text-[#DC2626]"
                   }`}
                 />
                 <span className="truncate">{item.name}</span>
@@ -227,7 +227,7 @@ export default function TeacherLayout({ children }) {
             <span className="text-sm font-bold text-slate-700 hidden sm:inline">
               مرحباً، أستاذ {teacher?.name} 👋
             </span>
-            <span className="px-2.5 py-1 bg-[#1B3668]/10 text-[#1B3668] rounded-full text-xs font-black">
+            <span className="px-2.5 py-1 bg-[#111827]/10 text-[#111827] rounded-full text-xs font-black">
               {teacher?.subject}
             </span>
           </div>

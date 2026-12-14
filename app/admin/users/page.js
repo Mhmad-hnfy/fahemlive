@@ -238,11 +238,11 @@ export default function UsersManagement() {
         <div className="flex items-center gap-3">
             <div className="flex items-center gap-4 text-slate-400 font-bold bg-white px-6 py-2.5 rounded-xl border border-slate-100">
                 <span>إجمالي الطلاب:</span>
-                <span className="text-[#C4963A]">{users.filter(u => u.role !== "admin").length}</span>
+                <span className="text-[#DC2626]">{users.filter(u => u.role !== "admin").length}</span>
             </div>
             <button
                 onClick={() => setShowAddModal(true)}
-                className="px-6 py-2.5 bg-[#C4963A] hover:bg-[#b8872e] text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2"
+                className="px-6 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2"
             >
                 <Plus className="w-5 h-5" />
                 إضافة طالب جديد
@@ -261,7 +261,7 @@ export default function UsersManagement() {
                 placeholder="ابحث بالاسم، رقم الهاتف، أو الإيميل..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A] transition-all font-bold"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626]/50 focus:border-[#DC2626] transition-all font-bold"
               />
             </div>
             <div className="flex gap-3 w-full sm:w-auto">
@@ -278,15 +278,15 @@ export default function UsersManagement() {
           </div>
 
           {selectedUsers.size > 0 && (
-            <div className="flex items-center justify-between bg-[#FDF8F0] p-4 rounded-2xl border border-[#F0DDB8] animate-in fade-in slide-in-from-top-2">
-              <div className="flex items-center gap-3 text-[#C4963A] font-bold">
+            <div className="flex items-center justify-between bg-[#FEF2F2] p-4 rounded-2xl border border-[#F0DDB8] animate-in fade-in slide-in-from-top-2">
+              <div className="flex items-center gap-3 text-[#DC2626] font-bold">
                 <CheckSquare className="w-5 h-5" />
                 <span>تم تحديد {selectedUsers.size} طالب</span>
               </div>
               <div className="flex gap-2">
                 <button 
                   onClick={handleBulkDelete}
-                  className="flex items-center gap-2 px-4 py-2 bg-[#C4963A] text-white rounded-xl text-sm font-bold hover:bg-[#b8872e] transition-all shadow-md shadow-[#E8C87A]"
+                  className="flex items-center gap-2 px-4 py-2 bg-[#DC2626] text-white rounded-xl text-sm font-bold hover:bg-[#B91C1C] transition-all shadow-md shadow-[#FCA5A5]"
                 >
                   <Trash2 className="w-4 h-4" />
                   حذف المحدد
@@ -310,7 +310,7 @@ export default function UsersManagement() {
                 <th className="p-4 w-12 text-center">
                   <button onClick={toggleSelectAll} className="p-1 rounded-md hover:bg-slate-200 transition-colors">
                     {selectedUsers.size === filteredUsers.length && filteredUsers.length > 0 ? (
-                      <CheckSquare className="w-5 h-5 text-[#C4963A]" />
+                      <CheckSquare className="w-5 h-5 text-[#DC2626]" />
                     ) : (
                       <Square className="w-5 h-5 text-slate-300" />
                     )}
@@ -332,12 +332,12 @@ export default function UsersManagement() {
                 return (
                   <tr
                     key={user.id}
-                    className={`border-b border-slate-50 hover:bg-slate-50/50 transition-colors ${selectedUsers.has(user.id) ? 'bg-[#FDF8F0]/30' : ''}`}
+                    className={`border-b border-slate-50 hover:bg-slate-50/50 transition-colors ${selectedUsers.has(user.id) ? 'bg-[#FEF2F2]/30' : ''}`}
                   >
                     <td className="p-4 text-center">
                       <button onClick={() => toggleSelectUser(user.id)} className="p-1 rounded-md hover:bg-slate-100 transition-colors">
                         {selectedUsers.has(user.id) ? (
-                          <CheckSquare className="w-5 h-5 text-[#C4963A]" />
+                          <CheckSquare className="w-5 h-5 text-[#DC2626]" />
                         ) : (
                           <Square className="w-5 h-5 text-slate-200" />
                         )}
@@ -345,7 +345,7 @@ export default function UsersManagement() {
                     </td>
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#FDF8F0] flex items-center justify-center text-[#C4963A] border border-[#F0DDB8] shadow-sm">
+                        <div className="w-10 h-10 rounded-xl bg-[#FEF2F2] flex items-center justify-center text-[#DC2626] border border-[#F0DDB8] shadow-sm">
                           <User className="w-5 h-5" />
                         </div>
                         <div>
@@ -359,13 +359,13 @@ export default function UsersManagement() {
                     <td className="p-4 text-sm font-mono font-medium text-slate-600">{user.nationalId || "-"}</td>
                     <td className="p-4">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-black">
-                        <Smartphone className="w-3.5 h-3.5 text-[#C4963A]" />
+                        <Smartphone className="w-3.5 h-3.5 text-[#DC2626]" />
                         {user.maxDevices || 1} {user.maxDevices === 1 ? "جهاز" : "أجهزة"}
                       </span>
                     </td>
                     <td className="p-4">
                       <span className={`inline-flex px-3 py-1 rounded-full text-[10px] font-black ${
-                        user.status === "نشط" ? "bg-green-100 text-green-700" : "bg-[#FBF0DC] text-[#b8872e]"
+                        user.status === "نشط" ? "bg-green-100 text-green-700" : "bg-[#FBF0DC] text-[#B91C1C]"
                       }`}>
                         {user.status || "نشط"}
                       </span>
@@ -373,7 +373,7 @@ export default function UsersManagement() {
                     <td className="p-4">
                       <button
                         onClick={() => openAccessModal(user)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-[#C4963A] text-[#C4963A] hover:text-white border border-[#C4963A]/30 text-xs font-black transition-all shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-[#DC2626] text-[#DC2626] hover:text-white border border-[#DC2626]/30 text-xs font-black transition-all shadow-sm"
                         title="فتح كورسات أو مواد أو فصول لهذا الطالب"
                       >
                         <Key className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export default function UsersManagement() {
                     <td className="p-4">
                       <div className="flex items-center gap-2">
                          <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div className="bg-[#C4963A] h-full transition-all duration-1000" style={{ width: `${calculateProgress(user.id)}%` }} />
+                            <div className="bg-[#DC2626] h-full transition-all duration-1000" style={{ width: `${calculateProgress(user.id)}%` }} />
                          </div>
                          <span className="text-[10px] font-black text-slate-400">{calculateProgress(user.id)}%</span>
                       </div>
@@ -391,7 +391,7 @@ export default function UsersManagement() {
                     <td className="p-4 text-left relative">
                       <button 
                         onClick={() => setShowActions(showActions === user.id ? null : user.id)}
-                        className="p-2 text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-lg transition-colors"
+                        className="p-2 text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors"
                       >
                         <MoreVertical className="w-5 h-5" />
                       </button>
@@ -400,7 +400,7 @@ export default function UsersManagement() {
                           <div className="absolute left-[30px] top-full mt-2 w-64 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.12)] border border-slate-100 z-[100] p-2 animate-in fade-in zoom-in-95 slide-in-from-top-2">
                             <button 
                               onClick={() => openAccessModal(user)}
-                              className="w-full flex items-center gap-2 p-3 text-sm font-bold text-[#C4963A] hover:bg-[#FDF8F0] rounded-xl transition-all"
+                              className="w-full flex items-center gap-2 p-3 text-sm font-bold text-[#DC2626] hover:bg-[#FEF2F2] rounded-xl transition-all"
                             >
                               <Key className="w-4 h-4" /> فتح وإدارة المواد والاشتراكات
                             </button>
@@ -472,7 +472,7 @@ export default function UsersManagement() {
             <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50">
               &lt;
             </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#C4963A] text-white font-bold">
+            <button className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#DC2626] text-white font-bold">
               1
             </button>
             <button className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50">
@@ -493,13 +493,13 @@ export default function UsersManagement() {
           <div className="bg-white rounded-[32px] w-full max-w-2xl shadow-2xl p-8 max-h-[90vh] overflow-y-auto relative">
             <button 
               onClick={() => setShowAddModal(false)}
-              className="absolute left-6 top-6 p-2 text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-xl transition-all"
+              className="absolute left-6 top-6 p-2 text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-xl transition-all"
             >
               <X className="w-6 h-6" />
             </button>
 
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-[#FDF8F0] flex items-center justify-center text-[#C4963A]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FEF2F2] flex items-center justify-center text-[#DC2626]">
                 <UserPlus className="w-6 h-6" />
               </div>
               <div>
@@ -513,7 +513,7 @@ export default function UsersManagement() {
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2">اسم الطالب رباعي</label>
                   <input name="name" type="text" required placeholder="محمد أحمد علي..." 
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" />
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" />
                 </div>
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف (للدخول)</label>
@@ -525,18 +525,18 @@ export default function UsersManagement() {
                     required 
                     placeholder="01xxxxxxxxx (11 رقم)" 
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
                   <input name="password" type="password" required placeholder="********" 
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" />
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" />
                 </div>
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2">البريد الإلكتروني (اختياري)</label>
                   <input name="email" type="email" placeholder="example@mail.com" 
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" />
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" />
                 </div>
                 <div>
                   <label className="block text-sm font-bold text-slate-700 mb-2">رقم واتساب</label>
@@ -547,7 +547,7 @@ export default function UsersManagement() {
                     maxLength={11}
                     placeholder="01xxxxxxxxx (11 رقم)" 
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -559,11 +559,11 @@ export default function UsersManagement() {
                     maxLength={14}
                     placeholder="14 رقماً (أرقام فقط)" 
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 14); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-[#C4963A] mb-2">الحد الأقصى للأجهزة (المفتوحة معاً)</label>
+                  <label className="block text-sm font-bold text-[#DC2626] mb-2">الحد الأقصى للأجهزة (المفتوحة معاً)</label>
                   <input 
                     name="maxDevices" 
                     type="number" 
@@ -571,14 +571,14 @@ export default function UsersManagement() {
                     max="10" 
                     defaultValue="1"
                     required
-                    className="w-full border-2 border-[#C4963A]/40 bg-[#FDF8F0]/30 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold text-[#C4963A]" 
+                    className="w-full border-2 border-[#DC2626]/40 bg-[#FEF2F2]/30 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold text-[#DC2626]" 
                   />
                   <p className="text-xs text-slate-400 mt-1">الافتراضي: جهاز واحد فقط نشط في نفس الوقت.</p>
                 </div>
               </div>
 
               <div className="flex gap-4 pt-4">
-                <button type="submit" className="flex-1 py-4 font-black text-white bg-[#C4963A] hover:bg-[#b8872e] rounded-2xl shadow-lg shadow-[#E8C87A] transition-all">
+                <button type="submit" className="flex-1 py-4 font-black text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-2xl shadow-lg shadow-[#FCA5A5] transition-all">
                   إنشاء الحساب
                 </button>
                 <button type="button" onClick={() => setShowAddModal(false)} className="px-8 py-4 font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-2xl transition-all">
@@ -599,13 +599,13 @@ export default function UsersManagement() {
                 setShowEditModal(false);
                 setEditingUser(null);
               }}
-              className="absolute left-6 top-6 p-2 text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-xl transition-all"
+              className="absolute left-6 top-6 p-2 text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-xl transition-all"
             >
               <X className="w-6 h-6" />
             </button>
 
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-[#FDF8F0] flex items-center justify-center text-[#C4963A]">
+              <div className="w-12 h-12 rounded-2xl bg-[#FEF2F2] flex items-center justify-center text-[#DC2626]">
                 <Edit className="w-6 h-6" />
               </div>
               <div>
@@ -623,7 +623,7 @@ export default function UsersManagement() {
                     type="text" 
                     required 
                     defaultValue={editingUser.name || ""}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -636,7 +636,7 @@ export default function UsersManagement() {
                     required 
                     defaultValue={editingUser.phone || ""}
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -645,7 +645,7 @@ export default function UsersManagement() {
                     name="password" 
                     type="password" 
                     placeholder="اتركه فارغاً إذا كنت لا تريد تغييره" 
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold placeholder:text-xs placeholder:font-normal" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold placeholder:text-xs placeholder:font-normal" 
                   />
                 </div>
                 <div>
@@ -654,7 +654,7 @@ export default function UsersManagement() {
                     name="email" 
                     type="email" 
                     defaultValue={editingUser.email || ""}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -666,7 +666,7 @@ export default function UsersManagement() {
                     maxLength={11}
                     defaultValue={editingUser.whatsapp || ""}
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 11); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -678,7 +678,7 @@ export default function UsersManagement() {
                     maxLength={14}
                     defaultValue={editingUser.nationalId || ""}
                     onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 14); }}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold" 
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold" 
                   />
                 </div>
                 <div>
@@ -686,7 +686,7 @@ export default function UsersManagement() {
                   <select 
                     name="status" 
                     defaultValue={editingUser.status || "نشط"}
-                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 outline-none font-bold bg-white"
+                    className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 outline-none font-bold bg-white"
                   >
                     <option value="نشط">نشط</option>
                     <option value="غير نشط">غير نشط</option>
@@ -694,7 +694,7 @@ export default function UsersManagement() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-[#C4963A] mb-2">
+                  <label className="block text-sm font-bold text-[#DC2626] mb-2">
                     الحد الأقصى للأجهزة (المسموحة في نفس الوقت)
                   </label>
                   <input 
@@ -704,14 +704,14 @@ export default function UsersManagement() {
                     max="10" 
                     defaultValue={editingUser.maxDevices || 1}
                     required
-                    className="w-full border-2 border-[#C4963A]/40 bg-[#FDF8F0]/30 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none font-bold text-[#C4963A]" 
+                    className="w-full border-2 border-[#DC2626]/40 bg-[#FEF2F2]/30 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none font-bold text-[#DC2626]" 
                   />
                   <p className="text-xs text-slate-400 mt-1">إذا فُتح الحساب على أكثر من هذا العدد، يُطرد أقدم جهاز تلقائياً.</p>
                 </div>
               </div>
 
               <div className="flex gap-4 pt-4 border-t border-slate-100">
-                <button type="submit" className="flex-1 py-4 font-black text-white bg-[#C4963A] hover:bg-[#b8872e] rounded-2xl shadow-lg shadow-[#E8C87A] transition-all">
+                <button type="submit" className="flex-1 py-4 font-black text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-2xl shadow-lg shadow-[#FCA5A5] transition-all">
                   حفظ التعديلات
                 </button>
                 <button 
@@ -736,7 +736,7 @@ export default function UsersManagement() {
             {/* Header */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#C4963A] flex items-center justify-center border border-amber-200">
+                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#DC2626] flex items-center justify-center border border-amber-200">
                   <Key className="w-6 h-6" />
                 </div>
                 <div>
@@ -774,7 +774,7 @@ export default function UsersManagement() {
                 onClick={() => setAccessTab("category")}
                 className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all ${
                   accessTab === "category"
-                    ? "bg-[#C4963A] text-white shadow-md shadow-[#C4963A]/20"
+                    ? "bg-[#DC2626] text-white shadow-md shadow-[#DC2626]/20"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -785,7 +785,7 @@ export default function UsersManagement() {
                 onClick={() => setAccessTab("course")}
                 className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all ${
                   accessTab === "course"
-                    ? "bg-[#C4963A] text-white shadow-md shadow-[#C4963A]/20"
+                    ? "bg-[#DC2626] text-white shadow-md shadow-[#DC2626]/20"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -796,7 +796,7 @@ export default function UsersManagement() {
                 onClick={() => setAccessTab("chapter")}
                 className={`flex-1 py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm transition-all ${
                   accessTab === "chapter"
-                    ? "bg-[#C4963A] text-white shadow-md shadow-[#C4963A]/20"
+                    ? "bg-[#DC2626] text-white shadow-md shadow-[#DC2626]/20"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -815,7 +815,7 @@ export default function UsersManagement() {
                     <button
                       type="button"
                       onClick={() => setSelectedCatsToUnlock(new Set(categories.map((c) => c.id)))}
-                      className="text-[11px] font-bold text-[#C4963A] hover:underline"
+                      className="text-[11px] font-bold text-[#DC2626] hover:underline"
                     >
                       تحديد الكل ({categories.length})
                     </button>
@@ -851,7 +851,7 @@ export default function UsersManagement() {
                         }}
                         className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                           isChecked
-                            ? "bg-amber-50/60 border-[#C4963A] text-slate-900 shadow-sm"
+                            ? "bg-amber-50/60 border-[#DC2626] text-slate-900 shadow-sm"
                             : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                         }`}
                       >
@@ -859,7 +859,7 @@ export default function UsersManagement() {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="w-4 h-4 text-[#C4963A] rounded border-slate-300 focus:ring-[#C4963A] pointer-events-none"
+                          className="w-4 h-4 text-[#DC2626] rounded border-slate-300 focus:ring-[#DC2626] pointer-events-none"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-black truncate">{c.name}</p>
@@ -883,7 +883,7 @@ export default function UsersManagement() {
                     setAccessMsg(res.message);
                     setSelectedCatsToUnlock(new Set());
                   }}
-                  className="w-full py-3.5 bg-[#C4963A] hover:bg-[#b8872e] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#C4963A]/20 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#DC2626]/20 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {accessLoading ? (
                     "جاري التفعيل..."
@@ -908,7 +908,7 @@ export default function UsersManagement() {
                   <select
                     value={selCourseContextCat}
                     onChange={(e) => setSelCourseContextCat(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:border-[#C4963A]"
+                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:border-[#DC2626]"
                   >
                     <option value="">⭐ مواد منفصلة / مستقلة (المواد في الصفحة الرئيسية والهيدر)</option>
                     {categories.map((c) => (
@@ -929,7 +929,7 @@ export default function UsersManagement() {
                     value={courseSearchFilter}
                     onChange={(e) => setCourseSearchFilter(e.target.value)}
                     placeholder="ابحث عن مادة دراسية بالاسم..."
-                    className="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[#C4963A]"
+                    className="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[#DC2626]"
                   />
                   <div className="flex items-center gap-2 shrink-0">
                     {(() => {
@@ -941,7 +941,7 @@ export default function UsersManagement() {
                           <button
                             type="button"
                             onClick={() => setSelectedCoursesToUnlock(new Set(displayCourses.map((c) => c.id)))}
-                            className="text-[11px] font-bold text-[#C4963A] hover:underline"
+                            className="text-[11px] font-bold text-[#DC2626] hover:underline"
                           >
                             تحديد الكل ({displayCourses.length})
                           </button>
@@ -979,7 +979,7 @@ export default function UsersManagement() {
                           }}
                           className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                             isChecked
-                              ? "bg-amber-50/60 border-[#C4963A] text-slate-900 shadow-sm"
+                              ? "bg-amber-50/60 border-[#DC2626] text-slate-900 shadow-sm"
                               : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                           }`}
                         >
@@ -987,7 +987,7 @@ export default function UsersManagement() {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => {}}
-                            className="w-4 h-4 text-[#C4963A] rounded border-slate-300 focus:ring-[#C4963A] pointer-events-none"
+                            className="w-4 h-4 text-[#DC2626] rounded border-slate-300 focus:ring-[#DC2626] pointer-events-none"
                           />
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-black truncate">{c.name}</p>
@@ -1012,7 +1012,7 @@ export default function UsersManagement() {
                     setAccessMsg(res.message);
                     setSelectedCoursesToUnlock(new Set());
                   }}
-                  className="w-full py-3.5 bg-[#C4963A] hover:bg-[#b8872e] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#C4963A]/20 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#DC2626]/20 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {accessLoading ? (
                     "جاري التفعيل..."
@@ -1037,7 +1037,7 @@ export default function UsersManagement() {
                       setSelCourseId(e.target.value);
                       setSelectedChaptersToUnlock(new Set());
                     }}
-                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:border-[#C4963A]"
+                    className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-800 outline-none focus:border-[#DC2626]"
                   >
                     <option value="">اختر المادة الدراسية</option>
                     {courses.map((c) => (
@@ -1064,7 +1064,7 @@ export default function UsersManagement() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedChaptersToUnlock(new Set(courseChapters.map((ch) => ch.id)))}
-                                className="text-[11px] font-bold text-[#C4963A] hover:underline"
+                                className="text-[11px] font-bold text-[#DC2626] hover:underline"
                               >
                                 تحديد الكل ({courseChapters.length})
                               </button>
@@ -1093,7 +1093,7 @@ export default function UsersManagement() {
                                   }}
                                   className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                                     isChecked
-                                      ? "bg-amber-50/60 border-[#C4963A] text-slate-900 shadow-sm"
+                                      ? "bg-amber-50/60 border-[#DC2626] text-slate-900 shadow-sm"
                                       : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                                   }`}
                                 >
@@ -1101,7 +1101,7 @@ export default function UsersManagement() {
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={() => {}}
-                                    className="w-4 h-4 text-[#C4963A] rounded border-slate-300 focus:ring-[#C4963A] pointer-events-none"
+                                    className="w-4 h-4 text-[#DC2626] rounded border-slate-300 focus:ring-[#DC2626] pointer-events-none"
                                   />
                                   <div className="flex-1 min-w-0">
                                     <p className="text-xs font-black truncate">{ch.name}</p>
@@ -1127,7 +1127,7 @@ export default function UsersManagement() {
                               setAccessMsg(res.message);
                               setSelectedChaptersToUnlock(new Set());
                             }}
-                            className="w-full py-3.5 bg-[#C4963A] hover:bg-[#b8872e] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#C4963A]/20 disabled:opacity-50 flex items-center justify-center gap-2"
+                            className="w-full py-3.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black text-sm rounded-xl transition-all shadow-md shadow-[#DC2626]/20 disabled:opacity-50 flex items-center justify-center gap-2"
                           >
                             {accessLoading ? (
                               "جاري التفعيل..."
@@ -1186,7 +1186,7 @@ export default function UsersManagement() {
                             <div className="flex items-center gap-2">
                               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                               <span className="text-slate-800">{crs?.name || `مادة #${u.courseId || u.course_id}`}</span>
-                              <span className="px-2 py-0.5 rounded-md bg-amber-50 text-[#C4963A] border border-amber-200 text-[10px]">
+                              <span className="px-2 py-0.5 rounded-md bg-amber-50 text-[#DC2626] border border-amber-200 text-[10px]">
                                 {cat ? `كورس: ${cat.name}` : "مادة منفصلة / مستقلة"}
                               </span>
                             </div>

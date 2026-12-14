@@ -216,7 +216,7 @@ export default function TeacherQuizzesPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-            <FileQuestion className="w-8 h-8 text-[#C4963A]" />
+            <FileQuestion className="w-8 h-8 text-[#DC2626]" />
             بنك الامتحانات والكويزات لمادتي
           </h1>
           <p className="text-slate-500 mt-2 font-medium">
@@ -229,9 +229,9 @@ export default function TeacherQuizzesPage() {
             setBankForm({ name: "", subjectName: teacher?.subject || "" });
             setBankModal(true);
           }}
-          className="px-6 py-2.5 bg-[#1B3668] hover:bg-[#24427D] text-white font-bold rounded-xl shadow-md shadow-[#1B3668]/20 transition-all flex items-center gap-2"
+          className="px-6 py-2.5 bg-[#111827] hover:bg-[#1F2937] text-white font-bold rounded-xl shadow-md shadow-[#111827]/20 transition-all flex items-center gap-2"
         >
-          <Plus className="w-5 h-5 text-[#C4963A]" />
+          <Plus className="w-5 h-5 text-[#DC2626]" />
           إنشاء امتحان جديد
         </button>
       </div>
@@ -245,7 +245,7 @@ export default function TeacherQuizzesPage() {
             placeholder="ابحث باسم الامتحان..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A]"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#DC2626]/50 focus:border-[#DC2626]"
           />
         </div>
       </div>
@@ -277,7 +277,7 @@ export default function TeacherQuizzesPage() {
                 {/* Bank Header Card */}
                 <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#C4963A] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#DC2626] flex items-center justify-center shrink-0">
                       <FileQuestion className="w-5 h-5" />
                     </div>
                     <div>
@@ -307,7 +307,7 @@ export default function TeacherQuizzesPage() {
                         setLinkDurationMinutes(linkedLessonQuiz?.durationMinutes ?? linkedLessonQuiz?.duration_minutes ?? 0);
                         setLinkModal(true);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#1B3668] hover:text-white text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#111827] hover:text-white text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
                     >
                       <Link2 className="w-3.5 h-3.5" />
                       <span>{linkedLesson ? "تعديل الربط بدرس" : "ربط بدرس"}</span>
@@ -387,7 +387,7 @@ export default function TeacherQuizzesPage() {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex items-start gap-2">
-                                <span className="w-6 h-6 rounded-full bg-[#1B3668] text-white text-xs font-black flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-full bg-[#111827] text-white text-xs font-black flex items-center justify-center shrink-0">
                                   {qIndex + 1}
                                 </span>
                                 <div>
@@ -496,7 +496,7 @@ export default function TeacherQuizzesPage() {
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-[32px] w-full max-w-md shadow-2xl p-6 sm:p-8 animate-in fade-in zoom-in duration-200">
             <h2 className="text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
-              <Link2 className="w-6 h-6 text-[#C4963A]" />
+              <Link2 className="w-6 h-6 text-[#DC2626]" />
               ربط امتحان ({selectedBankToLink.name}) بدرس
             </h2>
             <p className="text-xs text-slate-500 mb-6">
@@ -511,7 +511,7 @@ export default function TeacherQuizzesPage() {
                 <select
                   value={linkLessonId}
                   onChange={(e) => setLinkLessonId(e.target.value)}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 focus:border-[#DC2626] outline-none"
                 >
                   <option value="">— اختر درساً من مادتك —</option>
                   {teacherLessons.map((l) => (
@@ -532,7 +532,7 @@ export default function TeacherQuizzesPage() {
                   max="100"
                   value={linkPassPercentage}
                   onChange={(e) => setLinkPassPercentage(e.target.value)}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:border-[#DC2626] outline-none"
                 />
               </div>
 
@@ -546,7 +546,7 @@ export default function TeacherQuizzesPage() {
                   max="48"
                   value={linkRetryHours}
                   onChange={(e) => setLinkRetryHours(e.target.value)}
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm font-bold focus:border-[#DC2626] outline-none"
                 />
               </div>
 
@@ -554,7 +554,7 @@ export default function TeacherQuizzesPage() {
               <div className="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/70 space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C4963A]" />
+                    <Clock className="w-3.5 h-3.5 text-[#DC2626]" />
                     مدة الامتحان (إجبار الطالب على وقت محدد):
                   </label>
                   <span className="text-[11px] font-black px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300">
@@ -569,7 +569,7 @@ export default function TeacherQuizzesPage() {
                     value={linkDurationMinutes}
                     onChange={(e) => setLinkDurationMinutes(Math.max(0, parseInt(e.target.value) || 0))}
                     placeholder="0 = بدون وقت"
-                    className="w-28 border border-slate-300 rounded-xl p-2 font-black text-sm bg-white text-center focus:border-[#C4963A] outline-none"
+                    className="w-28 border border-slate-300 rounded-xl p-2 font-black text-sm bg-white text-center focus:border-[#DC2626] outline-none"
                   />
                   <span className="text-xs font-bold text-slate-500">دقائق</span>
                 </div>
@@ -581,7 +581,7 @@ export default function TeacherQuizzesPage() {
                       onClick={() => setLinkDurationMinutes(mins)}
                       className={`text-[11px] font-bold px-2 py-0.5 rounded-md transition-all ${
                         Number(linkDurationMinutes) === mins
-                          ? "bg-[#C4963A] text-white"
+                          ? "bg-[#DC2626] text-white"
                           : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -600,7 +600,7 @@ export default function TeacherQuizzesPage() {
                 </button>
                 <button
                   onClick={handleLinkQuiz}
-                  className="px-6 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs hover:bg-[#24427D]"
+                  className="px-6 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs hover:bg-[#1F2937]"
                 >
                   حفظ الربط
                 </button>
@@ -627,7 +627,7 @@ export default function TeacherQuizzesPage() {
                   value={bankForm.name}
                   onChange={(e) => setBankForm({ ...bankForm, name: e.target.value })}
                   placeholder="مثال: كويز الوحدة الأولى"
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] outline-none"
                 />
               </div>
               <div className="flex gap-3 justify-end pt-4 border-t border-slate-100">
@@ -639,7 +639,7 @@ export default function TeacherQuizzesPage() {
                 </button>
                 <button
                   onClick={handleSaveBank}
-                  className="px-6 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs hover:bg-[#24427D]"
+                  className="px-6 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs hover:bg-[#1F2937]"
                 >
                   حفظ
                 </button>
@@ -664,7 +664,7 @@ export default function TeacherQuizzesPage() {
                   value={questionForm.questionText}
                   onChange={(e) => setQuestionForm({ ...questionForm, questionText: e.target.value })}
                   placeholder="اكتب صيغة السؤال هنا..."
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] outline-none resize-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] outline-none resize-none"
                 />
               </div>
 
@@ -690,7 +690,7 @@ export default function TeacherQuizzesPage() {
                 </button>
                 <button
                   onClick={handleSaveQuestion}
-                  className="px-6 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs hover:bg-[#24427D]"
+                  className="px-6 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs hover:bg-[#1F2937]"
                 >
                   حفظ السؤال
                 </button>
@@ -715,7 +715,7 @@ export default function TeacherQuizzesPage() {
                   value={choiceForm.choiceText}
                   onChange={(e) => setChoiceForm({ ...choiceForm, choiceText: e.target.value })}
                   placeholder="نص الإجابة..."
-                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 text-sm focus:border-[#DC2626] outline-none"
                 />
               </div>
 
@@ -740,7 +740,7 @@ export default function TeacherQuizzesPage() {
                 </button>
                 <button
                   onClick={handleSaveChoice}
-                  className="px-6 py-2.5 rounded-xl bg-[#1B3668] text-white font-bold text-xs hover:bg-[#24427D]"
+                  className="px-6 py-2.5 rounded-xl bg-[#111827] text-white font-bold text-xs hover:bg-[#1F2937]"
                 >
                   حفظ الخيار
                 </button>

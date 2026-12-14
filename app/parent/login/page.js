@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useGlobalStore } from "@/lib/store";
-import { Phone, ArrowRight, ShieldCheck, Users } from "lucide-react";
+import { Phone, ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -36,7 +36,6 @@ export default function ParentLogin() {
     }
 
     setLoading(true);
-
     const res = await loginParent(parentPhone, studentPhone);
     if (res.success) {
       router.push("/parent/dashboard");
@@ -47,90 +46,80 @@ export default function ParentLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1726] flex flex-col items-center justify-center p-4 relative overflow-hidden" dir="rtl">
-      {/* Background Decoration */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#1B3668]/40 blur-[130px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#C4963A]/15 blur-[140px] rounded-full"></div>
-      </div>
-
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block relative mb-4 group">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl shadow-[#1B3668]/50 border-2 border-[#C4963A]/40 mx-auto bg-white p-1 group-hover:scale-105 transition-transform duration-300">
-              <Image
-                src="/logo.png"
-                alt="Bridge Academy"
-                width={80}
-                height={80}
-                className="w-full h-full object-contain"
-              />
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4" dir="rtl">
+      <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-sm p-8">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-block mb-4">
+            <div className="relative w-32 h-16 mx-auto">
+              <Image src="/fahem-logo.png" alt="منصة فاهم" fill className="object-contain" />
             </div>
           </Link>
-          <h1 className="text-3xl font-black text-white mb-2">لوحة ولي الأمر</h1>
-          <p className="text-slate-300 text-sm font-medium">تابع مستوى ابنك الأكاديمي في <span className="text-[#C4963A] font-bold">Bridge Academy</span></p>
+          <h1 className="text-2xl font-black text-gray-900 mb-1">لوحة ولي الأمر</h1>
+          <p className="text-gray-500 text-sm font-medium">
+            تابع مستوى ابنك الدراسي في <span className="text-red-600 font-bold">منصة فاهم</span>
+          </p>
         </div>
 
-        <div className="bg-[#142038]/80 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl p-8 border border-white/10 hover:border-[#C4963A]/30 transition-colors relative overflow-hidden">
-          <form onSubmit={handleSubmit} className="space-y-5 relative">
-            {error && (
-              <div className="p-4 bg-rose-500/10 border-r-4 border-rose-500 text-rose-300 text-xs font-bold rounded-xl animate-in fade-in slide-in-from-top-1 duration-300">
-                {error}
-              </div>
-            )}
-
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-200 pr-1 block">رقم هاتف ولي الأمر</label>
-              <div className="relative group">
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#C4963A] transition-colors">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <input
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={11}
-                  required
-                  placeholder="01xxxxxxxxx (11 رقم)"
-                  className="w-full bg-white/[0.06] border border-white/15 rounded-2xl py-4 pr-12 pl-4 text-sm font-bold text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A] transition-all"
-                  value={parentPhone}
-                  onChange={(e) => setParentPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
-                />
-              </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {error && (
+            <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 text-xs font-bold rounded-xl">
+              {error}
             </div>
+          )}
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-slate-200 pr-1 block">رقم هاتف الطالب</label>
-              <div className="relative group">
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#C4963A] transition-colors">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <input
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={11}
-                  required
-                  placeholder="01xxxxxxxxx (11 رقم)"
-                  className="w-full bg-white/[0.06] border border-white/15 rounded-2xl py-4 pr-12 pl-4 text-sm font-bold text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C4963A]/50 focus:border-[#C4963A] transition-all"
-                  value={studentPhone}
-                  onChange={(e) => setStudentPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
-                />
-              </div>
-              <p className="text-[11px] text-slate-400 pr-1 font-medium">للتحقق من الحساب، يرجى إدخال رقم هاتف الطالب المسجل.</p>
+          <div>
+            <label className="text-xs font-bold text-gray-700 mb-1.5 block">
+              رقم هاتف ولي الأمر
+            </label>
+            <div className="relative">
+              <Phone className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="tel"
+                inputMode="numeric"
+                maxLength={11}
+                required
+                dir="ltr"
+                placeholder="01xxxxxxxxx"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pr-10 pl-4 text-sm font-bold text-gray-900 focus:outline-none focus:border-red-600 focus:bg-white"
+                value={parentPhone}
+                onChange={(e) => setParentPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
+              />
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-gradient-to-r from-[#1B3668] to-[#2D559E] hover:from-[#203F7A] hover:to-[#3561B3] text-white rounded-2xl py-4 font-bold shadow-xl shadow-[#1B3668]/40 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 disabled:hover:scale-100 border border-white/10"
-            >
-              <span>{loading ? "جاري التحقق..." : "دخول للوحة المتابعة"}</span>
-              {!loading && <ArrowRight className="w-5 h-5 scale-x-[-1] text-[#C4963A]" />}
-            </button>
-          </form>
-        </div>
+          <div>
+            <label className="text-xs font-bold text-gray-700 mb-1.5 block">رقم هاتف الطالب</label>
+            <div className="relative">
+              <ShieldCheck className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="tel"
+                inputMode="numeric"
+                maxLength={11}
+                required
+                dir="ltr"
+                placeholder="01xxxxxxxxx"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pr-10 pl-4 text-sm font-bold text-gray-900 focus:outline-none focus:border-red-600 focus:bg-white"
+                value={studentPhone}
+                onChange={(e) => setStudentPhone(e.target.value.replace(/\D/g, "").slice(0, 11))}
+              />
+            </div>
+          </div>
 
-        <div className="text-center mt-6 space-y-4">
-          <Link href="/login" className="text-slate-400 hover:text-[#C4963A] font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-red-600 hover:bg-red-700 text-white rounded-xl py-3.5 font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            <span>{loading ? "جاري التحقق..." : "دخول للوحة المتابعة"}</span>
+            {!loading && <ArrowRight className="w-4 h-4 scale-x-[-1]" />}
+          </button>
+        </form>
+
+        <div className="text-center mt-6">
+          <Link
+            href="/login"
+            className="text-gray-500 hover:text-red-600 font-bold text-xs transition-colors"
+          >
             دخول كطالب بدلاً من ذلك
           </Link>
         </div>

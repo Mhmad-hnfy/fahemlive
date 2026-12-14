@@ -54,7 +54,7 @@ export default function NotificationsManagement() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3">
-          <Bell className="text-[#C4963A]" />
+          <Bell className="text-[#DC2626]" />
           إرسال إشعارات وتنبيهات
         </h1>
         <p className="text-slate-500 mt-2 font-medium">
@@ -67,7 +67,7 @@ export default function NotificationsManagement() {
         <div className="lg:col-span-1">
           <div className="bg-white rounded-[24px] p-6 border border-slate-100 shadow-sm sticky top-24">
             <h2 className="text-xl font-black text-slate-800 mb-6 flex items-center gap-2">
-              <Send size={18} className="text-[#C4963A]" />
+              <Send size={18} className="text-[#DC2626]" />
               إرسال إشعار جديد
             </h2>
 
@@ -79,7 +79,7 @@ export default function NotificationsManagement() {
                   name="title"
                   placeholder="مثال: موعد الحصة القادمة"
                   required
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all"
                 />
               </div>
 
@@ -90,7 +90,7 @@ export default function NotificationsManagement() {
                   placeholder="اكتب تفاصيل الإشعار هنا..."
                   required
                   rows={4}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all resize-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all resize-none"
                 ></textarea>
               </div>
 
@@ -104,7 +104,7 @@ export default function NotificationsManagement() {
                             onClick={() => setTargetType(type)}
                             className={`py-2 text-xs font-bold rounded-lg transition-all ${
                                 targetType === type 
-                                ? "bg-white text-[#C4963A] shadow-sm" 
+                                ? "bg-white text-[#DC2626] shadow-sm" 
                                 : "text-slate-500 hover:text-slate-700"
                             }`}
                         >
@@ -123,7 +123,7 @@ export default function NotificationsManagement() {
                                     setSelectedClass("");
                                 }}
                                 required
-                                className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all bg-white"
+                                className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all bg-white"
                             >
                                 <option value="">اختر المرحلة التعليمية...</option>
                                 {categories.map((cat) => (
@@ -138,7 +138,7 @@ export default function NotificationsManagement() {
                                     value={selectedClass}
                                     onChange={(e) => setSelectedClass(e.target.value)}
                                     required
-                                    className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#C4963A]/20 focus:border-[#C4963A] outline-none transition-all bg-white"
+                                    className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] outline-none transition-all bg-white"
                                 >
                                     <option value="">اختر الصف الدراسي...</option>
                                     {classes
@@ -155,7 +155,7 @@ export default function NotificationsManagement() {
 
               <button
                 type="submit"
-                className="w-full py-4 bg-[#C4963A] hover:bg-[#b8872e] text-white font-black rounded-2xl shadow-lg shadow-[#E8C87A] transition-all flex items-center justify-center gap-2 mt-4"
+                className="w-full py-4 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-black rounded-2xl shadow-lg shadow-[#FCA5A5] transition-all flex items-center justify-center gap-2 mt-4"
               >
                 <Send size={18} />
                 إرسال الإشعار الآن
@@ -182,11 +182,11 @@ export default function NotificationsManagement() {
                     <div key={notif.id} className="bg-white rounded-[24px] p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all group">
                         <div className="flex justify-between items-start mb-4">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center group-hover:bg-[#FDF8F0] group-hover:text-[#C4963A] transition-colors">
+                                <div className="w-10 h-10 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center group-hover:bg-[#FEF2F2] group-hover:text-[#DC2626] transition-colors">
                                     <Bell size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-black text-slate-900 group-hover:text-[#C4963A] transition-colors">
+                                    <h3 className="text-lg font-black text-slate-900 group-hover:text-[#DC2626] transition-colors">
                                         {notif.title}
                                     </h3>
                                     <div className="flex items-center gap-3 mt-1">
@@ -202,7 +202,7 @@ export default function NotificationsManagement() {
                             </div>
                             <button 
                                 onClick={() => deleteNotification(notif.id)}
-                                className="p-2 text-slate-300 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-xl transition-all"
+                                className="p-2 text-slate-300 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-xl transition-all"
                             >
                                 <Trash size={18} />
                             </button>

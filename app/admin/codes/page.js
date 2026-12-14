@@ -119,7 +119,7 @@ export default function CodesManagement() {
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-[#C4963A] text-white rounded-2xl font-bold hover:bg-[#b8872e] transition-all shadow-lg shadow-[#E8C87A]"
+          className="flex items-center gap-2 px-6 py-3 bg-[#DC2626] text-white rounded-2xl font-bold hover:bg-[#B91C1C] transition-all shadow-lg shadow-[#FCA5A5]"
         >
           <Plus className="w-5 h-5" />
           توليد أكواد جديدة
@@ -136,7 +136,7 @@ export default function CodesManagement() {
             {selectedCodes.size > 0 && (
               <button
                 onClick={handleBulkDelete}
-                className="flex items-center gap-2 px-4 py-2 bg-[#C4963A] text-white rounded-xl text-sm font-bold hover:bg-[#b8872e] transition-all shadow-md shadow-[#E8C87A]"
+                className="flex items-center gap-2 px-4 py-2 bg-[#DC2626] text-white rounded-xl text-sm font-bold hover:bg-[#B91C1C] transition-all shadow-md shadow-[#FCA5A5]"
               >
                 <Trash2 className="w-4 h-4" />
                 حذف المحدد ({selectedCodes.size})
@@ -155,7 +155,7 @@ export default function CodesManagement() {
                   >
                     {selectedCodes.size === sortedCodes.length &&
                     sortedCodes.length > 0 ? (
-                      <CheckSquare className="w-5 h-5 text-[#C4963A]" />
+                      <CheckSquare className="w-5 h-5 text-[#DC2626]" />
                     ) : (
                       <Square className="w-5 h-5 text-slate-300" />
                     )}
@@ -198,7 +198,7 @@ export default function CodesManagement() {
                 return (
                   <tr
                     key={code.id}
-                    className={`hover:bg-slate-50/50 transition-colors ${selectedCodes.has(code.id) ? "bg-[#FDF8F0]/30" : ""}`}
+                    className={`hover:bg-slate-50/50 transition-colors ${selectedCodes.has(code.id) ? "bg-[#FEF2F2]/30" : ""}`}
                   >
                     <td className="px-6 py-4 text-center">
                       <button
@@ -206,7 +206,7 @@ export default function CodesManagement() {
                         className="p-1 rounded-md hover:bg-slate-100 transition-colors"
                       >
                         {selectedCodes.has(code.id) ? (
-                          <CheckSquare className="w-5 h-5 text-[#C4963A]" />
+                          <CheckSquare className="w-5 h-5 text-[#DC2626]" />
                         ) : (
                           <Square className="w-5 h-5 text-slate-200" />
                         )}
@@ -248,7 +248,7 @@ export default function CodesManagement() {
                       <div className="flex items-center gap-2">
                         <div className="flex-1 h-2 w-20 bg-slate-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#C4963A] rounded-full"
+                            className="h-full bg-[#DC2626] rounded-full"
                             style={{
                               width: `${(code.usedCount / code.maxUses) * 100}%`,
                             }}
@@ -292,7 +292,7 @@ export default function CodesManagement() {
                               deleteCode(code.id);
                             }
                           }}
-                          className="p-2 text-slate-400 hover:text-[#C4963A] transition-colors"
+                          className="p-2 text-slate-400 hover:text-[#DC2626] transition-colors"
                           title="حذف الكود"
                         >
                           <Trash2 className="w-5 h-5" />
@@ -325,9 +325,9 @@ export default function CodesManagement() {
             onClick={() => setIsModalOpen(false)}
           ></div>
           <div className="relative bg-white rounded-[40px] shadow-2xl w-full max-w-lg overflow-hidden border border-white/20 animate-in fade-in zoom-in duration-300">
-            <div className="bg-gradient-to-r from-[#C4963A] to-[#d4a84a] p-8 text-white relative">
+            <div className="bg-gradient-to-r from-[#DC2626] to-[#EF4444] p-8 text-white relative">
               <h3 className="text-2xl font-black">توليد أكواد جديدة</h3>
-              <p className="text-[#FDF8F0] text-sm mt-1">
+              <p className="text-[#FEF2F2] text-sm mt-1">
                 قم باختيار تفاصيل الدفعة وعدد الأكواد المطلوبة
               </p>
               <button
@@ -345,7 +345,7 @@ export default function CodesManagement() {
                   السياق: كورس معين أو مادة مستقلة
                 </label>
                 <select
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-sm"
                   value={formData.categoryId}
                   onChange={(e) =>
                     setFormData({ 
@@ -371,10 +371,10 @@ export default function CodesManagement() {
 
               <div className="space-y-2">
                 <label className="text-sm font-black text-slate-700 block pr-2">
-                  المادة الدراسية <span className="text-[#C4963A]">*</span>
+                  المادة الدراسية <span className="text-[#DC2626]">*</span>
                 </label>
                 <select
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-sm"
                   value={formData.courseId}
                   onChange={(e) =>
                     setFormData({ ...formData, courseId: e.target.value, chapterId: "" })
@@ -395,7 +395,7 @@ export default function CodesManagement() {
                   نطاق التفعيل
                 </label>
                 <select
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-sm"
                   value={formData.chapterId}
                   onChange={(e) =>
                     setFormData({ ...formData, chapterId: e.target.value })
@@ -421,7 +421,7 @@ export default function CodesManagement() {
                   <input
                     type="number"
                     min="1"
-                    className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-sm"
+                    className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-sm"
                     value={generateCount}
                     onChange={(e) => setGenerateCount(e.target.value)}
                   />
@@ -433,7 +433,7 @@ export default function CodesManagement() {
                   <input
                     type="number"
                     min="1"
-                    className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#C4963A] focus:outline-none font-bold transition-all text-sm"
+                    className="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 focus:border-[#DC2626] focus:outline-none font-bold transition-all text-sm"
                     value={formData.maxUses}
                     onChange={(e) =>
                       setFormData({ ...formData, maxUses: e.target.value })
@@ -452,7 +452,7 @@ export default function CodesManagement() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-[2] px-6 py-4 rounded-2xl font-black text-white bg-gradient-to-r from-[#C4963A] to-[#d4a84a] shadow-lg shadow-[#E8C87A] hover:from-[#b8872e] hover:to-[#c4963a] transition-all"
+                  className="flex-[2] px-6 py-4 rounded-2xl font-black text-white bg-gradient-to-r from-[#DC2626] to-[#EF4444] shadow-lg shadow-[#FCA5A5] hover:from-[#B91C1C] hover:to-[#DC2626] transition-all"
                 >
                   توليد الآن
                 </button>

@@ -29,17 +29,17 @@ export default function AdminDashboard() {
           value: students.length.toLocaleString(),
           increase: "+100%", 
           icon: Users,
-          color: "text-[#1B3668]",
-          bg: "bg-[#1B3668]/10",
+          color: "text-[#111827]",
+          bg: "bg-[#111827]/10",
           trend: "text-emerald-600",
         },
         {
           title: "المدرسين النشطين",
           value: activeTeachers.length.toString(),
-          increase: "معادلة الهندسة",
+          increase: "منصة فاهم",
           icon: GraduationCap,
-          color: "text-[#C4963A]",
-          bg: "bg-[#C4963A]/15",
+          color: "text-[#DC2626]",
+          bg: "bg-[#DC2626]/15",
           trend: "text-emerald-600",
         },
         {
@@ -49,7 +49,7 @@ export default function AdminDashboard() {
           icon: Video,
           color: "text-blue-600",
           bg: "bg-blue-50",
-          trend: "text-[#C4963A]",
+          trend: "text-[#DC2626]",
         },
         {
           title: "مشاهدات اليوم",
@@ -116,13 +116,13 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-[#122040]">نظرة عامة — Bridge Academy</h1>
+          <h1 className="text-3xl font-black text-gray-900">نظرة عامة — منصة فاهم</h1>
           <p className="text-slate-500 mt-1 font-medium text-sm">
             مرحباً بك مجدداً في لوحة التحكم، إليك ملخص أداء المنصة والنشاط الأكاديمي.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-bold text-[#1B3668] bg-white border border-[#EAE3D6] px-4 py-2 rounded-xl shadow-sm">
-          <Calendar className="w-4 h-4 text-[#C4963A]" />
+        <div className="flex items-center gap-2 text-xs font-bold text-[#111827] bg-white border border-[#E5E7EB] px-4 py-2 rounded-xl shadow-sm">
+          <Calendar className="w-4 h-4 text-[#DC2626]" />
           <span>{new Date().toLocaleDateString("ar-EG", { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function AdminDashboard() {
           return (
             <div
               key={i}
-              className="bg-white rounded-[24px] p-6 shadow-sm border border-[#EAE3D6] hover:shadow-md hover:border-[#C4963A]/40 transition-all group"
+              className="bg-white rounded-[24px] p-6 shadow-sm border border-[#E5E7EB] hover:shadow-md hover:border-[#DC2626]/40 transition-all group"
             >
               <div className="flex justify-between items-start mb-4">
                 <div className={`p-3.5 rounded-2xl ${stat.bg} group-hover:scale-110 transition-transform`}>
@@ -149,7 +149,7 @@ export default function AdminDashboard() {
               <h3 className="text-slate-500 font-semibold text-sm mb-1">
                 {stat.title}
               </h3>
-              <p className="text-3xl font-black text-[#122040]">{stat.value}</p>
+              <p className="text-3xl font-black text-[#111827]">{stat.value}</p>
             </div>
           );
         })}
@@ -157,15 +157,15 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Analytics Chart */}
-        <div className="lg:col-span-2 bg-white rounded-[32px] p-8 shadow-sm border border-[#EAE3D6]">
+        <div className="lg:col-span-2 bg-white rounded-[32px] p-8 shadow-sm border border-[#E5E7EB]">
            <div className="flex items-center justify-between mb-8">
               <div>
-                 <h2 className="text-xl font-black text-[#122040]">نشاط منصة Bridge Academy</h2>
+                 <h2 className="text-xl font-black text-gray-900">نشاط منصة فاهم</h2>
                  <p className="text-slate-400 text-sm font-semibold">تفاعل الطلاب مع المحاضرات (آخر 7 أيام)</p>
               </div>
               <div className="flex gap-2">
                  <div className="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
-                    <div className="w-3 h-3 rounded-full bg-[#1B3668]" />
+                    <div className="w-3 h-3 rounded-full bg-[#111827]" />
                     المشاهدات اليومية
                  </div>
               </div>
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
                  <path 
                     d={`M 0 ${200 - chartData.points[0]*2} C 100 ${200 - chartData.points[1]*2}, 200 ${200 - chartData.points[2]*2}, 300 ${200 - chartData.points[3]*2}, 400 ${200 - chartData.points[4]*2}, 500 ${200 - chartData.points[5]*2}, 600 ${200 - chartData.points[6]*2} L 700 ${200 - chartData.points[6]*2}`}
                     fill="none"
-                    stroke="#1B3668"
+                    stroke="#111827"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                  />
@@ -207,9 +207,9 @@ export default function AdminDashboard() {
         </div>
 
         {/* Recent Activity */}
-        <div className="bg-white rounded-[32px] p-8 shadow-sm border border-[#EAE3D6]">
-          <h2 className="text-xl font-black text-[#122040] mb-8 flex items-center gap-2">
-            <PlayCircle className="w-5 h-5 text-[#C4963A]" />
+        <div className="bg-white rounded-[32px] p-8 shadow-sm border border-[#E5E7EB]">
+          <h2 className="text-xl font-black text-[#111827] mb-8 flex items-center gap-2">
+            <PlayCircle className="w-5 h-5 text-[#DC2626]" />
             آخر الأنشطة والتفاعلات
           </h2>
           <div className="space-y-6">
@@ -221,14 +221,14 @@ export default function AdminDashboard() {
                 )}
                 
                 <div
-                  className={`mt-1 flex-shrink-0 w-2.5 h-2.5 rounded-full z-10 ${activity.type === "student" ? "bg-[#1B3668] shadow-sm shadow-[#1B3668]" : "bg-[#C4963A] shadow-sm shadow-[#C4963A]"}`}
+                  className={`mt-1 flex-shrink-0 w-2.5 h-2.5 rounded-full z-10 ${activity.type === "student" ? "bg-[#111827] shadow-sm shadow-[#111827]" : "bg-[#DC2626] shadow-sm shadow-[#DC2626]"}`}
                 ></div>
                 <div className="pr-1 flex-1">
-                  <p className="text-sm font-black text-[#122040] leading-tight">
+                  <p className="text-sm font-black text-[#111827] leading-tight">
                     {activity.user}
                   </p>
                   <p className="text-[11px] font-semibold text-slate-500 mb-1">{activity.action}</p>
-                  <div className="flex items-center gap-1 text-[10px] text-[#C4963A] font-bold">
+                  <div className="flex items-center gap-1 text-[10px] text-[#DC2626] font-bold">
                     <Calendar className="w-3 h-3" />
                     <span>{formatTime(activity.timestamp)}</span>
                   </div>
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
                 </div>
             )}
           </div>
-          <button className="w-full mt-8 py-3.5 bg-[#F8F5F0] hover:bg-[#F0EBE1] rounded-2xl text-[#1B3668] font-bold transition-all text-sm border border-[#EAE3D6]">
+          <button className="w-full mt-8 py-3.5 bg-[#F9FAFB] hover:bg-[#F0EBE1] rounded-2xl text-[#111827] font-bold transition-all text-sm border border-[#E5E7EB]">
             مراقبة التفاعل المباشر
           </button>
         </div>

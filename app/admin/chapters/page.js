@@ -75,9 +75,9 @@ export default function ChaptersManagement() {
             setShowAddModal(true);
             setUploadedImage("");
           }}
-          className="px-6 py-2.5 bg-[#1B3668] hover:bg-[#24427D] text-white font-bold rounded-xl shadow-md shadow-[#1B3668]/20 transition-all flex items-center gap-2"
+          className="px-6 py-2.5 bg-[#111827] hover:bg-[#1F2937] text-white font-bold rounded-xl shadow-md shadow-[#111827]/20 transition-all flex items-center gap-2"
         >
-          <Plus className="w-5 h-5 text-[#C4963A]" />
+          <Plus className="w-5 h-5 text-[#DC2626]" />
           إضافة باب جديد
         </button>
       </div>
@@ -90,7 +90,7 @@ export default function ChaptersManagement() {
             placeholder="ابحث عن باب أو فصل..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:border-[#C4963A]"
+            className="w-full bg-slate-50 border border-slate-200 rounded-xl py-3 pr-12 pl-4 text-sm focus:outline-none focus:ring-2 focus:border-[#DC2626]"
           />
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function ChaptersManagement() {
                     {chapter.lessonsCount} دروس
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-[#C4963A] bg-[#FDF8F0] rounded-lg px-3 py-2 w-fit">
+                <div className="flex items-center gap-2 text-sm text-[#DC2626] bg-[#FEF2F2] rounded-lg px-3 py-2 w-fit">
                    <span className="font-black">
                      {chapter.price > 0 ? `${chapter.price} ج.م` : "مجاناً"}
                    </span>
@@ -154,7 +154,7 @@ export default function ChaptersManagement() {
               </button>
               <button
                 onClick={() => deleteChapter(chapter.id)}
-                className="p-2 text-slate-400 hover:text-[#C4963A] hover:bg-[#FDF8F0] rounded-lg transition-colors"
+                className="p-2 text-slate-400 hover:text-[#DC2626] hover:bg-[#FEF2F2] rounded-lg transition-colors"
               >
                 <Trash2 className="w-5 h-5" />
               </button>
@@ -191,7 +191,7 @@ export default function ChaptersManagement() {
                   required
                   defaultValue={editingChapter ? editingChapter.name : ""}
                   placeholder="مثال: الباب الأول - الكهربية"
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export default function ChaptersManagement() {
                   name="courseId"
                   required
                   defaultValue={editingChapter ? editingChapter.courseId : ""}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 outline-none bg-white"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 outline-none bg-white"
                 >
                   <option value="">اختر المادة...</option>
                   {courses.map((c) => (
@@ -224,7 +224,7 @@ export default function ChaptersManagement() {
                   min="0"
                   required
                   defaultValue={editingChapter ? editingChapter.lessonsCount : 0}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
                 />
               </div>
 
@@ -239,7 +239,7 @@ export default function ChaptersManagement() {
                   min="0"
                   required
                   defaultValue={editingChapter ? editingChapter.price : 0}
-                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#C4963A] focus:ring-1 focus:ring-[#C4963A] outline-none"
+                  className="w-full border border-slate-200 rounded-xl p-3 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] outline-none"
                 />
               </div>
 
@@ -256,7 +256,7 @@ export default function ChaptersManagement() {
                   name="isActive"
                   id="isActive"
                   defaultChecked={editingChapter ? editingChapter.active : true}
-                  className="w-5 h-5 accent-[#C4963A] rounded"
+                  className="w-5 h-5 accent-[#DC2626] rounded"
                 />
                 <label
                   htmlFor="isActive"
@@ -269,7 +269,7 @@ export default function ChaptersManagement() {
               <div className="flex gap-4 pt-4">
                 <button
                   type="submit"
-                  className="flex-1 py-3 font-bold text-white bg-[#1B3668] hover:bg-[#24427D] rounded-xl shadow-lg shadow-[#1B3668]/20"
+                  className="flex-1 py-3 font-bold text-white bg-[#111827] hover:bg-[#1F2937] rounded-xl shadow-lg shadow-[#111827]/20"
                 >
                   {editingChapter ? "حفظ التعديلات" : "إضافة الباب"}
                 </button>

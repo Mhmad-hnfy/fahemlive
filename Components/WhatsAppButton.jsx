@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 
-const WHATSAPP_NUMBER = "201022714993"; // رقم الدعم الفني بدون + 
-const WHATSAPP_MESSAGE = "مرحباً، أحتاج مساعدة في Bridge Academy 🎓";
+const WHATSAPP_NUMBER = "201034654360"; // رقم الدعم الفني بدون + 
+const WHATSAPP_MESSAGE = "مرحباً، أحتاج مساعدة في منصة فاهم التعليمية";
 
 export default function WhatsAppButton() {
   const [hovered, setHovered] = useState(false);

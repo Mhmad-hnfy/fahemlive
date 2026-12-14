@@ -11,14 +11,15 @@ const cairo = Cairo({
 });
 
 export const metadata = {
-  title: "Bridge Academy — Faculty of Engineering",
-  description: "Your path to excellence in Engineering Mathematics",
+  title: "منصة فاهم التعليمية — طريقك للتفوق والنجاح",
+  description:
+    "منصة فاهم التعليمية لطلاب المرحلة الإعدادية، الثانوية العامة، البكالوريا، طلاب دول الخليج، وطلاب الجامعات — كورسات مسجلة وحصص برايفت مباشرة أونلاين.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-      <link rel="icon" href="/icon.png" />
+      <link rel="icon" href="/fahem-logo.png" />
       <body className={`${cairo.className} antialiased`}>
         <GlobalProvider>
           <HeaderWrapper />
