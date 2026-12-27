@@ -152,7 +152,7 @@ const RegistrationPage = () => {
       <div className="w-full max-w-2xl bg-white border border-gray-200 rounded-3xl p-8 md:p-10 shadow-sm">
         <div className="text-center mb-8">
           <Link href="/" className="inline-block mb-4">
-            <div className="relative w-36 h-20 mx-auto">
+            <div className="relative w-52 h-28 mx-auto">
               <Image
                 src="/fahem-logo.png"
                 alt="منصة فاهم"

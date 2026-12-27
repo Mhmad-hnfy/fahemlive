@@ -92,29 +92,28 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-              <Link
-                href="/private-lessons"
+              <a
+                href="#teachers-finder"
                 className="w-full sm:w-auto px-7 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-base transition-colors flex items-center justify-center gap-2 shadow-sm"
               >
+                <Users className="w-5 h-5" />
+                ابحث عن مدرسك الآن
+              </a>
+
+              <Link
+                href="/private-lessons"
+                className="w-full sm:w-auto px-7 py-3.5 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl text-base transition-colors flex items-center justify-center gap-2"
+              >
                 <Video className="w-5 h-5" />
-                احجز حصة برايفت أونلاين
+                حجز حصة برايفت
               </Link>
 
-              {currentUser ? (
-                <Link
-                  href={currentUser.role === "admin" ? "/admin" : "/courses"}
-                  className="w-full sm:w-auto px-7 py-3.5 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl text-base transition-colors text-center"
-                >
-                  {currentUser.role === "admin"
-                    ? "لوحة التحكم"
-                    : "تصفح الكورسات"}
-                </Link>
-              ) : (
+              {!currentUser && (
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto px-7 py-3.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 font-bold rounded-xl text-base transition-colors text-center"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-300 font-bold rounded-xl text-base transition-colors text-center"
                 >
-                  إنشاء حساب طالب
+                  حساب جديد
                 </Link>
               )}
             </div>
@@ -143,12 +142,12 @@ export default function Hero() {
           {/* Left Visual Column — Clean Official Logo & Quick Card */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="w-full max-w-md bg-gray-50 border border-gray-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="relative w-full h-56 sm:h-64 bg-white rounded-2xl border border-gray-200 overflow-hidden p-4">
+              <div className="relative w-full h-56 sm:h-64 bg-white rounded-2xl border border-gray-200 overflow-hidden p-2">
                 <Image
                   src="/fahem-logo.png"
                   alt="شعار منصة فاهم"
                   fill
-                  className="object-contain p-4"
+                  className="object-contain p-2"
                   priority
                 />
               </div>

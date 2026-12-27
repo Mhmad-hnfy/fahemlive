@@ -23,7 +23,8 @@ import {
 import { useGlobalStore } from "@/lib/store";
 import ImageUpload from "@/Components/ImageUpload";
 import CurriculaSelector from "@/Components/CurriculaSelector";
-import { getCurriculumLabel, parseCurricula } from "@/lib/privateSessionsHelper";
+import GradesSelector from "@/Components/GradesSelector";
+import { getCurriculumLabel, parseCurricula, parseGrades } from "@/lib/privateSessionsHelper";
 
 export default function TeachersManagement() {
   const [showAddModal, setShowAddModal] = useState(false);
@@ -39,6 +40,7 @@ export default function TeachersManagement() {
   const [canViewStudents, setCanViewStudents] = useState(true);
   const [selectedCourseId, setSelectedCourseId] = useState("");
   const [selectedCurricula, setSelectedCurricula] = useState(["egypt_thanawya"]);
+  const [selectedGrades, setSelectedGrades] = useState([]);
 
   const { teachers = [], courses = [], addTeacher, updateTeacher, deleteTeacher } =
     useGlobalStore();
@@ -57,6 +59,7 @@ export default function TeachersManagement() {
     setCanViewStudents(true);
     setSelectedCourseId("");
     setSelectedCurricula(["egypt_thanawya"]);
+    setSelectedGrades([]);
     setShowAddModal(true);
   };
 
@@ -70,6 +73,7 @@ export default function TeachersManagement() {
     setSelectedCourseId(teacher.courseId ? String(teacher.courseId) : "");
     const parsed = parseCurricula(teacher.curricula);
     setSelectedCurricula(parsed.length > 0 ? parsed : ["egypt_thanawya"]);
+    setSelectedGrades(parseGrades(teacher.grades));
     setShowAddModal(true);
   };
 
@@ -99,6 +103,7 @@ export default function TeachersManagement() {
       bio,
       status,
       curricula: selectedCurricula,
+      grades: selectedGrades,
       courseId: selectedCourseId ? parseInt(selectedCourseId, 10) : null,
       canAddVideos,
       canAddFiles,
@@ -566,6 +571,13 @@ export default function TeachersManagement() {
               <CurriculaSelector
                 selected={selectedCurricula}
                 onChange={setSelectedCurricula}
+              />
+
+              {/* Grades Selection */}
+              <GradesSelector
+                selectedCurricula={selectedCurricula}
+                selectedGrades={selectedGrades}
+                onChange={setSelectedGrades}
               />
 
               {/* Bio */}

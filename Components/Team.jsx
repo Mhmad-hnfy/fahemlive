@@ -23,7 +23,29 @@ export default function Team() {
     );
   }, [activeTeachers, selectedCurriculum]);
 
-  if (activeTeachers.length === 0) return null;
+  if (activeTeachers.length === 0) {
+    return (
+      <section className="py-16 bg-gray-50 border-t border-gray-200" dir="rtl">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <div className="bg-white rounded-3xl border border-gray-200 p-10 shadow-sm space-y-4">
+            <GraduationCap className="w-12 h-12 text-red-500 mx-auto" />
+            <h2 className="text-2xl font-black text-gray-900">
+              فريق المعلمين في منصة فاهم
+            </h2>
+            <p className="text-sm text-gray-500 font-medium">
+              لا يوجد مدرسو كورسات مسجلة مضافون حالياً. يمكنك تصفح مدرسي الحصص البرايفت المتاحين الآن.
+            </p>
+            <Link
+              href="/private-lessons"
+              className="inline-block px-6 py-3 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl transition-colors"
+            >
+              تصفح مدرسي الحصص البرايفت
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-16 bg-gray-50 border-t border-gray-200" dir="rtl">

@@ -23,7 +23,8 @@ import { useGlobalStore } from "@/lib/store";
 import ImageUpload from "@/Components/ImageUpload";
 import PrivateSlotsManager from "@/Components/PrivateSlotsManager";
 import CurriculaSelector from "@/Components/CurriculaSelector";
-import { getCurriculumLabel, parseCurricula } from "@/lib/privateSessionsHelper";
+import GradesSelector from "@/Components/GradesSelector";
+import { getCurriculumLabel, parseCurricula, parseGrades } from "@/lib/privateSessionsHelper";
 
 export default function AdminPrivateTutorsPage() {
   const {
@@ -41,6 +42,7 @@ export default function AdminPrivateTutorsPage() {
   const [scheduleTutor, setScheduleTutor] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
   const [selectedCurricula, setSelectedCurricula] = useState(["egypt_thanawya"]);
+  const [selectedGrades, setSelectedGrades] = useState([]);
   const [toastMsg, setToastMsg] = useState("");
 
   const showToast = (msg) => {
@@ -52,6 +54,7 @@ export default function AdminPrivateTutorsPage() {
     setEditingTutor(null);
     setImagePreview("");
     setSelectedCurricula(["egypt_thanawya"]);
+    setSelectedGrades([]);
     setShowFormModal(true);
   };
 
@@ -60,6 +63,7 @@ export default function AdminPrivateTutorsPage() {
     setImagePreview(tutor.image || "");
     const existing = parseCurricula(tutor.curricula);
     setSelectedCurricula(existing.length > 0 ? existing : ["egypt_thanawya"]);
+    setSelectedGrades(parseGrades(tutor.grades));
     setShowFormModal(true);
   };
 
@@ -95,6 +99,7 @@ export default function AdminPrivateTutorsPage() {
       subject: String(form.get("subject") || "").trim(),
       subjects: subjectsList,
       curricula: selectedCurricula,
+      grades: selectedGrades,
       bio: String(form.get("bio") || "").trim(),
       experienceYears: Number(form.get("experienceYears") || 0),
       sessionPrice: Number(form.get("sessionPrice") || 0),
@@ -530,6 +535,14 @@ export default function AdminPrivateTutorsPage() {
                 <CurriculaSelector
                   selected={selectedCurricula}
                   onChange={setSelectedCurricula}
+                />
+              </div>
+
+              <div>
+                <GradesSelector
+                  selectedCurricula={selectedCurricula}
+                  selectedGrades={selectedGrades}
+                  onChange={setSelectedGrades}
                 />
               </div>
 

@@ -19,13 +19,22 @@ export default function AdminPrivateBookingsPage() {
           </p>
         </div>
 
-        <Link
-          href="/admin/private-tutors"
-          className="px-4 py-2.5 bg-white border border-slate-200 hover:border-[#DC2626] text-slate-700 font-bold text-sm rounded-xl flex items-center gap-2 shadow-sm transition-all"
-        >
-          <Presentation className="w-4 h-4 text-[#DC2626]" />
-          مدرسي البرايفت والمواعيد
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/admin/recurring-sessions"
+            className="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl flex items-center gap-2 shadow-sm transition-all"
+          >
+            <CalendarClock className="w-4 h-4" />
+            المواعيد الأسبوعية والتذكيرات
+          </Link>
+          <Link
+            href="/admin/private-tutors"
+            className="px-4 py-2.5 bg-white border border-slate-200 hover:border-[#DC2626] text-slate-700 font-bold text-sm rounded-xl flex items-center gap-2 shadow-sm transition-all"
+          >
+            <Presentation className="w-4 h-4 text-[#DC2626]" />
+            مدرسي البرايفت والمواعيد
+          </Link>
+        </div>
       </div>
 
       <PrivateBookingsManager />

@@ -25,6 +25,7 @@ import {
   FileQuestion,
   BarChart3,
   CalendarClock,
+  CalendarDays,
   Presentation,
 } from "lucide-react";
 
@@ -51,6 +52,7 @@ const menuGroups = [
     items: [
       { name: "مدرسي البرايفت والمواعيد", icon: Presentation, href: "/admin/private-tutors" },
       { name: "حجوزات البرايفت", icon: CalendarClock, href: "/admin/private-bookings", badgeKey: "pendingPrivateBookings" },
+      { name: "المواعيد الأسبوعية والتذكيرات", icon: CalendarDays, href: "/admin/recurring-sessions" },
     ],
   },
   {
@@ -124,12 +126,12 @@ export default function AdminLayout({ children }) {
       >
         {/* Logo */}
         <div className="h-20 flex items-center gap-3 px-5 border-b border-white/10 bg-[#030712] shrink-0">
-          <div className="w-14 h-10 rounded-lg overflow-hidden bg-white p-0.5 shrink-0">
+          <div className="w-20 h-11 rounded-lg overflow-hidden bg-white p-1 shrink-0">
             <Image
               src="/fahem-logo.png"
               alt="منصة فاهم"
-              width={56}
-              height={40}
+              width={80}
+              height={44}
               className="w-full h-full object-contain"
             />
           </div>

@@ -52,7 +52,7 @@ function Header() {
     { name: "المسارات التعليمية", href: "/courses" },
     { name: "حصص برايفت", href: "/private-lessons" },
     { name: "المدرسون", href: "/Team" },
-    { name: "تواصل معنا", href: "#contact" },
+    { name: "تواصل معنا", href: "/contact" },
   ];
 
   const isLinkActive = (href) => {
@@ -67,10 +67,10 @@ function Header() {
         scrolled ? "shadow-md" : ""
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[84px] flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="relative w-24 h-14 overflow-hidden">
+          <div className="relative w-36 sm:w-40 h-[66px] overflow-hidden">
             <Image
               src="/fahem-logo.png"
               alt="منصة فاهم"
@@ -79,7 +79,7 @@ function Header() {
               priority
             />
           </div>
-          <div className="hidden sm:flex flex-col leading-tight border-r border-gray-200 pr-3">
+          <div className="hidden md:flex flex-col leading-tight border-r border-gray-200 pr-3">
             <span className="text-lg font-black text-gray-900">منصة فاهم</span>
             <span className="text-[11px] font-bold text-red-600">طريقك للتفوق والنجاح</span>
           </div>
@@ -294,7 +294,7 @@ function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2.5"
               >
-                <div className="relative w-16 h-10">
+                <div className="relative w-28 h-14">
                   <Image src="/fahem-logo.png" alt="منصة فاهم" fill className="object-contain" />
                 </div>
                 <span className="text-base font-black text-gray-900">منصة فاهم</span>

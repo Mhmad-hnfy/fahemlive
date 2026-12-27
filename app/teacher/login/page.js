@@ -45,12 +45,12 @@ export default function TeacherLoginPage() {
       <div className="w-full max-w-md bg-[#131F37] border border-white/10 rounded-[32px] p-8 sm:p-10 shadow-2xl relative z-10">
         {/* Logo & Header */}
         <div className="text-center mb-8">
-          <div className="w-28 h-16 mx-auto mb-4 rounded-xl bg-white p-1 border border-gray-200">
+          <div className="w-44 h-24 mx-auto mb-4 rounded-2xl bg-white p-2 border border-gray-200 flex items-center justify-center">
             <Image
               src="/fahem-logo.png"
               alt="منصة فاهم"
-              width={112}
-              height={64}
+              width={176}
+              height={96}
               className="w-full h-full object-contain"
             />
           </div>

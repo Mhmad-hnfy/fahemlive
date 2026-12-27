@@ -39,7 +39,7 @@ export default function PrivateTeacherLoginPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4" dir="rtl">
       <div className="w-full max-w-md bg-white border border-gray-200 rounded-3xl p-8 shadow-sm">
         <div className="text-center mb-7">
-          <div className="relative w-32 h-16 mx-auto mb-4">
+          <div className="relative w-48 h-24 mx-auto mb-4">
             <Image src="/fahem-logo.png" alt="منصة فاهم" fill className="object-contain" />
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold mb-3">

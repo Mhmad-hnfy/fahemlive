@@ -15,14 +15,19 @@ import {
   Star,
   Users,
   GraduationCap,
+  RotateCcw,
 } from "lucide-react";
 import { useGlobalStore } from "@/lib/store";
 import {
   STUDENT_CURRICULA,
   getCurriculumLabel,
   getDayName,
+  getGradeLabel,
+  getGradesForCurriculum,
   parseCurricula,
+  parseGrades,
   tutorMatchesCurriculum,
+  tutorMatchesGrade,
 } from "@/lib/privateSessionsHelper";
 import StudentPrivateBookingsList from "@/Components/StudentPrivateBookingsList";
 
@@ -31,6 +36,7 @@ function PrivateLessonsContent() {
   const initialTab = searchParams.get("tab") === "bookings" ? "bookings" : "tutors";
   const subjectFromUrl = searchParams.get("subject") || "";
   const curriculumFromUrl = searchParams.get("curriculum") || "";
+  const gradeFromUrl = searchParams.get("grade") || "";
 
   const {
     privateTutors = [],
@@ -43,8 +49,8 @@ function PrivateLessonsContent() {
   const [activeCurriculum, setActiveCurriculum] = useState(
     curriculumFromUrl || (selectedCurriculum && selectedCurriculum !== "all" ? selectedCurriculum : "all")
   );
-  const [selectedSubject, setSelectedSubject] = useState(subjectFromUrl);
-  const [showAllTutors, setShowAllTutors] = useState(false);
+  const [selectedGrade, setSelectedGrade] = useState(gradeFromUrl || "all");
+  const [selectedSubject, setSelectedSubject] = useState(subjectFromUrl || "all");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("default");
 
@@ -58,23 +64,31 @@ function PrivateLessonsContent() {
   }, [curriculumFromUrl, selectedCurriculum]);
 
   useEffect(() => {
-    if (subjectFromUrl) {
-      setSelectedSubject(subjectFromUrl);
-      setShowAllTutors(false);
-    }
+    if (subjectFromUrl) setSelectedSubject(subjectFromUrl);
   }, [subjectFromUrl]);
+
+  useEffect(() => {
+    if (gradeFromUrl) setSelectedGrade(gradeFromUrl);
+  }, [gradeFromUrl]);
 
   const activeTutors = useMemo(
     () => privateTutors.filter((t) => (t.status || "نشط") === "نشط"),
     [privateTutors]
   );
 
-  // Tutors filtered by student's chosen curriculum first
-  const curriculumTutors = useMemo(() => {
-    return activeTutors.filter((t) => tutorMatchesCurriculum(t, activeCurriculum));
-  }, [activeTutors, activeCurriculum]);
+  const availableGrades = useMemo(
+    () => getGradesForCurriculum(activeCurriculum),
+    [activeCurriculum]
+  );
 
-  // Subject cards built ONLY from tutors who teach the selected curriculum
+  const curriculumTutors = useMemo(() => {
+    return activeTutors.filter(
+      (t) =>
+        tutorMatchesCurriculum(t, activeCurriculum) &&
+        tutorMatchesGrade(t, selectedGrade)
+    );
+  }, [activeTutors, activeCurriculum, selectedGrade]);
+
   const subjectCards = useMemo(() => {
     const map = new Map();
     curriculumTutors.forEach((t) => {
@@ -87,20 +101,17 @@ function PrivateLessonsContent() {
     return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
   }, [curriculumTutors]);
 
-  // Reset selectedSubject if it has no tutors under newly chosen curriculum
   useEffect(() => {
-    if (selectedSubject && !subjectCards.some((s) => s.name === selectedSubject)) {
-      setSelectedSubject("");
+    if (
+      selectedSubject !== "all" &&
+      !subjectCards.some((s) => s.name === selectedSubject)
+    ) {
+      setSelectedSubject("all");
     }
-  }, [activeCurriculum, subjectCards, selectedSubject]);
+  }, [activeCurriculum, selectedGrade, subjectCards, selectedSubject]);
 
   const filteredTutors = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    // If user picked a specific curriculum (e.g. gulf or egypt_thanawya) and hasn't picked a subject yet,
-    // wait for subject selection unless they clicked "show all" or searched
-    if (!selectedSubject && !showAllTutors && !term) {
-      return [];
-    }
 
     const list = curriculumTutors.filter((t) => {
       const tutorSubjects = [
@@ -110,7 +121,7 @@ function PrivateLessonsContent() {
         .filter(Boolean)
         .map((s) => String(s).trim());
 
-      if (selectedSubject && !tutorSubjects.includes(selectedSubject)) {
+      if (selectedSubject !== "all" && !tutorSubjects.includes(selectedSubject)) {
         return false;
       }
 
@@ -132,35 +143,46 @@ function PrivateLessonsContent() {
       );
     }
     return list;
-  }, [curriculumTutors, selectedSubject, showAllTutors, searchTerm, sortBy]);
+  }, [curriculumTutors, selectedSubject, searchTerm, sortBy]);
 
   const handleSelectCurriculum = (id) => {
     setActiveCurriculum(id);
     setSelectedCurriculum(id);
-    setShowAllTutors(false);
+    setSelectedGrade("all");
+    setSelectedSubject("all");
   };
 
-  const handleSelectSubject = (subName) => {
-    setSelectedSubject(subName);
-    setShowAllTutors(false);
+  const resetFilters = () => {
+    setActiveCurriculum("all");
+    setSelectedCurriculum("all");
+    setSelectedGrade("all");
+    setSelectedSubject("all");
+    setSearchTerm("");
+    setSortBy("default");
   };
+
+  const hasFilter =
+    activeCurriculum !== "all" ||
+    selectedGrade !== "all" ||
+    selectedSubject !== "all" ||
+    searchTerm.trim() !== "" ||
+    sortBy !== "default";
 
   return (
     <main className="min-h-screen bg-gray-50 pt-8 pb-24" dir="rtl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Clean Editorial Banner */}
-        <section className="rounded-3xl bg-gray-900 text-white p-7 sm:p-11 border border-gray-800 shadow-sm">
-          <div className="max-w-3xl space-y-4">
+        <section className="rounded-3xl bg-gray-900 text-white p-6 sm:p-10 border border-gray-800 shadow-sm">
+          <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold">
               <Video className="w-4 h-4 text-red-400" />
               منصة فاهم — حصص برايفت لايف (Zoom / Google Meet)
             </div>
             <h1 className="text-2xl sm:text-4xl font-black leading-tight">
-              اختر منهجك والمادة ليظهر لك مدرسوها المتخصصون
+              مدرسو الحصص البرايفت أمامك مباشرةً
             </h1>
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-medium">
-              سواء كنت طالب في المرحلة الإعدادية، ثانوي عام في مصر، نظام البكالوريا، طالب في دول الخليج، أو طالب جامعي —
-              حدد مسارك أولاً ثم اختر المادة لتظهر لك نخبة المدرسين المتخصصين في منهجك.
+              فلتر حسب المرحلة أو الصف الدراسي أو المادة — أو ابحث باسم المدرس واحجز ميعادك فوراً.
             </p>
           </div>
         </section>
@@ -177,7 +199,7 @@ function PrivateLessonsContent() {
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              اختيار المنهج والمادة
+              جميع المدرسين ({activeTutors.length})
             </button>
             <button
               onClick={() => setActiveTab("bookings")}
@@ -203,224 +225,166 @@ function PrivateLessonsContent() {
         {activeTab === "bookings" ? (
           <StudentPrivateBookingsList />
         ) : (
-          <div className="space-y-8">
-            {/* Step 1: Student Curriculum / Track Selector */}
-            <section className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-red-600 text-white text-xs font-black flex items-center justify-center">
-                      1
-                    </span>
-                    أنت طالب إيه؟ (اختر منهجك الدراسي)
-                  </h2>
-                  <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-                    المدرسين والمواد اللي هتظهر لك بعد الاختيار هتكون مخصصة لمنهجك فقط.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectCurriculum("all")}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
-                    activeCurriculum === "all"
-                      ? "bg-gray-900 text-white border-gray-900"
-                      : "bg-gray-50 text-gray-700 border-gray-200 hover:border-red-300"
-                  }`}
-                >
-                  عرض جميع المناهج ({activeTutors.length})
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                {STUDENT_CURRICULA.map((c) => {
-                  const isSelected = activeCurriculum === c.id;
-                  const countForCurriculum = activeTutors.filter((t) =>
-                    tutorMatchesCurriculum(t, c.id)
-                  ).length;
-
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => handleSelectCurriculum(c.id)}
-                      className={`p-4 rounded-2xl border text-right transition-all flex flex-col justify-between gap-2 ${
-                        isSelected
-                          ? "bg-red-600 border-red-600 text-white shadow-sm"
-                          : "bg-gray-50 border-gray-200 text-gray-900 hover:border-red-300 hover:bg-red-50/40"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <GraduationCap
-                          className={`w-5 h-5 ${isSelected ? "text-white" : "text-red-600"}`}
-                        />
-                        <span
-                          className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                            isSelected
-                              ? "bg-white/20 text-white"
-                              : "bg-white text-gray-600 border border-gray-200"
-                          }`}
-                        >
-                          {countForCurriculum} مدرس
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-sm font-black block">{c.label}</span>
-                        <span
-                          className={`text-[11px] font-medium block mt-0.5 ${
-                            isSelected ? "text-red-100" : "text-gray-500"
-                          }`}
-                        >
-                          {c.description}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Step 2: Subject Picker */}
-            <section className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-red-600 text-white text-xs font-black flex items-center justify-center">
-                      2
-                    </span>
-                    اختر المادة التي تريد فيها حصة برايفت
-                    {activeCurriculum !== "all" && (
-                      <span className="text-sm font-bold text-red-600">
-                        ({getCurriculumLabel(activeCurriculum, true)})
-                      </span>
-                    )}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-                    بمجرد اختيار المادة سيظهر لك كل المدرسين المتاحين لهذه المادة ضمن منهجك.
-                  </p>
-                </div>
-
-                {curriculumTutors.length > 0 && (
+          <div className="space-y-6">
+            {/* Compact Instant Filter Bar */}
+            <section className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-4">
+              {/* Stage Pills */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedSubject("");
-                      setShowAllTutors(true);
-                    }}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
-                      !selectedSubject && showAllTutors
+                    onClick={() => handleSelectCurriculum("all")}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-black border transition-colors ${
+                      activeCurriculum === "all"
                         ? "bg-gray-900 text-white border-gray-900"
                         : "bg-gray-50 text-gray-700 border-gray-200 hover:border-red-300"
                     }`}
                   >
-                    عرض كل مدرسي{" "}
-                    {activeCurriculum === "all"
-                      ? "المنصة"
-                      : getCurriculumLabel(activeCurriculum, true)}{" "}
-                    ({curriculumTutors.length})
+                    كل المناهج ({activeTutors.length})
                   </button>
-                )}
-              </div>
-
-              {subjectCards.length === 0 ? (
-                <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center text-sm font-bold text-gray-500">
-                  لا توجد مواد مضافة لهذا المسار حالياً. جرّب اختيار مسار آخر أو عرض جميع المناهج.
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                  {subjectCards.map((sub) => {
-                    const isSelected = selectedSubject === sub.name;
+                  {STUDENT_CURRICULA.map((c) => {
+                    const isSelected = activeCurriculum === c.id;
+                    const count = activeTutors.filter((t) =>
+                      tutorMatchesCurriculum(t, c.id)
+                    ).length;
                     return (
                       <button
-                        key={sub.name}
+                        key={c.id}
                         type="button"
-                        onClick={() => handleSelectSubject(sub.name)}
-                        className={`p-4 rounded-2xl border text-right transition-all flex flex-col justify-between gap-2 ${
+                        onClick={() => handleSelectCurriculum(c.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-black border transition-colors flex items-center gap-1.5 ${
                           isSelected
-                            ? "bg-gray-900 border-gray-900 text-white shadow-sm"
-                            : "bg-gray-50 border-gray-200 text-gray-900 hover:border-red-300 hover:bg-red-50/40"
+                            ? "bg-red-600 border-red-600 text-white"
+                            : "bg-gray-50 border-gray-200 text-gray-800 hover:border-red-300"
                         }`}
                       >
-                        <div className="flex items-center justify-between">
-                          <BookOpen
-                            className={`w-5 h-5 ${isSelected ? "text-red-400" : "text-red-600"}`}
-                          />
-                          <span
-                            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                              isSelected
-                                ? "bg-white/15 text-white"
-                                : "bg-white text-gray-600 border border-gray-200"
-                            }`}
-                          >
-                            {sub.count} مدرس
-                          </span>
-                        </div>
-                        <span className="text-sm font-black block">{sub.name}</span>
+                        <GraduationCap className="w-3.5 h-3.5" />
+                        <span>{c.shortLabel}</span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                            isSelected ? "bg-white/20 text-white" : "bg-white text-gray-600"
+                          }`}
+                        >
+                          {count}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-              )}
 
-              {/* Search & Sort Bar */}
-              <div className="pt-3 border-t border-gray-100 flex flex-col md:flex-row gap-3 justify-between">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="أو ابحث باسم المدرس أو المادة..."
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl py-2.5 pr-10 pl-4 text-sm font-medium text-gray-900 focus:border-red-600 focus:bg-white outline-none"
-                  />
+                {hasFilter && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    مسح الفلاتر
+                  </button>
+                )}
+              </div>
+
+              {/* Grade, Subject, Search, Sort */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-2 border-t border-gray-100">
+                <div className="lg:col-span-3">
+                  <label className="block text-[11px] font-black text-gray-500 mb-1">
+                    الصف الدراسي
+                  </label>
+                  <select
+                    value={selectedGrade}
+                    onChange={(e) => setSelectedGrade(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-red-600 focus:bg-white outline-none"
+                  >
+                    <option value="all">كل الصفوف</option>
+                    {availableGrades.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:border-red-600 outline-none"
-                >
-                  <option value="default">الترتيب الافتراضي</option>
-                  <option value="price-asc">الأقل سعراً للحصة</option>
-                  <option value="exp-desc">الأكثر خبرة</option>
-                </select>
+                <div className="lg:col-span-3">
+                  <label className="block text-[11px] font-black text-gray-500 mb-1">
+                    المادة الدراسية
+                  </label>
+                  <select
+                    value={selectedSubject}
+                    onChange={(e) => setSelectedSubject(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-gray-900 focus:border-red-600 focus:bg-white outline-none"
+                  >
+                    <option value="all">كل المواد</option>
+                    {subjectCards.map((sub) => (
+                      <option key={sub.name} value={sub.name}>
+                        {sub.name} ({sub.count})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="lg:col-span-4">
+                  <label className="block text-[11px] font-black text-gray-500 mb-1">
+                    ابحث باسم المدرس أو المادة
+                  </label>
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      placeholder="اكتب اسم المدرس أو المادة..."
+                      className="w-full bg-gray-50 border border-gray-200 rounded-xl py-2.5 pr-10 pl-4 text-sm font-medium text-gray-900 focus:border-red-600 focus:bg-white outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-2">
+                  <label className="block text-[11px] font-black text-gray-500 mb-1">
+                    الترتيب
+                  </label>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold text-gray-800 focus:border-red-600 outline-none"
+                  >
+                    <option value="default">الافتراضي</option>
+                    <option value="price-asc">الأقل سعراً</option>
+                    <option value="exp-desc">الأكثر خبرة</option>
+                  </select>
+                </div>
               </div>
             </section>
 
-            {/* Step 3: Teachers for the Selected Curriculum & Subject */}
-            {!selectedSubject && !showAllTutors && !searchTerm.trim() ? (
-              <div className="bg-white rounded-3xl border border-gray-200 p-10 text-center shadow-sm space-y-3">
-                <Users className="w-11 h-11 text-red-600/50 mx-auto" />
-                <h3 className="text-lg font-black text-gray-900">
-                  اختر المادة من الخطوة (2) لعرض المدرسين المتخصصين
-                </h3>
-                <p className="text-sm text-gray-500 max-w-md mx-auto">
-                  سيظهر لك هنا المدرسون الذين يدرّسون منهجك والمادة التي اخترتها مع الأسعار والمواعيد
-                  المتاحة للحجز.
-                </p>
-              </div>
-            ) : filteredTutors.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-gray-200 p-12 text-center shadow-sm">
-                <BookOpen className="w-11 h-11 text-gray-300 mx-auto mb-3" />
+            {/* Instant Results */}
+            {filteredTutors.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-gray-200 p-12 text-center shadow-sm space-y-3">
+                <Users className="w-11 h-11 text-gray-300 mx-auto" />
                 <h3 className="text-lg font-black text-gray-900">
                   لا يوجد مدرسون مطابقون لاختيارك حالياً
                 </h3>
-                <p className="text-sm text-gray-500 mt-1">
-                  جرّب اختيار مادة أخرى أو تغيير المسار الدراسي.
+                <p className="text-sm text-gray-500">
+                  جرّب تغيير الصف أو المادة أو عرض جميع المناهج.
                 </p>
+                {hasFilter && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl"
+                  >
+                    عرض جميع المدرسين
+                  </button>
+                )}
               </div>
             ) : (
-              <section className="space-y-5">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="text-xl font-black text-gray-900 flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-gray-900 text-white text-xs font-black flex items-center justify-center">
-                      3
-                    </span>
-                    {selectedSubject
+              <section className="space-y-4">
+                <div className="flex items-center justify-between flex-wrap gap-2 px-1">
+                  <h2 className="text-lg sm:text-xl font-black text-gray-900">
+                    {selectedSubject !== "all"
                       ? `مدرسو مادة ${selectedSubject}`
                       : "المدرسون المتاحون"}{" "}
                     {activeCurriculum !== "all" && `— ${getCurriculumLabel(activeCurriculum, true)}`}
-                    <span className="text-sm font-bold text-red-600">
+                    {selectedGrade !== "all" && ` — ${getGradeLabel(selectedGrade)}`}
+                    <span className="text-sm font-bold text-red-600 mr-2">
                       ({filteredTutors.length})
                     </span>
                   </h2>
@@ -435,54 +399,64 @@ function PrivateLessonsContent() {
                       new Set(activeSlots.map((s) => getDayName(s.dayOfWeek)).filter(Boolean))
                     );
                     const tutorCurricula = parseCurricula(tutor.curricula);
+                    const tutorGrades = parseGrades(tutor.grades);
 
                     return (
                       <div
                         key={tutor.id}
-                        className="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:border-red-300 hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+                        className="group bg-white rounded-3xl border border-gray-200 shadow-sm hover:border-red-400 hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
                       >
                         <div>
-                          <div className="bg-gray-900 px-5 py-4 flex items-center justify-between text-white">
-                            <span className="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold flex items-center gap-1.5">
+                          {/* Big Clear Teacher Cover Image */}
+                          <div className="relative aspect-[16/10] w-full bg-gray-950 overflow-hidden border-b border-gray-100">
+                            {tutor.image ? (
+                              <img
+                                src={tutor.image}
+                                alt={tutor.name}
+                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
+                                <div className="w-24 h-24 rounded-3xl bg-red-600 text-white flex items-center justify-center font-black text-5xl shadow-lg">
+                                  {tutor.name?.charAt(0)}
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
+
+                            <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-900/90 text-white border border-white/15 text-xs font-black shadow-md backdrop-blur-sm">
                               <Video className="w-3.5 h-3.5 text-red-400" />
-                              {tutor.meetingPlatform || "Zoom"}
-                            </span>
-                            <span className="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-black">
-                              {Number(tutor.sessionPrice || 0).toLocaleString("ar-EG")} ج.م / الحصة
+                              برايفت · {tutor.meetingPlatform || "Zoom"}
                             </span>
                           </div>
 
-                          <div className="p-5 space-y-4">
-                            <div className="flex items-center gap-3.5">
-                              {tutor.image ? (
-                                <img
-                                  src={tutor.image}
-                                  alt={tutor.name}
-                                  className="w-16 h-16 rounded-2xl object-cover border border-gray-200 shrink-0"
-                                />
-                              ) : (
-                                <div className="w-16 h-16 rounded-2xl bg-red-600 text-white flex items-center justify-center font-black text-2xl shrink-0">
-                                  {tutor.name?.charAt(0)}
-                                </div>
-                              )}
-                              <div className="min-w-0">
-                                <h3 className="text-lg font-black text-gray-900 truncate group-hover:text-red-600 transition-colors">
-                                  {tutor.name}
-                                </h3>
-                                <p className="text-xs font-bold text-red-600 truncate">
-                                  {tutor.subject}
-                                </p>
-                              </div>
+                          <div className="p-5 space-y-3.5">
+                            <div>
+                              <h3 className="text-xl font-black text-gray-900 truncate group-hover:text-red-600 transition-colors">
+                                {tutor.name}
+                              </h3>
+                              <p className="text-sm font-black text-red-600 truncate mt-0.5">
+                                {tutor.subject}
+                              </p>
                             </div>
 
-                            {tutorCurricula.length > 0 && (
+                            {(tutorCurricula.length > 0 || tutorGrades.length > 0) && (
                               <div className="flex flex-wrap gap-1.5">
                                 {tutorCurricula.map((cid) => (
                                   <span
                                     key={cid}
-                                    className="px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 text-[11px] font-bold"
+                                    className="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold"
                                   >
                                     {getCurriculumLabel(cid, true)}
+                                  </span>
+                                ))}
+                                {tutorGrades.map((gid) => (
+                                  <span
+                                    key={gid}
+                                    className="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 border border-gray-200 text-xs font-bold"
+                                  >
+                                    {getGradeLabel(gid)}
                                   </span>
                                 ))}
                               </div>
@@ -496,43 +470,41 @@ function PrivateLessonsContent() {
                             )}
 
                             {tutor.bio && (
-                              <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
+                              <p className="text-sm text-gray-600 leading-relaxed line-clamp-2">
                                 {tutor.bio}
                               </p>
                             )}
 
-                            <div className="grid grid-cols-2 gap-2 text-xs font-bold">
-                              <div className="bg-gray-50 border border-gray-100 rounded-xl p-2.5 flex items-center gap-2 text-gray-800">
-                                <Clock className="w-4 h-4 text-red-600" />
-                                <span>{tutor.sessionDuration || 60} دقيقة</span>
-                              </div>
-                              <div className="bg-gray-50 border border-gray-100 rounded-xl p-2.5 flex items-center gap-2 text-gray-800">
-                                <Star className="w-4 h-4 text-red-600 fill-current" />
-                                <span>خبرة {tutor.experienceYears || 1}+ سنوات</span>
-                              </div>
+                            <div className="flex flex-wrap gap-2 text-xs font-bold text-gray-700">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200">
+                                <Clock className="w-3.5 h-3.5 text-red-600" />
+                                {tutor.sessionDuration || 60} دقيقة
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200">
+                                <Star className="w-3.5 h-3.5 text-red-600 fill-current" />
+                                خبرة {tutor.experienceYears || 1}+ سنوات
+                              </span>
                             </div>
 
-                            <div>
-                              <p className="text-[11px] font-bold text-gray-400 mb-1.5">
-                                المواعيد المتاحة أسبوعياً:
-                              </p>
-                              {uniqueDays.length > 0 ? (
-                                <div className="flex flex-wrap gap-1.5">
-                                  {uniqueDays.map((day) => (
-                                    <span
-                                      key={day}
-                                      className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold"
-                                    >
-                                      {day}
-                                    </span>
-                                  ))}
-                                </div>
-                              ) : (
-                                <span className="text-xs font-bold text-gray-400">
-                                  يتم تحديث المواعيد قريباً
+                            {uniqueDays.length > 0 ? (
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] font-bold text-gray-400 ml-0.5">
+                                  المواعيد:
                                 </span>
-                              )}
-                            </div>
+                                {uniqueDays.map((day) => (
+                                  <span
+                                    key={day}
+                                    className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold"
+                                  >
+                                    {day}
+                                  </span>
+                                ))}
+                              </div>
+                            ) : (
+                              <span className="text-xs font-bold text-gray-400 block">
+                                يتم تحديث المواعيد قريباً
+                              </span>
+                            )}
 
                             {Array.isArray(tutor.highlights) && tutor.highlights.length > 0 && (
                               <ul className="space-y-1">
@@ -550,10 +522,25 @@ function PrivateLessonsContent() {
                           </div>
                         </div>
 
-                        <div className="px-5 pb-5">
+                        {/* Prominent Price & CTA Footer */}
+                        <div className="px-5 pb-5 space-y-3">
+                          <div className="flex items-center justify-between bg-red-50 border border-red-200 rounded-2xl px-4 py-3">
+                            <span className="text-xs font-black text-gray-700">
+                              سعر الحصة الواحدة
+                            </span>
+                            <div className="flex items-baseline gap-1.5">
+                              <span className="text-2xl font-black text-red-600 leading-none">
+                                {Number(tutor.sessionPrice || 0).toLocaleString("ar-EG")}
+                              </span>
+                              <span className="text-xs font-black text-red-700">
+                                ج.م
+                              </span>
+                            </div>
+                          </div>
+
                           <Link
                             href={`/private-lessons/${tutor.id}`}
-                            className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
+                            className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-black text-sm rounded-2xl transition-colors flex items-center justify-center gap-2 shadow-sm"
                           >
                             عرض التفاصيل وحجز ميعاد
                             <ArrowLeft className="w-4 h-4" />

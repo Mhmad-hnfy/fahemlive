@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Youtube, Phone, Send } from "lucide-react";
+import { Facebook, Phone, MessageCircle } from "lucide-react";
 
 const Footer = () => {
   const linkSections = [
@@ -13,6 +13,7 @@ const Footer = () => {
         { name: "المسارات التعليمية", href: "/courses" },
         { name: "حصص برايفت (لايف)", href: "/private-lessons" },
         { name: "المدرسون", href: "/Team" },
+        { name: "تواصل معنا", href: "/contact" },
       ],
     },
     {
@@ -29,12 +30,18 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: <Facebook size={17} />,
-      href: "https://www.facebook.com/share/19WoCKnLA4/",
+      href: "https://www.facebook.com/profile.php?id=61579540253171",
+      label: "فيسبوك",
     },
-    { icon: <Send size={17} />, href: "https://t.me/Bridge_Academy_moadla" },
     {
-      icon: <Youtube size={17} />,
-      href: "https://youtube.com/@bridgeacademymoadla",
+      icon: <MessageCircle size={17} />,
+      href: "https://wa.me/201034654360",
+      label: "واتساب",
+    },
+    {
+      icon: <Phone size={17} />,
+      href: "tel:01034654360",
+      label: "اتصال هاتفي",
     },
   ];
 
@@ -49,7 +56,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-20 h-12 rounded-xl overflow-hidden bg-white p-1">
+              <div className="relative w-28 h-16 rounded-xl overflow-hidden bg-white p-1.5 shrink-0">
                 <Image
                   src="/fahem-logo.png"
                   alt="منصة فاهم"
@@ -78,8 +85,10 @@ const Footer = () => {
                 <a
                   key={i}
                   href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="w-9 h-9 rounded-lg bg-gray-900 border border-gray-800 hover:bg-red-600 hover:border-red-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors"
                 >
                   {s.icon}
@@ -131,9 +140,20 @@ const Footer = () => {
                 className="flex items-center gap-3 hover:text-red-400 transition-colors"
               >
                 <div className="w-8 h-8 rounded-lg bg-red-600/15 border border-red-600/30 text-red-400 flex items-center justify-center shrink-0">
-                  <Send size={14} />
+                  <MessageCircle size={14} />
                 </div>
                 <span>الدعم الفني (واتساب): 01034654360</span>
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61579540253171"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:text-red-400 transition-colors"
+              >
+                <div className="w-8 h-8 rounded-lg bg-red-600/15 border border-red-600/30 text-red-400 flex items-center justify-center shrink-0">
+                  <Facebook size={14} />
+                </div>
+                <span>صفحة منصة فاهم على فيسبوك</span>
               </a>
             </div>
           </div>
